@@ -12,7 +12,7 @@ Write Logo commands, run or step through them, and inspect the result in the Pol
 
 ## Run locally
 
-Use Bun 1.4.0 or later. The package manager is pinned to Bun 1.4.4; Node.js 22.12+ remains required by tools with Node entry points.
+Use Bun 1.4.0 or later. The package manager is pinned to Bun 1.4.5; Node.js 22.12+ remains required by tools with Node entry points.
 
 ```sh
 bun install --frozen-lockfile
