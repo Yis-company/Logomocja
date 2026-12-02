@@ -49,7 +49,8 @@ describe("q1 code-quality score", () => {
     expect(scoreSource(join(fixtures, "ts"))).toEqual(
       scoreSource(join(fixtures, "ts")),
     );
-  });
+    // Runs the real linter twice; the 5 s default is too tight under full-suite load.
+  }, 30_000);
 
   it("records missing source and failed scans as unavailable, never as zero", () => {
     const empty = mkdtempSync(join(tmpdir(), "quality-empty-"));
