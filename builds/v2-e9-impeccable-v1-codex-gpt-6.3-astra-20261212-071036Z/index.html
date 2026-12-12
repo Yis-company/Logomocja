@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Logomocja — studio żółwia</title>
+  <link rel="stylesheet" href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-071036Z/style.css" />
+  <body>
+    <header>
+      <h1><canvas width="48" height="42" id="logo"></canvas>Logomocja</h1>
+      <nav>
+        <button id="examples" data-icon="blocks">Przykłady</button>
+        <button id="challenges" data-icon="trophy">Wyzwania</button>
+        <button id="guide" data-icon="book-open">Polecenia</button>
+      </nav>
+      <div class="tools">
+        <button id="theme" data-icon="moon" title="Ciemny motyw"></button>
+        <button id="share" data-icon="share-2">Udostępnij</button>
+      </div>
+    </header>
+    <main>
+      <section id="panel" aria-label="Edytor">
+        <div class="bar">
+          <strong><i data-icon="square-terminal"></i>Edytor</strong>
+          <button
+            id="files"
+            data-icon="folder-open"
+            title="Otwórz plik .logo"
+          ></button>
+          <button
+            id="save"
+            data-icon="download"
+            title="Pobierz program .logo"
+          ></button>
+          <button
+            id="erase"
+            data-icon="trash-2"
+            title="Wyczyść edytor"
+          ></button>
+          <input hidden type="file" id="file" accept=".logo,text/plain" />
+        </div>
+        <div id="task" hidden></div>
+        <div id="editor">
+          <div id="gutter" aria-hidden="true"></div>
+          <pre id="syntax" aria-hidden="true"></pre>
+          <textarea
+            wrap="off"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-label="Kod Logo"
+            aria-describedby="msg"
+            id="source"
+            placeholder="Wpisz polecenia, np. np 100"
+          ></textarea>
+        </div>
+        <div id="msg" role="alert" hidden></div>
+        <div class="controls">
+          <div class="row">
+            <button id="play" class="primary" data-icon="play">Uruchom</button>
+            <button id="pause" data-icon="pause" title="Pauza"></button>
+            <button id="step" data-icon="step-forward">Krok</button>
+            <button id="reset" data-icon="rotate-ccw" title="Resetuj"></button>
+          </div>
+          <label
+            ><i data-icon="gauge"></i>Prędkość<input
+              type="range"
+              min="0"
+              max="6"
+              value="3"
+              id="speed"
+            /><output id="rate">1×</output></label
+          >
+        </div>
+      </section>
+      <section id="board" aria-label="Rysunek">
+        <canvas
+          id="drawing"
+          tabindex="0"
+          aria-label="Rysunek. Strzałki przesuwają widok lub obracają kamerę 3D. Shift i strzałki przesuwają kamerę."
+        ></canvas>
+        <div class="float modes">
+          <button id="flat" data-icon="square">2D</button
+          ><button id="space" data-icon="box">3D</button>
+        </div>
+        <div class="float options">
+          <button
+            id="grid"
+            data-icon="grid-3x3"
+            aria-pressed="true"
+            title="Siatka"
+          ></button
+          ><button id="png" data-icon="image-down" title="Pobierz PNG"></button
+          ><button
+            id="full"
+            data-icon="maximize"
+            title="Powiększ obszar rysunku"
+          ></button>
+        </div>
+        <div id="coords"></div>
+        <div class="float zoom">
+          <button id="minus" data-icon="minus" title="Pomniejsz"></button
+          ><button id="zoom" title="Skala 100%"></button
+          ><button id="plus" data-icon="plus" title="Powiększ"></button
+          ><button
+            id="fit"
+            data-icon="scan"
+            title="Dopasuj i przywróć widok"
+          ></button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span role="status" id="status">Gotowy</span
+      ><button id="keys" data-icon="keyboard">Skróty klawiszowe</button>
+    </footer>
+    <dialog aria-labelledby="heading">
+      <div class="bar">
+        <h2 id="heading"></h2>
+        <button id="close" data-icon="x" title="Zamknij"></button>
+      </div>
+      <article tabindex="0"></article>
+    </dialog>
+    <script type="module" src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-071036Z/main.js"></script>
+  </body>
+</html>

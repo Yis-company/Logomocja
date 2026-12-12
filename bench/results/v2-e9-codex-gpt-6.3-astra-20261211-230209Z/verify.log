@@ -1,0 +1,111 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @axe-core/playwright@4.14.1
++ @types/bun@1.4.5
++ @types/react@19.3.3
++ @types/react-dom@19.3.0
++ @vitejs/plugin-react@6.3.1
++ playwright@1.66.0
++ typescript@7.0.2
++ vite@8.4.2
++ @codemirror/autocomplete@6.20.4
++ @codemirror/commands@6.11.2
++ @codemirror/language@6.13.1
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/bricolage-grotesque@5.3.1
++ @fontsource-variable/dm-sans@5.3.1
++ @fontsource-variable/jetbrains-mono@5.3.1
++ fflate@0.8.4
++ lucide-react@1.90.0
++ react@19.3.1
++ react-dom@19.3.1
+
+50 packages installed [58.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2253 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.15 kB │ gzip:   0.53 kB
+dist/licenses.md                 32.86 kB
+dist/assets/index-D4vK-KhF.css  311.62 kB │ gzip: 219.38 kB
+dist/assets/index-xKfBqiR1.js   100.32 kB │ gzip:  39.08 kB
+dist/assets/react-PtPLXi5v.js   218.24 kB │ gzip:  68.13 kB
+dist/assets/editor-073c9DOx.js  284.56 kB │ gzip:  91.75 kB
+
+✓ built in 135ms
+$ tsc --noEmit && vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+tests/interpreter.test.ts:
+(pass) programy z biblioteki > Kwadrat [1.90ms]
+(pass) programy z biblioteki > Gwiazda [0.23ms]
+(pass) programy z biblioteki > Rozeta [0.41ms]
+(pass) programy z biblioteki > Spirala [0.70ms]
+(pass) programy z biblioteki > Wielokąty [0.37ms]
+(pass) programy z biblioteki > Drzewo [3.01ms]
+(pass) programy z biblioteki > Śnieżynka [3.05ms]
+(pass) programy z biblioteki > Schody [0.06ms]
+(pass) programy z biblioteki > Sześcian [0.06ms]
+(pass) programy z biblioteki > Pierścień [0.02ms]
+(pass) programy z biblioteki > Kula [0.23ms]
+(pass) programy z biblioteki > Helisa [0.10ms]
+(pass) programy z biblioteki > Drzewo 3D [0.56ms]
+(pass) składnia i wyrażenia > kolejność działań, ułamki, znaki [0.36ms]
+(pass) składnia i wyrażenia > spacje symetryczne i kolejny argument [0.21ms]
+(pass) składnia i wyrażenia > liczby dziesiętne i komentarze [0.07ms]
+(pass) składnia i wyrażenia > argumenty i błędne znaki [0.09ms]
+(pass) składnia i wyrażenia > warunki ze wszystkimi porównaniami [0.06ms]
+(pass) składnia i wyrażenia > wszystkie aliasy, także wielkimi literami [0.48ms]
+(pass) żółw > stan początkowy, pisak, dom i czyszczenie [0.05ms]
+(pass) żółw > orientacja w trzech wymiarach [0.10ms]
+(pass) żółw > czyszczenie zmienia tylko zbiór odcinków [0.05ms]
+(pass) procedury, powtórzenia i zasięg > deklaracje przed i po, parametry tradycyjne, procedura jako nazwa parametru [1.03ms]
+(pass) procedury, powtórzenia i zasięg > zmienne są lokalne od chwili przypisania, bez dziedziczenia od wywołującego [0.12ms]
+(pass) procedury, powtórzenia i zasięg > zagnieżdżanie i leksykalny licznik [0.06ms]
+(pass) procedury, powtórzenia i zasięg > rekurencja, wzajemne wywołania, stop [0.05ms]
+(pass) procedury, powtórzenia i zasięg > niepoprawne definicje i wywołania [0.08ms]
+(pass) limity i moment błędu > zakresy stałe, obliczane, nieskończoność i dzielenie [0.16ms]
+(pass) limity i moment błędu > granice świata, także z podniesionym pisakiem [0.03ms]
+(pass) limity i moment błędu > 32 poziomy składni i 32 ramki wykonania [0.14ms]
+(pass) limity i moment błędu > operacje kończenia bloków [2.01ms]
+(pass) limity i moment błędu > granice tekstu, tokenów i głębokie wyrażenia [7.64ms]
+(pass) limity i moment błędu > krok obejmuje jedno polecenie i pomija zamknięcia bloków [0.05ms]
+
+tests/challenges.test.ts:
+(pass) wyzwanie „Pierwszy kwadrat” [1.17ms]
+(pass) wyzwanie „Trójkąt równoboczny” [0.06ms]
+(pass) wyzwanie „Trzy stopnie” [0.08ms]
+(pass) wyzwanie „Dwa okna” [0.16ms]
+(pass) wyzwanie „Kwadratowa spirala” [0.12ms]
+(pass) wyzwanie „Brama w przestrzeni” [0.05ms]
+(pass) wyzwanie „Szkielet sześcianu” [0.28ms]
+(pass) sprawdzanie geometrii bez względu na kolejność, styl i liczbę odcinków [5.66ms]
+
+tests/storage.test.ts:
+(pass) link przechowuje kod i tryb bez strat [8.17ms]
+
+tests/reference.test.ts:
+(pass) pomoc zawiera każdy wpis słownika z działającym przykładem [0.46ms]
+
+tests/camera.test.ts:
+(pass) wszystkie wzory mieszczą się na ekranie po dopasowaniu [11.55ms]
+(pass) przesunięcie i powiększenie wokół kursora w obu widokach [0.10ms]
+(pass) kamera 3D zachowuje prostopadłość osi po obrocie [0.03ms]
+(pass) ślad na czas animacji obejmuje też usunięte odcinki i ruch bez pisaka [0.04ms]
+
+ 47 pass
+ 0 fail
+ 676 expect() calls
+Ran 47 tests across 5 files. [64.00ms]
+(exit 0)

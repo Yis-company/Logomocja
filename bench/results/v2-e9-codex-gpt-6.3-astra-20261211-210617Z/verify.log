@@ -1,0 +1,35 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @fontsource-variable/inter@5.3.1
++ @fontsource/jetbrains-mono@5.3.1
++ lucide@1.90.0
+
+3 packages installed [38.00ms]
+(exit 0)
+
+$ bun run build
+$ bun build.js
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+logo.test.js:
+(pass) standard programs and flat equivalence [21.90ms]
+(pass) geometry, pen, style and home [0.15ms]
+(pass) pitch and roll rotate local axes [0.14ms]
+(pass) operators, precedence and comparisons [0.21ms]
+(pass) lexical repcount and names [0.09ms]
+(pass) calls before declarations, local assignment and stop [0.12ms]
+(pass) whole-source validation vs execution errors [0.13ms]
+(pass) limits [4.58ms]
+(pass) stepping uses the same interpreter [0.04ms]
+
+ 9 pass
+ 0 fail
+ 183 expect() calls
+Ran 9 tests across 1 file. [29.00ms]
+(exit 0)

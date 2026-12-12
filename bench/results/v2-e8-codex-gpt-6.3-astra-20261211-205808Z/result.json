@@ -1,0 +1,47 @@
+{
+  "schema": 4,
+  "id": "v2-e8-codex-gpt-6.3-astra-20261211-205808Z",
+  "task": "app",
+  "runner": "codex",
+  "model": "gpt-6.3-astra",
+  "cliVersion": "0.173.0",
+  "effort": "max",
+  "startedAt": "2026-12-11T20:58:08.227Z",
+  "agentMs": 3625,
+  "agentExit": 1,
+  "status": "failed",
+  "statusDetail": "The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.",
+  "tokens": {
+    "input": 0,
+    "cachedInput": 0,
+    "output": 0,
+    "reasoning": 0
+  },
+  "costUsd": null,
+  "costBasis": null,
+  "turns": 0,
+  "toolCalls": 0,
+  "verify": {
+    "installed": false,
+    "built": false,
+    "tests": "none",
+    "distFiles": 0,
+    "distBytes": 0
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "8",
+  "image": "logomocja-bench:env-8",
+  "commit": "ce03482713e552ecb9b986fbee5d2515404ca27a",
+  "repoVersion": "0.7.0",
+  "totalMs": 4033,
+  "conformance": null,
+  "gallery": null,
+  "humanScore": null,
+  "notes": "",
+  "quality": {
+    "version": "q1",
+    "q": null,
+    "reason": "no source"
+  }
+}

@@ -1,0 +1,1 @@
+2026-12-12T08:31:12.937965Z ERROR codex_core::tools::router: error=unable to locate image at `/tmp/ideas.png`: No such file or directory (os error 2)

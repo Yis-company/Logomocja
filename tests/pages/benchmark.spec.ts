@@ -12,8 +12,12 @@ test("hosted homepage combines attempts and keeps explorer state in the URL", as
   await expect(page).toHaveURL(/#\/benchmark$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   const table = page.getByRole("table", { name: "Benchmark attempts" });
+  const search = page.getByRole("searchbox");
+  await search.fill(neon);
   await expect(table).toContainText("gemini-4-neon");
+  await search.fill(fable);
   await expect(table).toContainText("claude-fable-5-2");
+  await search.clear();
   await expect(page.getByRole("status")).toContainText(/1–25 of \d+ attempts/);
   await expect(
     page.getByRole("button", { name: "Interpreter conformance" }),
@@ -49,10 +53,14 @@ test("compares two compatible runs and rejects a mixed-protocol share link", asy
   page,
 }) => {
   await page.goto("./#/benchmark");
+  const search = page.getByRole("searchbox");
+  await search.fill(neon);
   await page.getByRole("checkbox", { name: `Compare run ${neon}` }).check();
+  await search.fill(fable);
   await expect(
     page.getByRole("checkbox", { name: `Compare run ${fable}` }),
   ).toBeDisabled();
+  await search.fill(hydrogen);
   await page.getByRole("checkbox", { name: `Compare run ${hydrogen}` }).check();
   await page.reload();
   const comparison = page.getByRole("region", { name: "Compare runs" });
@@ -164,6 +172,7 @@ test("desktop evidence requests only the selected pair and restores focus", asyn
     if (/\.(png|webp)$/.test(request.url())) images.push(request.url());
   });
   await page.goto("./#/benchmark");
+  await page.getByRole("searchbox").fill(neon);
   const evidence = page.getByRole("button", {
     name: new RegExp(`View evidence:.*${neon}`),
   });

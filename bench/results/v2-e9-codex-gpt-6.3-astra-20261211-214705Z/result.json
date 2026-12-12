@@ -1,0 +1,116 @@
+{
+  "schema": 4,
+  "id": "v2-e9-codex-gpt-6.3-astra-20261211-214705Z",
+  "task": "app",
+  "runner": "codex",
+  "model": "gpt-6.3-astra",
+  "cliVersion": "0.177.1",
+  "effort": "xhigh",
+  "startedAt": "2026-12-11T21:47:05.352Z",
+  "agentMs": 1273005,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "turn.completed",
+  "tokens": {
+    "input": 70830,
+    "cachedInput": 4408320,
+    "output": 52155,
+    "reasoning": 9623
+  },
+  "costUsd": null,
+  "costBasis": null,
+  "turns": 1,
+  "toolCalls": 53,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 12,
+    "distBytes": 801166
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "9",
+  "image": "logomocja-bench:env-9",
+  "commit": "ce03482713e552ecb9b986fbee5d2515404ca27a",
+  "repoVersion": "0.7.0",
+  "totalMs": 1302859,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "quality": {
+    "version": "q1",
+    "q": 50,
+    "types": 50,
+    "families": {
+      "complexity": 37,
+      "defects": 13,
+      "types": 50
+    },
+    "rules": {
+      "anti-slop(no-runtime-typeof)": 2,
+      "anti-slop(no-unknown-parameters)": 2,
+      "anti-slop(require-safety-comment-for-type-assertion)": 15,
+      "eslint(max-depth)": 22,
+      "eslint(no-nested-ternary)": 15,
+      "jsx-a11y(click-events-have-key-events)": 1,
+      "jsx-a11y(no-noninteractive-element-interactions)": 1,
+      "jsx-a11y(prefer-tag-over-role)": 3,
+      "react-hooks(exhaustive-deps)": 4,
+      "react(only-export-components)": 2,
+      "react(refs)": 1,
+      "react(set-state-in-effect)": 1,
+      "typescript(no-non-null-assertion)": 31
+    },
+    "loc": 2554,
+    "language": "ts",
+    "files": [
+      "src/Editor.tsx",
+      "src/Library.tsx",
+      "src/Stage.tsx",
+      "src/challenges.ts",
+      "src/drawing.ts",
+      "src/examples.ts",
+      "src/language.ts",
+      "src/main.tsx",
+      "src/storage.ts",
+      "src/ui.tsx"
+    ]
+  }
+}

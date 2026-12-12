@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Logomocja — pracownia Logo</title>
+  <link rel="icon" href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-082344Z/assets/turtle-ZqKNOx2N.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-082344Z/assets/index-DjJZrfPi.js"></script>
+  <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-082344Z/assets/index-D5eMU34c.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand"><img src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-082344Z/assets/turtle-ZqKNOx2N.svg" width="46" height="40" alt="">Logomocja</h1>
+    <nav aria-label="Nauka">
+      <button id="examples"><i data-icon="examples"></i>Przykłady</button>
+      <button id="challenges"><i data-icon="trophy"></i>Wyzwania</button>
+      <button id="manual"><i data-icon="book"></i>Polecenia</button>
+    </nav>
+    <div class="top-tools">
+      <button class="icon" id="theme" aria-label="Motyw" title="Motyw" popovertarget="themes"><i data-icon="moon"></i></button>
+      <span class="divider"></span>
+      <button id="file" popovertarget="files"><i data-icon="folder"></i>Plik<i data-icon="down"></i></button>
+      <button id="share" aria-label="Udostępnij"><i data-icon="share"></i><span>Udostępnij</span></button>
+      <button class="icon" id="menu" aria-label="Menu" popovertarget="navigation"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+  <main>
+    <section class="pane coding" aria-label="Edytor">
+      <div class="code-top">
+        <button id="rename" title="Zmień nazwę programu"><i data-icon="code"></i><span id="filename"></span><i data-icon="pencil"></i></button>
+        <div class="row history">
+          <button class="icon" id="undo" aria-label="Cofnij" title="Cofnij (Ctrl+Z)"><i data-icon="undo"></i></button>
+          <button class="icon" id="redo" aria-label="Ponów" title="Ponów (Ctrl+Shift+Z)"><i data-icon="redo"></i></button>
+          <span class="divider"></span>
+          <button class="icon" id="keys" aria-label="Skróty klawiszowe" title="Skróty klawiszowe"><i data-icon="keys"></i></button>
+        </div>
+      </div>
+      <section id="task" aria-label="Aktywne wyzwanie" hidden></section>
+      <div id="editor"></div>
+      <div class="status">
+        <div id="state" role="status"><span class="indicator"></span><span id="state-text">Gotowe</span></div>
+        <button id="error" hidden></button>
+        <span id="caret"></span>
+      </div>
+      <div class="transport">
+        <div class="actions">
+          <button id="play" class="primary" title="Uruchom (Ctrl+Enter)" aria-keyshortcuts="Control+Enter"><i data-icon="play"></i><span>Uruchom</span></button>
+          <button id="step" class="secondary" title="Wykonaj krok (F10)" aria-keyshortcuts="F10"><i data-icon="step"></i>Krok</button>
+          <button id="pause" class="secondary" aria-label="Pauza" title="Pauza (F8)" aria-keyshortcuts="F8"><i data-icon="pause"></i></button>
+          <button id="reset" class="secondary" aria-label="Resetuj" title="Resetuj (Shift+Esc)" aria-keyshortcuts="Shift+Escape"><i data-icon="reset"></i></button>
+        </div>
+        <div class="speed">
+          <label for="speed"><i data-icon="gauge"></i>Prędkość</label>
+          <input type="range" min="0" max="8" value="4" id="speed">
+          <output for="speed" id="rate">1×</output>
+        </div>
+      </div>
+    </section>
+    <section class="pane board" aria-label="Rysunek">
+      <canvas id="canvas" tabindex="0" aria-label="Rysunek żółwia" aria-describedby="canvas-help"></canvas>
+      <span id="canvas-help" hidden>Użyj strzałek, aby przesunąć widok lub obrócić go w 3D. Shift i strzałki przesuwają widok w 3D. Plus i minus zmieniają powiększenie, a zero resetuje kamerę.</span>
+      <div class="modes dock" role="group" aria-label="Tryb rysowania">
+        <button id="flat" aria-label="2D" title="Szkic 2D"><i data-icon="plane"></i>2D</button>
+        <button id="space" aria-label="3D" title="Szkic 3D"><i data-icon="cube"></i>3D</button>
+      </div>
+      <div class="tools dock">
+        <button class="icon" id="hand" aria-label="Przesuwanie w 3D" title="Przesuwanie w 3D" aria-pressed="false" hidden><i data-icon="hand"></i></button>
+        <button class="icon" id="camera" aria-label="Resetuj kamerę" title="Resetuj kamerę (0)" hidden><i data-icon="reset"></i></button>
+        <button class="icon" id="grid" aria-label="Siatka" title="Pokaż lub ukryj siatkę" aria-pressed="true"><i data-icon="grid"></i></button>
+        <button class="icon" id="png" aria-label="Pobierz PNG" title="Pobierz rysunek jako PNG"><i data-icon="download"></i></button>
+        <span class="divider"></span>
+        <button class="icon" id="expand" title="Powiększ obszar rysowania" aria-label="Powiększ obszar rysowania" aria-pressed="false"><i data-icon="expand"></i></button>
+      </div>
+      <div class="coordinates dock" aria-label="Pozycja i kierunek żółwia">
+        <span>X <b id="x">0</b></span><span>Y <b id="y">0</b></span><span id="zc" hidden>Z <b id="z">0</b></span>
+        <span class="divider"></span>
+        <span class="angle"><i data-icon="angle"></i><b id="heading">0°</b></span>
+      </div>
+      <div class="zoom dock">
+        <button class="icon" id="minus" aria-label="Pomniejsz" title="Pomniejsz (−)"><i data-icon="minus"></i></button>
+        <button id="scale" aria-label="Ustaw powiększenie na 100%" title="Ustaw powiększenie na 100%">100%</button>
+        <button class="icon" id="plus" aria-label="Powiększ" title="Powiększ (+)"><i data-icon="plus"></i></button>
+        <span class="divider"></span>
+        <button class="icon" id="fit" aria-label="Dopasuj rysunek" title="Dopasuj rysunek"><i data-icon="fit"></i></button>
+      </div>
+    </section>
+  </main>
+  <div popover id="themes" class="popover" aria-label="Ustawienia motywu"></div>
+  <div popover id="files" class="popover" aria-label="Plik"></div>
+  <div popover id="navigation" class="popover" aria-label="Menu"></div>
+  <input type="file" accept=".logo,text/plain" hidden id="upload" aria-label="Otwórz plik Logo">
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header>
+      <h2 id="dialog-title"></h2>
+      <button class="icon" id="close" aria-label="Zamknij" title="Zamknij (Esc)"><i data-icon="close"></i></button>
+    </header>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

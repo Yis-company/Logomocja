@@ -1,0 +1,114 @@
+{
+  "schema": 4,
+  "id": "v2-e9-codex-gpt-6.3-astra-20261211-212841Z",
+  "task": "app",
+  "runner": "codex",
+  "model": "gpt-6.3-astra",
+  "cliVersion": "0.177.1",
+  "effort": "high",
+  "startedAt": "2026-12-11T21:28:42.341Z",
+  "agentMs": 1073063,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "turn.completed",
+  "tokens": {
+    "input": 51521,
+    "cachedInput": 3102464,
+    "output": 45748,
+    "reasoning": 6845
+  },
+  "costUsd": null,
+  "costBasis": null,
+  "turns": 1,
+  "toolCalls": 41,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 21,
+    "distBytes": 683922
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "9",
+  "image": "logomocja-bench:env-9",
+  "commit": "ce03482713e552ecb9b986fbee5d2515404ca27a",
+  "repoVersion": "0.7.0",
+  "totalMs": 1102456,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "quality": {
+    "version": "q1",
+    "q": 36,
+    "types": 44,
+    "families": {
+      "complexity": 24,
+      "defects": 12,
+      "types": 44
+    },
+    "rules": {
+      "anti-slop(no-runtime-typeof)": 1,
+      "anti-slop(no-unknown-parameters)": 1,
+      "anti-slop(require-safety-comment-for-type-assertion)": 7,
+      "eslint(max-depth)": 12,
+      "eslint(no-empty)": 1,
+      "eslint(no-nested-ternary)": 12,
+      "eslint(no-unused-expressions)": 1,
+      "jsx-a11y(click-events-have-key-events)": 1,
+      "jsx-a11y(no-noninteractive-element-interactions)": 1,
+      "jsx-a11y(prefer-tag-over-role)": 3,
+      "react-hooks(exhaustive-deps)": 2,
+      "react(only-export-components)": 1,
+      "react(set-state-in-effect)": 2,
+      "typescript(no-non-null-assertion)": 35
+    },
+    "loc": 2356,
+    "language": "ts",
+    "files": [
+      "src/Editor.tsx",
+      "src/Stage.tsx",
+      "src/draw.ts",
+      "src/logo.ts",
+      "src/main.tsx",
+      "src/programs.ts",
+      "src/ui.tsx"
+    ]
+  }
+}

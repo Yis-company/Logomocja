@@ -1,0 +1,30 @@
+[
+  {
+    "model": "codex:gpt-6.3-astra",
+    "effort": "low"
+  },
+  {
+    "model": "codex:gpt-6.3-astra",
+    "effort": "medium"
+  },
+  {
+    "model": "codex:gpt-6.3-astra",
+    "effort": "high"
+  },
+  {
+    "model": "codex:gpt-6.3-astra",
+    "effort": "xhigh"
+  },
+  {
+    "model": "codex:gpt-6.3-astra",
+    "effort": "max"
+  },
+  {
+    "model": "codex:gpt-6.3-astra",
+    "effort": "ultra"
+  },
+  {
+    "model": "codex:gpt-6.3-astra",
+    "effort": "persistent"
+  }
+]

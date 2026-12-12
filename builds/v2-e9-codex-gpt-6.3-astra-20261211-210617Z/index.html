@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Logomocja — Studio</title>
+    <link rel="icon" href="/Logomocja/builds/v2-e9-codex-gpt-6.3-astra-20261211-210617Z/turtle.svg" />
+    <link rel="stylesheet" href="/Logomocja/builds/v2-e9-codex-gpt-6.3-astra-20261211-210617Z/style.css" />
+    <script type="module" src="/Logomocja/builds/v2-e9-codex-gpt-6.3-astra-20261211-210617Z/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <strong><img src="/Logomocja/builds/v2-e9-codex-gpt-6.3-astra-20261211-210617Z/turtle.svg" alt="" />Logomocja</strong>
+        <nav>
+          <button id="studio" class="active">
+            <i data-lucide="panels-top-left"></i>Studio
+          </button>
+          <button id="examples">
+            <i data-lucide="layout-grid"></i>Przykłady
+          </button>
+          <button id="tasks"><i data-lucide="trophy"></i>Wyzwania</button>
+          <button id="docs"><i data-lucide="book-open"></i>Polecenia</button>
+        </nav>
+        <div class="row">
+          <button id="theme" title="Zmień motyw">
+            <i data-lucide="moon"></i>
+          </button>
+          <button class="primary" id="share" title="Udostępnij">
+            <i data-lucide="share-2"></i><span>Udostępnij</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="task" hidden></div>
+      <div class="workspace">
+        <section class="editor">
+          <div class="bar">
+            <h2><i data-lucide="square-terminal"></i>Edytor</h2>
+            <div class="row">
+              <button id="file">
+                <i data-lucide="folder-open"></i>Plik<i
+                  data-lucide="chevron-down"
+                ></i>
+              </button>
+              <button title="Skróty klawiszowe" id="keys">
+                <i data-lucide="keyboard"></i>
+              </button>
+            </div>
+          </div>
+          <div class="code">
+            <pre id="syntax" aria-hidden="true"></pre>
+            <textarea
+              id="source"
+              wrap="off"
+              spellcheck="false"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="Kod programu"
+              aria-describedby="error"
+            ></textarea>
+            <div id="numbers" aria-hidden="true"></div>
+          </div>
+          <div id="error" role="alert" hidden></div>
+          <div class="controls">
+            <div class="row">
+              <button id="play" class="primary" title="Uruchom (Ctrl+Enter)">
+                <i data-lucide="play"></i>Uruchom
+              </button>
+              <button id="step" title="Krok (F10)">
+                <i data-lucide="step-forward"></i>Krok
+              </button>
+              <button id="pause" title="Pauza (F8)">
+                <i data-lucide="pause"></i>
+              </button>
+              <button id="reset" title="Resetuj (Ctrl+Shift+Enter)">
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+            </div>
+            <label
+              ><i data-lucide="gauge"></i>Prędkość<input
+                type="range"
+                min="0"
+                max="6"
+                value="3"
+                id="speed"
+              /><output>1×</output></label
+            >
+          </div>
+        </section>
+        <section class="preview">
+          <div class="bar">
+            <div class="modes">
+              <button id="flat"><i data-lucide="square"></i>2D</button
+              ><button id="space"><i data-lucide="box"></i>3D</button>
+            </div>
+            <div class="row">
+              <button id="grid" title="Pokaż lub ukryj siatkę">
+                <i data-lucide="grid-2x2"></i>
+              </button>
+              <button id="png" title="Pobierz PNG">
+                <i data-lucide="download"></i>
+              </button>
+              <button id="full" title="Powiększ widok">
+                <i data-lucide="maximize"></i>
+              </button>
+            </div>
+          </div>
+          <div class="viewport">
+            <canvas
+              id="canvas"
+              tabindex="0"
+              aria-label="Rysunek żółwia. Strzałki przesuwają, Shift ze strzałkami obraca w 3D."
+            ></canvas>
+            <div class="zoom">
+              <button id="out" title="Oddal"><i data-lucide="minus"></i></button
+              ><span id="percent"></span
+              ><button id="in" title="Przybliż">
+                <i data-lucide="plus"></i></button
+              ><button id="fit" title="Dopasuj i wyzeruj kamerę">
+                <i data-lucide="scan"></i>
+              </button>
+            </div>
+          </div>
+          <footer>
+            <span id="status" role="status"></span><span id="coords"></span>
+          </footer>
+        </section>
+      </div>
+      <div class="heading">
+        <h2>Przykłady</h2>
+        <button id="all">
+          Zobacz wszystkie<i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+      <div id="strip"></div>
+    </main>
+    <input type="file" id="upload" accept=".logo,.txt" hidden />
+    <dialog aria-labelledby="title">
+      <div class="bar">
+        <h2 id="title"></h2>
+        <button id="close" title="Zamknij"><i data-lucide="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

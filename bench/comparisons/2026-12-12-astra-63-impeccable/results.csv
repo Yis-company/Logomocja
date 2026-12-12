@@ -1,0 +1,15 @@
+effort,condition,generation_min,elapsed_min,reported_tokens,input,cachedInput,output,reasoning,combined,stress,combined@open,stress@open,drawings,tests,result,notes
+low,Base,10.081,10.568,1439788,24196,1389824,25768,1895,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-codex-gpt-6.3-astra-20261211-210617Z/result.json,
+low,Impeccable,13.425,13.915,2508685,62324,2417280,29081,2370,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-071036Z/result.json,
+medium,Base,11.337,11.829,1400645,29838,1342976,27831,2129,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-codex-gpt-6.3-astra-20261211-211651Z/result.json,
+medium,Impeccable,13.548,14.036,2510463,58996,2419072,32395,1891,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-072432Z/result.json,
+high,Base,17.884,18.374,3199733,51521,3102464,45748,6845,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-codex-gpt-6.3-astra-20261211-212841Z/result.json,
+high,Impeccable,18.564,19.056,4912105,101269,4767360,43476,3664,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-073835Z/result.json,
+xhigh,Base,21.217,21.714,4531305,70830,4408320,52155,9623,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-codex-gpt-6.3-astra-20261211-214705Z/result.json,
+xhigh,Impeccable,25.182,26.058,4705772,92081,4557312,56379,7973,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-075740Z/result.json,"Original container recovered after host interruption. Elapsed time measured from run ID to scoring, includes host recovery delay."
+max,Base,30.346,30.847,9264238,91707,9097216,75315,13723,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-codex-gpt-6.3-astra-20261211-220848Z/result.json,
+max,Impeccable,29.175,29.674,7348341,111968,7166592,69781,10755,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-082344Z/result.json,
+ultra,Base,21.987,22.488,7221177,175057,6994560,51560,10326,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-codex-gpt-6.3-astra-20261211-223940Z/result.json,
+ultra,Impeccable,24.395,24.903,7143545,87605,6999168,56772,7773,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-085325Z/result.json,
+persistent,Base,51.976,52.658,19750626,129820,19501056,119750,34455,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-codex-gpt-6.3-astra-20261211-230209Z/result.json,
+persistent,Impeccable,81.838,82.38,35777292,504180,35106176,166936,42465,595/595,23/23,595/595,23/23,13/13,pass,bench/results/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-091821Z/result.json,

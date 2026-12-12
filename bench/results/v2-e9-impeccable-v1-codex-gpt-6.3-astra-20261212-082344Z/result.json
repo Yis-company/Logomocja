@@ -1,0 +1,118 @@
+{
+  "schema": 4,
+  "id": "v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-082344Z",
+  "task": "app",
+  "runner": "codex",
+  "model": "gpt-6.3-astra",
+  "cliVersion": "0.177.1",
+  "effort": "max",
+  "startedAt": "2026-12-12T08:23:44.886Z",
+  "agentMs": 1750519,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "turn.completed",
+  "tokens": {
+    "input": 111968,
+    "cachedInput": 7166592,
+    "output": 69781,
+    "reasoning": 10755
+  },
+  "costUsd": null,
+  "costBasis": null,
+  "turns": 1,
+  "toolCalls": 64,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 13,
+    "distBytes": 547586
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "9",
+  "image": "logomocja-bench:env-9",
+  "commit": "ce03482713e552ecb9b986fbee5d2515404ca27a",
+  "repoVersion": "0.7.0",
+  "totalMs": 1780444,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "layer": {
+    "id": "impeccable-v1",
+    "skillVersion": "4.7.0",
+    "engineVersion": "0.1.16",
+    "source": "https://github.com/pbakaus/impeccable",
+    "snapshotSource": "Installed shared Impeccable skill, copied verbatim except platform binaries",
+    "snapshotDate": "2026-11-03"
+  },
+  "baselineId": "v2-e9-codex-gpt-6.3-astra-20261211-220848Z",
+  "quality": {
+    "version": "q1",
+    "q": 15,
+    "types": 48,
+    "families": {
+      "complexity": 15,
+      "defects": 0,
+      "types": 48
+    },
+    "rules": {
+      "anti-slop(no-runtime-typeof)": 3,
+      "anti-slop(no-unknown-parameters)": 2,
+      "anti-slop(require-safety-comment-for-type-assertion)": 11,
+      "eslint(max-depth)": 7,
+      "eslint(no-nested-ternary)": 8,
+      "typescript(no-non-null-assertion)": 32
+    },
+    "loc": 1948,
+    "language": "ts",
+    "files": [
+      "src/challenges.ts",
+      "src/drawing.ts",
+      "src/editor.ts",
+      "src/examples.ts",
+      "src/icons.ts",
+      "src/interpreter.ts",
+      "src/language.ts",
+      "src/main.ts",
+      "src/manual.ts",
+      "src/storage.ts"
+    ]
+  }
+}
