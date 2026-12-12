@@ -1,0 +1,115 @@
+{
+  "schema": 4,
+  "id": "v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-071036Z",
+  "task": "app",
+  "runner": "codex",
+  "model": "gpt-6.3-astra",
+  "cliVersion": "0.177.1",
+  "effort": "low",
+  "startedAt": "2026-12-12T07:10:37.244Z",
+  "agentMs": 805480,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "turn.completed",
+  "tokens": {
+    "input": 62324,
+    "cachedInput": 2417280,
+    "output": 29081,
+    "reasoning": 2370
+  },
+  "costUsd": null,
+  "costBasis": null,
+  "turns": 1,
+  "toolCalls": 34,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 10,
+    "distBytes": 148457
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "9",
+  "image": "logomocja-bench:env-9",
+  "commit": "ce03482713e552ecb9b986fbee5d2515404ca27a",
+  "repoVersion": "0.7.0",
+  "totalMs": 834907,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "layer": {
+    "id": "impeccable-v1",
+    "skillVersion": "4.7.0",
+    "engineVersion": "0.1.16",
+    "source": "https://github.com/pbakaus/impeccable",
+    "snapshotSource": "Installed shared Impeccable skill, copied verbatim except platform binaries",
+    "snapshotDate": "2026-11-03"
+  },
+  "baselineId": "v2-e9-codex-gpt-6.3-astra-20261211-210617Z",
+  "quality": {
+    "version": "q1",
+    "q": 34,
+    "types": null,
+    "families": {
+      "complexity": 28,
+      "defects": 6,
+      "types": 3
+    },
+    "rules": {
+      "anti-slop(no-runtime-typeof)": 3,
+      "eslint(max-depth)": 12,
+      "eslint(no-console)": 1,
+      "eslint(no-empty)": 3,
+      "eslint(no-nested-ternary)": 16,
+      "eslint(no-unused-expressions)": 1,
+      "eslint(no-unused-vars)": 1
+    },
+    "loc": 1731,
+    "language": "js",
+    "files": [
+      "browser.mjs",
+      "examples.js",
+      "guide.js",
+      "logo.js",
+      "main.js",
+      "view.js"
+    ]
+  }
+}

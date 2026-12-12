@@ -1,0 +1,75 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @fontsource-variable/inter@5.3.1
++ @fontsource/jetbrains-mono@5.3.1
++ lucide@1.90.0
++ vite@8.4.2
+
+18 packages installed [44.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2198 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/turtle-C4NZc8g8.svg                                  0.58 kB │ gzip:  0.36 kB
+dist/index.html                                                  6.29 kB │ gzip:  2.13 kB
+dist/assets/jetbrains-mono-latin-ext-500-normal-Cut-4mMH.woff2   7.52 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2         10.25 kB
+dist/assets/jetbrains-mono-latin-ext-500-normal-ckzbgY84.woff   10.33 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2          11.23 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2           18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2              18.99 kB
+dist/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2      21.83 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2       25.96 kB
+dist/assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff       28.20 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2              48.25 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2          85.06 kB
+dist/assets/index-5Xoflfog.css                                  13.26 kB │ gzip:  4.07 kB
+dist/assets/index-BrAQa0Mt.js                                   37.86 kB │ gzip: 16.82 kB
+
+✓ built in 76ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+logo.test.js:
+(pass) Kwadrat [2.59ms]
+(pass) Gwiazda [0.38ms]
+(pass) Rozeta [1.16ms]
+(pass) Spirala [1.95ms]
+(pass) Wielokąty [2.19ms]
+(pass) Drzewo [9.78ms]
+(pass) Śnieżynka [7.91ms]
+(pass) Schody [0.10ms]
+(pass) Sześcian [0.06ms]
+(pass) Pierścień [0.05ms]
+(pass) Kula [0.47ms]
+(pass) Helisa [0.29ms]
+(pass) Drzewo 3D [3.70ms]
+(pass) aliases [2.69ms]
+(pass) arithmetic, whitespace and unary signs [0.48ms]
+(pass) lexical scopes, reassignment, forward calls, stop [0.34ms]
+(pass) conditions compare exactly and skip unevaluated bodies [0.06ms]
+(pass) parse errors and positions [0.34ms]
+(pass) runtime partial results [0.19ms]
+(pass) home, clear, zero distance and pen settings [0.06ms]
+(pass) local axes [0.08ms]
+(pass) limits [9.14ms]
+(pass) stepping is equivalent to run [0.09ms]
+(pass) mutual recursion keeps locals separate [0.07ms]
+(pass) conditional blocks do not take call frames, repeats do [0.31ms]
+(pass) accounting for completed blocks and calls [3.04ms]
+
+ 26 pass
+ 0 fail
+ 315 expect() calls
+Ran 26 tests across 1 file. [65.00ms]
+(exit 0)

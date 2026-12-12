@@ -1,0 +1,80 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.4.5
++ typescript@7.0.2
++ vite@8.4.2
++ @codemirror/commands@6.11.2
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/dm-sans@5.3.1
++ @fontsource-variable/jetbrains-mono@5.3.1
++ lucide@1.91.0
++ lz-string@1.5.0
+
+37 packages installed [63.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2221 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/turtle-ZqKNOx2N.svg                                       0.67 kB │ gzip:   0.36 kB
+dist/assets/jetbrains-mono-cyrillic-ext-wght-normal-EocZY2iu.woff2    2.02 kB
+dist/index.html                                                       6.77 kB │ gzip:   2.10 kB
+dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2      7.50 kB
+dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2           9.00 kB
+dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2       12.10 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2      15.19 kB
+dist/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2             18.22 kB
+dist/licenses.md                                                     23.87 kB
+dist/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2                 36.93 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2          40.40 kB
+dist/assets/index-D5eMU34c.css                                       23.60 kB │ gzip:   6.45 kB
+dist/assets/index-DjJZrfPi.js                                       351.25 kB │ gzip: 118.17 kB
+
+✓ built in 140ms
+$ tsc --noEmit && vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test tests/
+
+tests/language.test.ts:
+(pass) complete programs > Kwadrat [1.50ms]
+(pass) complete programs > Gwiazda [0.20ms]
+(pass) complete programs > Rozeta [0.37ms]
+(pass) complete programs > Spirala [1.48ms]
+(pass) complete programs > Wielokąty [0.76ms]
+(pass) complete programs > Drzewo [3.49ms]
+(pass) complete programs > Śnieżynka [1.76ms]
+(pass) complete programs > Schody [0.17ms]
+(pass) complete programs > Sześcian [0.27ms]
+(pass) complete programs > Pierścień [0.04ms]
+(pass) complete programs > Kula [0.45ms]
+(pass) complete programs > Helisa [1.10ms]
+(pass) complete programs > Drzewo 3D [0.56ms]
+(pass) all keyword aliases, comments and Polish capitals [0.55ms]
+(pass) arithmetic, associativity and unary chains [2.36ms]
+(pass) numbers and colors have strict syntax [0.13ms]
+(pass) pose, local turns, roll signs, home, pen, style and clear [0.24ms]
+(pass) nested loops and lexical repcount [0.10ms]
+(pass) assignments, branches and exact comparisons [0.25ms]
+(pass) forward procedure calls, recursion, local shadowing and stop [0.22ms]
+(pass) positions and error timing [0.21ms]
+(pass) hard source/token, frame, nesting and execution boundaries [7.24ms]
+(pass) a session steps exactly one instruction at a time [0.04ms]
+
+tests/challenges.test.ts:
+(pass) practice checks coverage independently of line order and styling [0.49ms]
+(pass) the initial program renders its complete pattern [0.32ms]
+
+ 25 pass
+ 0 fail
+ 470 expect() calls
+Ran 25 tests across 2 files. [33.00ms]
+(exit 0)

@@ -1,0 +1,102 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.4.5
++ @types/react@19.3.3
++ @types/react-dom@19.3.0
++ playwright@1.66.0
++ typescript@7.0.2
++ vite@8.4.2
++ @codemirror/commands@6.11.2
++ @codemirror/language@6.13.1
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/inter@5.3.1
++ @fontsource-variable/jetbrains-mono@5.3.1
++ @fontsource-variable/manrope@5.3.2
++ lucide-react@1.90.0
++ lz-string@1.5.0
++ react@19.3.1
++ react-dom@19.3.1
+
+46 packages installed [67.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2232 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/turtle-D7Uiy9ie.svg                                    0.80 kB │ gzip:  0.42 kB
+dist/index.html                                                    1.15 kB │ gzip:  0.46 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB
+dist/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2              24.53 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2                48.25 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2            85.06 kB
+dist/assets/index-BMOz7sBm.css                                    19.15 kB │ gzip:  5.32 kB
+dist/assets/rolldown-runtime-Dl_DZoUm.js                           0.59 kB │ gzip:  0.35 kB
+dist/assets/index-C5SHKzB2.js                                     68.57 kB │ gzip: 26.08 kB
+dist/assets/react-YQh7oD7z.js                                    218.22 kB │ gzip: 68.14 kB
+dist/assets/editor-BnV1P5DR.js                                   279.20 kB │ gzip: 90.07 kB
+
+✓ built in 133ms
+$ tsc --noEmit && vite build
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+tests/language.test.ts:
+(pass) drawing > examples and identical plane [18.03ms]
+(pass) drawing > aliases, pen, colors, return home [0.10ms]
+(pass) drawing > clear only removes previous strokes [0.03ms]
+(pass) drawing > roll pitch and yaw follow the local basis [0.19ms]
+(pass) drawing > negative, decimal angles and pen-up home [0.03ms]
+(pass) arguments and control flow > precedence, unary operators and spacing [0.13ms]
+(pass) arguments and control flow > two arguments, comparisons and no implicit epsilon [0.05ms]
+(pass) arguments and control flow > recursion, stop unwinds loops, locals shadow globals [0.05ms]
+(pass) arguments and control flow > a procedure does not inherit caller scope [0.04ms]
+(pass) arguments and control flow > lexical repeat count and reassignment [0.03ms]
+(pass) arguments and control flow > stepping tracks the completed command [0.02ms]
+(pass) validation and resource bounds > invalid lexical forms and parse errors discard everything [0.12ms]
+(pass) validation and resource bounds > argument failures preserve the drawn prefix and point to the expression start [0.09ms]
+(pass) validation and resource bounds > source length, tokens, brackets, frames, operations and coordinates [7.55ms]
+(pass) boundary cases > procedure arguments and reassigned parameters can share names with procedures [0.09ms]
+(pass) boundary cases > stops inside nested branches end only the closest call [0.04ms]
+(pass) boundary cases > mutual recursion, forward names and procedure-local lookup [0.05ms]
+(pass) boundary cases > limits include exits but exclude expressions and skipped blocks [9.77ms]
+(pass) boundary cases > 3D rotations are reversible and orthogonal [0.07ms]
+
+tests/challenges.test.ts:
+(pass) all challenges accept the target and reject partial, extra and invalid strokes [1.79ms]
+(pass) equivalent paths, split sides and small differences are accepted [0.23ms]
+
+ 21 pass
+ 0 fail
+ 240 expect() calls
+Ran 21 tests across 2 files. [42.00ms]
+(exit 0)

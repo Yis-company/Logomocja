@@ -1,0 +1,104 @@
+{
+  "schema": 4,
+  "id": "v2-e9-codex-gpt-6.3-astra-20261211-210617Z",
+  "task": "app",
+  "runner": "codex",
+  "model": "gpt-6.3-astra",
+  "cliVersion": "0.177.1",
+  "effort": "low",
+  "startedAt": "2026-12-11T21:06:17.348Z",
+  "agentMs": 604845,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "turn.completed",
+  "tokens": {
+    "input": 24196,
+    "cachedInput": 1389824,
+    "output": 25768,
+    "reasoning": 1895
+  },
+  "costUsd": null,
+  "costBasis": null,
+  "turns": 1,
+  "toolCalls": 32,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 11,
+    "distBytes": 228032
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "9",
+  "image": "logomocja-bench:env-9",
+  "commit": "ce03482713e552ecb9b986fbee5d2515404ca27a",
+  "repoVersion": "0.7.0",
+  "totalMs": 634071,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "quality": {
+    "version": "q1",
+    "q": 38,
+    "types": null,
+    "families": {
+      "complexity": 31,
+      "defects": 7,
+      "types": 0
+    },
+    "rules": {
+      "eslint(max-depth)": 17,
+      "eslint(no-console)": 1,
+      "eslint(no-empty)": 3,
+      "eslint(no-nested-ternary)": 14,
+      "eslint(no-unused-expressions)": 1,
+      "eslint(no-unused-vars)": 2
+    },
+    "loc": 1603,
+    "language": "js",
+    "files": [
+      "app.js",
+      "examples.js",
+      "logo.js",
+      "serve.js",
+      "view.js"
+    ]
+  }
+}

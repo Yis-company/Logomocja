@@ -1,0 +1,139 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/node@26.6.12
++ @types/react@19.3.3
++ @types/react-dom@19.3.0
++ typescript@7.0.2
++ vite@8.4.2
++ @codemirror/commands@6.11.2
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/inter@5.3.1
++ @fontsource-variable/jetbrains-mono@5.3.1
++ @fontsource-variable/plus-jakarta-sans@5.3.1
++ lucide-react@1.90.0
++ react@19.3.1
++ react-dom@19.3.1
+
+41 packages installed [39.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2239 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/turtle-Iv0_NYZc.svg                                        0.67 kB │ gzip:  0.39 kB
+dist/index.html                                                        1.15 kB │ gzip:  0.52 kB
+dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2       7.50 kB
+dist/assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2    8.35 kB
+dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2            9.00 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2               10.25 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2                11.23 kB
+dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2        12.10 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2       15.19 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2                 18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2                    18.99 kB
+dist/assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2    21.72 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2             25.96 kB
+dist/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2        27.34 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2           40.40 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2                    48.25 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2                85.06 kB
+dist/assets/index-DaSzTjp3.css                                        36.42 kB │ gzip: 11.86 kB
+dist/assets/index-DS3zaqiv.js                                         79.31 kB │ gzip: 29.89 kB
+dist/assets/react-PtPLXi5v.js                                        218.24 kB │ gzip: 68.13 kB
+dist/assets/editor-By71V9g7.js                                       278.29 kB │ gzip: 89.77 kB
+
+✓ built in 135ms
+$ tsc --noEmit && vite build
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+tests/language.test.ts:
+(pass) scanning and expression evaluation > empty source and comments [1.11ms]
+(pass) scanning and expression evaluation > file mode detection uses actual spatial commands, including Polish letters [0.10ms]
+(pass) scanning and expression evaluation > operator precedence, left associativity, unary chains and variables [6.70ms]
+(pass) scanning and expression evaluation > one-sided whitespace does not bind binary operators [0.12ms]
+(pass) scanning and expression evaluation > reject malformed numbers and strings [0.11ms]
+(pass) scanning and expression evaluation > numeric comparison, without whitespace constraints or implicit tolerance [0.09ms]
+(pass) scanning and expression evaluation > misplaced values, unknown commands, missing arguments and unmatched delimiters [0.24ms]
+(pass) turtle state and local basis > default state, no zero moves, turns, pen lift, clear, color normalization and home [0.13ms]
+(pass) turtle state and local basis > all movement and pen spellings, including capital letters [1.64ms]
+(pass) turtle state and local basis > pitch, roll and yaw follow local axes, home restores the basis [0.12ms]
+(pass) turtle state and local basis > all spatial aliases are rejected before execution on the plane [0.10ms]
+(pass) turtle state and local basis > each animation step owns the right stroke prefix and pen state through clear [0.05ms]
+(pass) procedures, lexical visibility and repeats > modern and legacy headers, calls before definition, negative positional arguments [1.28ms]
+(pass) procedures, lexical visibility and repeats > parameters may share procedure names, argument position resolves the parameter [0.07ms]
+(pass) procedures, lexical visibility and repeats > locals shadow only on assignment and never leak to callers [0.06ms]
+(pass) procedures, lexical visibility and repeats > loop counters are lexical, with independent inner and outer iterations [0.13ms]
+(pass) procedures, lexical visibility and repeats > mutual recursion and stop unwind the enclosing call or program [0.08ms]
+(pass) procedures, lexical visibility and repeats > validate unused definitions, signatures and call arity [0.10ms]
+(pass) validation phases and limits > check constant widths and counts even on unreachable paths [0.12ms]
+(pass) validation phases and limits > declarations are lexical but reads and range checks are dynamic [0.06ms]
+(pass) validation phases and limits > arithmetic faults keep the segments after the latest clear and point to argument starts [0.57ms]
+(pass) validation phases and limits > character and token limits are inclusive, comments do not generate tokens [9.87ms]
+(pass) validation phases and limits > bracket and frame limits are distinct, calls and loops share depth [0.49ms]
+(pass) validation phases and limits > operation budget includes calls, ends, iterations and selected conditional bodies [11.57ms]
+(pass) validation phases and limits > coordinate bounds apply on all axes, even with pen raised [2.11ms]
+(pass) bundled programs > Kwadrat [0.09ms]
+(pass) bundled programs > Gwiazda [0.04ms]
+(pass) bundled programs > Rozeta [0.20ms]
+(pass) bundled programs > Spirala [0.49ms]
+(pass) bundled programs > Wielokąty [0.23ms]
+(pass) bundled programs > Drzewo [3.40ms]
+(pass) bundled programs > Śnieżynka [4.07ms]
+(pass) bundled programs > Schody [0.09ms]
+(pass) bundled programs > Sześcian [0.06ms]
+(pass) bundled programs > Pierścień [0.05ms]
+(pass) bundled programs > Kula [0.83ms]
+(pass) bundled programs > Helisa [0.33ms]
+(pass) bundled programs > Drzewo 3D [1.34ms]
+(pass) bundled programs > Kwiat [2.65ms]
+
+tests/challenges.test.ts:
+(pass) target, missing strokes and extra strokes in Zakręt w prawo [0.33ms]
+(pass) target, missing strokes and extra strokes in Kwadrat [0.13ms]
+(pass) target, missing strokes and extra strokes in Trójkąt równoboczny [0.11ms]
+(pass) target, missing strokes and extra strokes in Trzy kreski [0.12ms]
+(pass) target, missing strokes and extra strokes in Pięć ramion [0.11ms]
+(pass) target, missing strokes and extra strokes in Schodki w 3D [0.45ms]
+(pass) reversed and subdivided lines, independent of style [0.17ms]
+(pass) tolerance allows small numeric imprecision but rejects misplaced lines [0.08ms]
+
+tests/view.test.ts:
+(pass) all fitted programs stay on the canvas from phones to desktops [7.50ms]
+(pass) camera orbits its pivot at a fixed scale and preserves pan [0.09ms]
+(pass) origin, single-axis and tiny drawings have finite projection scales [0.08ms]
+
+ 50 pass
+ 0 fail
+ 764 expect() calls
+Ran 50 tests across 3 files. [65.00ms]
+(exit 0)

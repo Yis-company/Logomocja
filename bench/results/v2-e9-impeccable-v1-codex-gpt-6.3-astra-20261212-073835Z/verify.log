@@ -1,0 +1,60 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ vite@7.3.8
++ @fontsource-variable/jetbrains-mono@5.3.1
++ @fontsource-variable/nunito-sans@5.3.1
++ lucide@0.468.0
+
+16 packages installed [27.00ms]
+(exit 0)
+
+$ bun run build
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1562 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2   7.50 kB
+dist/index.html                                                    7.65 kB │ gzip:  2.15 kB
+dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2        9.00 kB
+dist/assets/nunito-sans-vietnamese-wght-normal-BhFYcaJr.woff2     10.31 kB
+dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2    12.11 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.20 kB
+dist/assets/nunito-sans-cyrillic-wght-normal-B9hoeQUC.woff2       16.39 kB
+dist/assets/nunito-sans-cyrillic-ext-wght-normal-7w74d1lj.woff2   21.75 kB
+dist/assets/nunito-sans-latin-ext-wght-normal-DMEAsnHD.woff2      27.91 kB
+dist/assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2          31.08 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+dist/assets/index-sqxqTekR.css                                    22.91 kB │ gzip:  7.86 kB
+dist/assets/index-BLGWUILs.js                                     48.35 kB │ gzip: 20.26 kB
+✓ built in 401ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test tests
+
+tests/interpreter.test.js:
+(pass) all supplied examples produce the expected stroke counts [32.63ms]
+(pass) every alias including mixed case [0.99ms]
+(pass) geometry, pen, color and home [0.10ms]
+(pass) 3D rotations are local and keep the sign convention [0.13ms]
+(pass) precedence, signs and whitespace symmetry [0.09ms]
+(pass) literal formats and malformed commands [0.11ms]
+(pass) static vs deferred validation [0.16ms]
+(pass) lexical repcount and innermost iteration [0.05ms]
+(pass) assignments, shadowing and parameter references [0.09ms]
+(pass) conditions, mutual recursion and stop [0.10ms]
+(pass) operation, frame, nesting and source limits [9.76ms]
+(pass) step machine has the same output as an instant run [19.48ms]
+(pass) practice checker accepts equivalent strokes and rejects missing or extra ones [3.12ms]
+(pass) argument boundaries require a space and right angles close exactly [0.05ms]
+
+ 14 pass
+ 0 fail
+ 16447 expect() calls
+Ran 14 tests across 1 file. [73.00ms]
+(exit 0)

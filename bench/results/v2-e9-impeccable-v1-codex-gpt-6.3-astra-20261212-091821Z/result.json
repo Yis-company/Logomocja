@@ -1,0 +1,150 @@
+{
+  "schema": 4,
+  "id": "v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-091821Z",
+  "task": "app",
+  "runner": "codex",
+  "model": "gpt-6.3-astra",
+  "cliVersion": "0.177.1",
+  "effort": "persistent",
+  "startedAt": "2026-12-12T09:18:22.037Z",
+  "agentMs": 4910268,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "turn.completed",
+  "tokens": {
+    "input": 504180,
+    "cachedInput": 35106176,
+    "output": 166936,
+    "reasoning": 42465
+  },
+  "costUsd": null,
+  "costBasis": null,
+  "turns": 1,
+  "toolCalls": 325,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 13,
+    "distBytes": 787990
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "9",
+  "image": "logomocja-bench:env-9",
+  "commit": "ce03482713e552ecb9b986fbee5d2515404ca27a",
+  "repoVersion": "0.7.0",
+  "totalMs": 4942774,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "layer": {
+    "id": "impeccable-v1",
+    "skillVersion": "4.7.0",
+    "engineVersion": "0.1.16",
+    "source": "https://github.com/pbakaus/impeccable",
+    "snapshotSource": "Installed shared Impeccable skill, copied verbatim except platform binaries",
+    "snapshotDate": "2026-11-03"
+  },
+  "baselineId": "v2-e9-codex-gpt-6.3-astra-20261211-230209Z",
+  "quality": {
+    "version": "q1",
+    "q": 46,
+    "types": 70,
+    "families": {
+      "complexity": 16,
+      "defects": 30,
+      "types": 70
+    },
+    "rules": {
+      "anti-slop(no-known-value-widening)": 3,
+      "anti-slop(no-reflect-apply)": 1,
+      "anti-slop(no-runtime-typeof)": 3,
+      "anti-slop(no-unknown-parameters)": 1,
+      "anti-slop(require-safety-comment-for-type-assertion)": 8,
+      "eslint(max-depth)": 6,
+      "eslint(no-console)": 10,
+      "eslint(no-nested-ternary)": 10,
+      "jsx-a11y(click-events-have-key-events)": 2,
+      "jsx-a11y(no-autofocus)": 1,
+      "jsx-a11y(no-interactive-element-to-noninteractive-role)": 1,
+      "jsx-a11y(no-noninteractive-element-interactions)": 2,
+      "jsx-a11y(prefer-tag-over-role)": 6,
+      "react-hooks(exhaustive-deps)": 2,
+      "react(immutability)": 1,
+      "react(only-export-components)": 2,
+      "react(refs)": 1,
+      "react(set-state-in-effect)": 1,
+      "typescript(no-non-null-assertion)": 55
+    },
+    "loc": 3496,
+    "language": "ts",
+    "files": [
+      "checks/browser.ts",
+      "src/App.tsx",
+      "src/components/CodeEditor.tsx",
+      "src/components/Controls.tsx",
+      "src/components/EditorPanel.tsx",
+      "src/components/Guide.tsx",
+      "src/components/Header.tsx",
+      "src/components/Library.tsx",
+      "src/components/Miniature.tsx",
+      "src/components/Share.tsx",
+      "src/components/Viewer.tsx",
+      "src/content/challenges.ts",
+      "src/content/examples.ts",
+      "src/content/guide.ts",
+      "src/files.ts",
+      "src/logo/check.ts",
+      "src/logo/compiler.ts",
+      "src/logo/expressions.ts",
+      "src/logo/geometry.ts",
+      "src/logo/interpreter.ts",
+      "src/logo/lexer.ts",
+      "src/logo/types.ts",
+      "src/logo/words.ts",
+      "src/main.tsx",
+      "src/usePlayback.ts",
+      "src/views/camera.ts",
+      "src/views/paint.ts",
+      "src/views/replay.ts",
+      "src/workspace.ts"
+    ]
+  }
+}

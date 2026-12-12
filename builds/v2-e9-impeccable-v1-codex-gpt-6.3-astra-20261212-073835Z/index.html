@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logomocja · Pracownia Logo</title>
+    <link rel="icon" href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-073835Z/zolw.svg" />
+    <script type="module" crossorigin src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-073835Z/assets/index-BLGWUILs.js"></script>
+    <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-073835Z/assets/index-sqxqTekR.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-073835Z/zolw.svg" width="46" height="38" alt="" />Logomocja</div>
+      <nav aria-label="Nauka">
+        <button id="examples" data-icon="Shapes">Przykłady</button>
+        <button id="tasks" data-icon="Trophy">Wyzwania</button>
+        <button id="docs" data-icon="BookOpen">Polecenia</button>
+      </nav>
+      <div class="actions">
+        <button id="theme" class="icon" aria-label="Zmień motyw"></button>
+        <span class="divider"></span>
+        <button
+          id="file"
+          data-icon="Folder"
+          aria-expanded="false"
+          aria-controls="fileMenu"
+          aria-label="Plik"
+        >
+          <span>Plik</span><i data-icon="ChevronDown"></i>
+        </button>
+        <button id="share" class="border" data-icon="Share2" aria-label="Udostępnij">
+          <span>Udostępnij</span>
+        </button>
+        <div id="fileMenu" hidden>
+          <button id="new" data-icon="FilePlus2">Nowy program</button>
+          <button id="upload" data-icon="FolderOpen">Otwórz plik .logo</button>
+          <button id="download" data-icon="Download">Pobierz plik .logo</button>
+          <button id="export" data-icon="ImageDown">Pobierz obraz PNG</button>
+          <button id="restore" data-icon="History">Poprzednie wersje</button>
+          <button id="shortcuts" data-icon="Keyboard">Skróty klawiszowe</button>
+        </div>
+        <input type="file" accept=".logo,text/plain" id="inputFile" hidden />
+      </div>
+    </header>
+    <main>
+      <section id="editor" aria-label="Edytor programu">
+        <div class="paneHead">
+          <h1 data-icon="CodeXml">Edytor</h1>
+          <span class="divider"></span>
+          <button id="rename" title="Zmień nazwę programu" aria-label="Zmień nazwę programu">
+            <span id="filename"></span><i data-icon="Pencil"></i>
+          </button>
+          <div class="spacer"></div>
+          <button id="undo" class="icon" data-icon="Undo2" aria-label="Cofnij"></button>
+          <button id="redo" class="icon" data-icon="Redo2" aria-label="Ponów"></button>
+          <span class="divider"></span>
+          <button id="clear" class="icon" data-icon="Trash2" aria-label="Wyczyść edytor"></button>
+        </div>
+        <div id="task" hidden></div>
+        <div class="writing">
+          <div id="gutter" aria-hidden="true"></div>
+          <div class="source">
+            <pre id="highlight" aria-hidden="true"></pre>
+            <textarea
+              id="code"
+              wrap="off"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              aria-label="Kod programu Logo"
+              aria-describedby="error"
+              placeholder="Wpisz polecenia, np. np 80"
+            ></textarea>
+          </div>
+        </div>
+        <button id="error" hidden role="alert"></button>
+        <div class="metadata">
+          <span id="saved" data-icon="CheckCheck">Zapisano lokalnie</span>
+          <span id="location"></span>
+        </div>
+        <div class="execution">
+          <div class="transport">
+            <button id="run" class="primary" data-icon="Play" title="Uruchom (Ctrl + Enter)">
+              <span>Uruchom</span>
+            </button>
+            <button id="step" class="border" data-icon="StepForward" title="Krok (F10)">Krok</button>
+            <button
+              id="pause"
+              class="border icon"
+              data-icon="Pause"
+              aria-label="Pauza"
+              title="Pauza (F8)"
+            ></button>
+            <button
+              id="reset"
+              class="border icon"
+              data-icon="RotateCcw"
+              aria-label="Resetuj"
+              title="Resetuj (Shift + F5)"
+            ></button>
+          </div>
+          <div class="speed">
+            <label for="speed" data-icon="Gauge">Prędkość</label>
+            <input type="range" id="speed" min="0" max="8" value="4" step="1" />
+            <output for="speed" id="rate">1×</output>
+          </div>
+        </div>
+      </section>
+      <section id="stage" aria-label="Rysunek">
+        <div class="paneHead">
+          <div class="switch" role="group" aria-label="Tryb rysowania">
+            <button id="two" data-icon="Square" aria-pressed="true">2D</button>
+            <button id="three" data-icon="Box" aria-pressed="false">3D</button>
+          </div>
+          <div class="spacer"></div>
+          <button
+            id="grid"
+            class="icon"
+            data-icon="Grid3X3"
+            aria-pressed="true"
+            aria-label="Siatka"
+          ></button>
+          <button
+            id="turtle"
+            class="icon"
+            data-icon="Turtle"
+            aria-pressed="true"
+            aria-label="Pokaż żółwia"
+          ></button>
+          <span class="divider"></span>
+          <button id="png" data-icon="Download" title="Pobierz obraz PNG" aria-label="Pobierz obraz PNG">
+            <span>PNG</span>
+          </button>
+          <button id="expand" class="icon" data-icon="Maximize" aria-label="Powiększ widok"></button>
+        </div>
+        <div class="sheet">
+          <canvas
+            tabindex="0"
+            id="canvas"
+            aria-label="Rysunek żółwia"
+            aria-describedby="instructions"
+          ></canvas>
+          <div class="camera" hidden>
+            <button
+              id="pan"
+              class="icon"
+              data-icon="Hand"
+              aria-pressed="false"
+              aria-label="Przesuwanie kamery"
+            ></button>
+            <button
+              id="cameraReset"
+              class="icon"
+              data-icon="RotateCcw"
+              aria-label="Resetuj kamerę"
+            ></button>
+          </div>
+          <div class="measure" id="coords"></div>
+          <div class="zoom">
+            <button class="icon" id="minus" data-icon="Minus" aria-label="Oddal"></button>
+            <button id="percent" title="Przywróć powiększenie">100%</button>
+            <button class="icon" id="plus" data-icon="Plus" aria-label="Przybliż"></button>
+            <span class="divider"></span>
+            <button class="icon" id="fit" data-icon="Scan" aria-label="Dopasuj rysunek"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span id="status" role="status">Gotowe</span>
+      <span class="divider"></span>
+      <span id="count"></span>
+      <div class="spacer"></div>
+      <span id="instructions"></span>
+      <button id="keys" data-icon="Keyboard">Skróty klawiszowe</button>
+    </footer>
+    <dialog aria-labelledby="heading">
+      <div class="dialogHead">
+        <h2 id="heading"></h2>
+        <button id="close" class="icon" data-icon="X" aria-label="Zamknij"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

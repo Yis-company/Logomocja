@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logomocja — Studio Logo</title>
+    <link rel="icon" href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-072432Z/assets/turtle-BE6Yj6Sj.svg" />
+    <script type="module" crossorigin src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-072432Z/assets/index-DYi9bmJ0.js"></script>
+    <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-072432Z/assets/index-DQ2WoNiz.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-072432Z/assets/turtle-BE6Yj6Sj.svg" alt="" />Logomocja</div>
+      <nav>
+        <button id="files">
+          <i data-lucide="folder-open"></i>Plik<i data-lucide="chevron-down"></i>
+        </button>
+        <button id="tasks"><i data-lucide="trophy"></i>Wyzwania</button>
+        <button id="docs"><i data-lucide="book-open"></i>Pomoc</button>
+      </nav>
+      <span class="space"></span>
+      <button id="keys" title="Skróty klawiszowe"><i data-lucide="keyboard"></i></button>
+      <button id="theme" title="Zmień motyw"><i data-lucide="moon"></i></button>
+      <button id="share" class="outline" title="Udostępnij">
+        <i data-lucide="share-2"></i><span>Udostępnij</span>
+      </button>
+    </header>
+    <main>
+      <section id="editor">
+        <div class="row heading">
+          <i data-lucide="square-code"></i><strong id="filename"></strong><span class="space"></span>
+          <button id="copy" title="Kopiuj kod"><i data-lucide="copy"></i></button>
+          <button id="clear" title="Wyczyść kod"><i data-lucide="trash-2"></i></button>
+        </div>
+        <div id="mission" hidden></div>
+        <div id="codebox">
+          <pre id="highlight" aria-hidden="true"></pre>
+          <textarea
+            id="code"
+            aria-label="Kod programu"
+            spellcheck="false"
+            autocorrect="off"
+            autocapitalize="off"
+            autocomplete="off"
+            wrap="off"
+            aria-describedby="error"
+          ></textarea>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <div class="row actions">
+          <button id="play" class="primary" title="Uruchom (Ctrl + Enter)">
+            <i data-lucide="play"></i><span>Uruchom</span>
+          </button>
+          <button id="step" class="outline" title="Krok (F10)">
+            <i data-lucide="step-forward"></i>Krok
+          </button>
+          <button id="pause" class="outline" title="Pauza (F8)"><i data-lucide="pause"></i></button>
+          <button id="reset" class="outline" title="Resetuj (Shift + F8)">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <div class="row status">
+          <span id="status" role="status">Gotowe</span><span class="space"></span>
+          <label for="speed">Prędkość</label
+          ><input id="speed" type="range" min="0" max="6" value="3" /><output id="rate" for="speed"
+            >1×</output
+          >
+        </div>
+      </section>
+      <section id="plot" aria-label="Rysunek">
+        <canvas
+          tabindex="0"
+          id="canvas"
+          aria-label="Widok rysunku. Strzałki przesuwają lub obracają, Shift i strzałki przesuwają w 3D. Plus i minus zmieniają skalę. Home przywraca widok."
+        ></canvas>
+        <div class="modes row">
+          <button id="flat"><i data-lucide="square"></i>2D</button
+          ><button id="spatial"><i data-lucide="box"></i>3D</button>
+        </div>
+        <div class="row tools group">
+          <button id="grid" title="Pokaż lub ukryj siatkę"><i data-lucide="grid-2x2"></i></button>
+          <button id="png" title="Pobierz rysunek PNG"><i data-lucide="download"></i></button>
+          <button id="expand" title="Powiększ obszar rysunku"><i data-lucide="maximize"></i></button>
+        </div>
+        <div id="coords"></div>
+        <div class="row scale group">
+          <button id="minus" title="Oddal"><i data-lucide="minus"></i></button
+          ><button id="zoom" title="Skala 100%">100%</button
+          ><button id="plus" title="Przybliż"><i data-lucide="plus"></i></button>
+          <button id="fit" title="Dopasuj i przywróć widok"><i data-lucide="scan"></i></button>
+        </div>
+      </section>
+      <section id="shelf">
+        <div class="row">
+          <i data-lucide="shapes"></i>
+          <h2>Przykłady</h2>
+          <span class="space"></span>
+          <button id="all">Zobacz wszystkie<i data-lucide="arrow-up-right"></i></button>
+          <button class="outline" id="prev" title="Poprzednie przykłady">
+            <i data-lucide="chevron-left"></i>
+          </button>
+          <button class="outline" id="next" title="Następne przykłady">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+        <div id="examples"></div>
+      </section>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <h2 id="title"></h2>
+        <span class="space"></span><button id="close" title="Zamknij"><i data-lucide="x"></i></button>
+      </div>
+      <article></article>
+    </dialog>
+    <input type="file" id="file" accept=".logo,text/plain" hidden />
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

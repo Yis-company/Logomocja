@@ -1,0 +1,50 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ playwright@1.66.0
++ prettier@3.10.2
++ @fontsource-variable/dm-sans@5.3.1
++ @fontsource/jetbrains-mono@5.3.1
++ lucide@1.91.0
+
+6 packages installed [39.00ms]
+(exit 0)
+
+$ bun run build
+$ bun build.js
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+logo.test.js:
+(pass) Kwadrat [2.22ms]
+(pass) Gwiazda [0.21ms]
+(pass) Rozeta [0.61ms]
+(pass) Spirala [0.72ms]
+(pass) Wielokąty [0.43ms]
+(pass) Drzewo [4.23ms]
+(pass) Śnieżynka [5.68ms]
+(pass) Schody [0.13ms]
+(pass) Sześcian [0.09ms]
+(pass) Pierścień [0.08ms]
+(pass) Kula [0.63ms]
+(pass) Helisa [0.38ms]
+(pass) Drzewo 3D [4.40ms]
+(pass) Kolorowy kwiat [0.97ms]
+(pass) aliases [1.36ms]
+(pass) expressions [0.22ms]
+(pass) bad syntax never draws [0.24ms]
+(pass) runtime failures retain strokes at argument position [0.17ms]
+(pass) lexical repeat, local shadow, forward and recursive calls [0.09ms]
+(pass) orientation, pen and home [0.30ms]
+(pass) limits [9.23ms]
+(pass) steps [0.09ms]
+
+ 22 pass
+ 0 fail
+ 328 expect() calls
+Ran 22 tests across 1 file. [39.00ms]
+(exit 0)

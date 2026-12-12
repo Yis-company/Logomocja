@@ -6,7 +6,7 @@ FROM node:26.14.0-bookworm-slim
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates git curl python3 \
   && rm -rf /var/lib/apt/lists/* \
-  && npm install -g bun@1.4.5 @anthropic-ai/claude-code@2.1.334 @openai/codex@0.173.0 \
+  && npm install -g bun@1.4.5 @anthropic-ai/claude-code@2.1.334 @openai/codex@0.177.1 \
   && npm cache clean --force
 
 # The agent runs as a regular user: Claude Code refuses to bypass permissions as root.

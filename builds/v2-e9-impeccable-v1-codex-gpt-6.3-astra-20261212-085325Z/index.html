@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eff4f4">
+  <title>Logomocja — Studio żółwia</title>
+  <link rel="icon" href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-085325Z/zolw.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-085325Z/assets/index-pZ8EKRS6.js"></script>
+  <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-085325Z/assets/index-DXcidFmE.css">
+</head>
+<body>
+  <header>
+    <h1><img src="/Logomocja/builds/v2-e9-impeccable-v1-codex-gpt-6.3-astra-20261212-085325Z/zolw.svg" alt="" width="42" height="32">Logomocja</h1>
+    <nav aria-label="Nauka">
+      <button id="examples" aria-label="Przykłady"><i data-i="LayoutGrid"></i><span>Przykłady</span></button>
+      <button id="challenges" aria-label="Wyzwania"><i data-i="Trophy"></i><span>Wyzwania</span></button>
+      <button id="manual" aria-label="Polecenia i pomoc"><i data-i="BookOpen"></i><span>Polecenia</span></button>
+    </nav>
+    <div class="actions">
+      <button id="theme" class="icon" aria-label="Ciemny motyw"><i data-i="Moon"></i></button>
+      <span class="divider"></span>
+      <button id="files" aria-haspopup="true" aria-label="Plik" aria-expanded="false"><i data-i="Folder"></i><span>Plik</span><i class="chevron" data-i="ChevronDown"></i></button>
+      <button class="share" id="share" aria-label="Udostępnij"><i data-i="Share2"></i><span>Udostępnij</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="pane editor" aria-label="Edytor programu">
+      <div class="editor-bar">
+        <button id="filename" aria-expanded="false" aria-haspopup="true"><i data-i="CodeXml"></i><strong id="name">Kwiat.logo</strong><i class="chevron" data-i="ChevronDown"></i></button>
+        <div class="tools">
+          <button class="icon" id="undo" aria-label="Cofnij" title="Cofnij (Ctrl + Z)"><i data-i="Undo2"></i></button>
+          <button class="icon" id="redo" aria-label="Ponów" title="Ponów (Ctrl + Y)"><i data-i="Redo2"></i></button>
+          <span class="divider"></span>
+          <button class="icon" id="keys" title="Skróty klawiaturowe" aria-label="Skróty klawiaturowe"><i data-i="Keyboard"></i></button>
+        </div>
+      </div>
+      <aside id="task" hidden>
+        <div class="task-body"><canvas width="170" height="150" aria-label="Wzór rysunku"></canvas><div><strong></strong><p></p></div>
+          <button id="exitTask" class="icon" title="Opuść wyzwanie" aria-label="Opuść wyzwanie"><i data-i="X"></i></button>
+        </div>
+        <div class="task-actions"><button class="outline" id="check">Sprawdź</button><span id="feedback" aria-live="polite"></span></div>
+      </aside>
+      <div class="code-area">
+        <div class="lines" aria-hidden="true"><pre id="numbers"></pre></div>
+        <div class="overlay" aria-hidden="true"><pre id="highlight"></pre></div>
+        <textarea id="code" wrap="off" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Kod programu" aria-describedby="error" placeholder="Wpisz polecenia, np. np 100"></textarea>
+      </div>
+      <button id="error" hidden title="Przejdź do błędu"><i data-i="CircleAlert"></i><span role="alert"></span></button>
+      <div class="status">
+        <span id="state" role="status">Gotowe</span>
+        <span id="cursor">Wiersz 1, kol. 1</span>
+      </div>
+      <div class="playback">
+        <div class="controls">
+          <button id="run" class="primary" title="Uruchom (Ctrl + Enter)" aria-keyshortcuts="Control+Enter"><i data-i="Play"></i><span>Uruchom</span></button>
+          <button id="step" class="outline" title="Wykonaj krok (F10)" aria-keyshortcuts="F10"><i data-i="StepForward"></i>Krok</button>
+          <button id="pause" class="outline icon" title="Pauza (F8)" aria-label="Pauza" aria-keyshortcuts="F8"><i data-i="Pause"></i></button>
+          <button id="reset" class="outline icon" title="Resetuj (Shift + F5)" aria-label="Resetuj" aria-keyshortcuts="Shift+F5"><i data-i="RotateCcw"></i></button>
+        </div>
+        <label class="speed"><i data-i="Gauge"></i>Prędkość<input type="range" min="0" max="8" value="4" id="speed" aria-label="Prędkość animacji"><output for="speed" id="rate">1×</output></label>
+      </div>
+    </section>
+    <section class="pane stage" aria-label="Rysunek">
+      <canvas id="canvas" tabindex="0" aria-label="Rysunek żółwia. Strzałki przesuwają widok lub obracają kamerę w 3D. Shift i strzałki przesuwają kamerę. Plus i minus zmieniają powiększenie, zero przywraca widok."></canvas>
+      <div class="modes float" role="group" aria-label="Tryb rysowania">
+        <button id="flat" aria-label="2D" aria-pressed="true" title="Płaszczyzna"><i data-i="Square"></i>2D</button>
+        <button id="space" aria-label="3D" aria-pressed="false" title="Przestrzeń"><i data-i="Box"></i>3D</button>
+      </div>
+      <div class="view-tools">
+        <div class="float">
+          <button id="grid" class="icon" aria-pressed="true" title="Siatka" aria-label="Siatka"><i data-i="Grid3x3"></i></button>
+          <button id="marker" class="icon" aria-pressed="true" title="Żółw" aria-label="Żółw"><i data-i="Turtle"></i></button>
+        </div>
+        <div class="float">
+          <button id="expand" class="icon" aria-label="Powiększ obszar rysunku" title="Powiększ obszar rysunku"><i data-i="Maximize"></i></button>
+        </div>
+      </div>
+      <div class="coordinates float" aria-label="Pozycja żółwia">
+        <i data-i="Crosshair"></i><span>X <b id="x">0</b></span><span>Y <b id="y">0</b></span><span id="zLabel" hidden>Z <b id="z">0</b></span>
+        <span class="divider"></span><i data-i="Navigation"></i><b id="angle">0°</b>
+      </div>
+      <div class="zoom float">
+        <button id="out" class="icon" aria-label="Oddal" title="Oddal"><i data-i="Minus"></i></button>
+        <button id="percent" title="Powiększenie 100%">100%</button>
+        <button id="in" class="icon" aria-label="Przybliż" title="Przybliż"><i data-i="Plus"></i></button>
+        <span class="divider"></span>
+        <button id="fit" class="icon" title="Dopasuj rysunek" aria-label="Dopasuj rysunek"><i data-i="Scan"></i></button>
+        <button id="resetCamera" class="icon" title="Resetuj kamerę" aria-label="Resetuj kamerę" hidden><i data-i="RotateCcw"></i></button>
+      </div>
+    </section>
+  </main>
+  <div id="fileMenu" popover class="menu">
+    <button id="new"><i data-i="FilePlus2"></i>Nowy program</button>
+    <button id="rename"><i data-i="Pencil"></i>Zmień nazwę</button>
+    <button id="openFile"><i data-i="FolderOpen"></i>Otwórz plik .logo</button>
+    <button id="backups"><i data-i="History"></i>Poprzednie szkice</button>
+    <hr>
+    <button id="download"><i data-i="FileDown"></i>Pobierz program .logo</button>
+    <button id="png"><i data-i="ImageDown"></i>Eksportuj rysunek PNG</button>
+  </div>
+  <input type="file" id="file" hidden accept=".logo,text/plain">
+  <dialog aria-labelledby="dialogTitle">
+    <div class="dialog-top"><h2 id="dialogTitle"></h2><button class="icon" aria-label="Zamknij" id="close" autofocus><i data-i="X"></i></button></div>
+    <div class="content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logomocja — Studio</title>
+    <link rel="icon" href="/Logomocja/builds/v2-e9-codex-gpt-6.3-astra-20261211-211651Z/assets/turtle-C4NZc8g8.svg" />
+    <script type="module" crossorigin src="/Logomocja/builds/v2-e9-codex-gpt-6.3-astra-20261211-211651Z/assets/index-BrAQa0Mt.js"></script>
+    <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e9-codex-gpt-6.3-astra-20261211-211651Z/assets/index-5Xoflfog.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2042%2036'%3e%3cg%20stroke='%23102e30'%20stroke-width='2.3'%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3cpath%20fill='%2353d992'%20d='M6%2022%201.5%2019l2%206%205%201M9%2025l-2%206q0%203%206%202l4-7m5%200%203%207q6%201%206-2l-2-7'/%3e%3cpath%20fill='%2365e49d'%20d='M23%2023q5-4%205-11%200-7%206-7%206%200%206%208%200%206-8%206-1%209-11%209H12l-6-4Z'/%3e%3cpath%20fill='%230ab67c'%20d='M5%2023Q5%208%2017%208q12%200%2013%2015Z'/%3e%3cpath%20fill='%23ffda79'%20d='M5%2022h25l-1%204H6Z'/%3e%3cpath%20fill='%235be39c'%20d='m12%2016%205-4%206%204-2%206h-7Z'/%3e%3cpath%20fill='none'%20d='M17%2012V9m6%207%204-2m-15%202-4-2'/%3e%3c/g%3e%3ccircle%20cx='35'%20cy='12'%20r='1.65'%20fill='%23102e30'/%3e%3c/svg%3e" alt="" />Logomocja</div>
+        <nav>
+          <button id="studio" class="selected"><i data-lucide="panels-top-left"></i>Studio</button>
+          <button id="examples"><i data-lucide="shapes"></i>Przykłady</button>
+          <button id="tasks"><i data-lucide="trophy"></i>Wyzwania</button>
+          <button id="docs"><i data-lucide="book-open"></i>Pomoc</button>
+        </nav>
+        <div class="end">
+          <button id="theme" title="Zmień motyw"><i data-lucide="moon"></i></button
+          ><span class="divider"></span
+          ><button id="share" class="outline"><i data-lucide="share-2"></i>Udostępnij</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="toolbar card">
+        <button id="run" class="primary" title="Uruchom (Ctrl + Enter)">
+          <i data-lucide="play"></i><span>Uruchom</span>
+        </button>
+        <button id="step" title="Krok (F10)"><i data-lucide="step-forward"></i><span>Krok</span></button>
+        <button id="pause" title="Pauza (F8)"><i data-lucide="pause"></i><span>Pauza</span></button>
+        <button id="reset" title="Reset (Ctrl + Backspace)">
+          <i data-lucide="rotate-ccw"></i><span>Reset</span>
+        </button>
+        <span class="divider"></span>
+        <label for="speed"><i data-lucide="gauge"></i>Prędkość</label>
+        <input id="speed" type="range" min="0" max="8" value="4" /><output id="rate">1×</output>
+        <div class="switch">
+          <button id="flat"><i data-lucide="square"></i>2D</button
+          ><button id="space"><i data-lucide="box"></i>3D</button>
+        </div>
+      </div>
+      <section id="challenge" class="card" hidden></section>
+      <div class="workspace">
+        <section class="card panel editor">
+          <div class="bar">
+            <h2><i data-lucide="code-xml"></i>Edytor</h2>
+            <div class="end">
+              <button id="new" title="Nowy program"><i data-lucide="file-plus-2"></i></button
+              ><button id="load" title="Otwórz plik .logo"><i data-lucide="folder-open"></i></button
+              ><input id="file" type="file" accept=".logo,text/plain" hidden /><button
+                id="save"
+                title="Pobierz plik .logo"
+              >
+                <i data-lucide="download"></i>
+              </button>
+            </div>
+          </div>
+          <div class="code">
+            <pre id="numbers" aria-hidden="true"></pre>
+            <pre id="syntax" aria-hidden="true"></pre>
+            <textarea
+              id="source"
+              wrap="off"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              aria-label="Kod programu"
+            ></textarea>
+          </div>
+          <div id="error" role="alert" hidden></div>
+          <div class="status"><span id="state" role="status"></span><span id="caret"></span></div>
+        </section>
+        <section class="card panel" id="drawing">
+          <div class="bar">
+            <h2><i data-lucide="pen-tool"></i>Rysunek</h2>
+            <div class="end">
+              <button id="grid" title="Siatka" aria-pressed="true"><i data-lucide="grid-2x2"></i></button
+              ><button id="expand" title="Pełny ekran"><i data-lucide="maximize"></i></button
+              ><span class="divider"></span
+              ><button id="png" title="Pobierz obraz PNG"><i data-lucide="image-down"></i>PNG</button>
+            </div>
+          </div>
+          <div class="stage">
+            <canvas
+              id="canvas"
+              tabindex="0"
+              aria-label="Rysunek. Strzałki przesuwają widok, Shift i strzałki obracają kamerę, plus i minus zmieniają powiększenie."
+            ></canvas>
+            <div class="zoom">
+              <button id="minus" title="Pomniejsz"><i data-lucide="minus"></i></button
+              ><button id="percent" title="Skala początkowa">100%</button
+              ><button id="plus" title="Powiększ"><i data-lucide="plus"></i></button
+              ><span class="divider"></span
+              ><button id="fit" title="Dopasuj i wyzeruj kamerę"><i data-lucide="scan"></i></button>
+            </div>
+          </div>
+          <div class="status"><span id="coords"></span><span id="pen"></span></div>
+        </section>
+      </div>
+      <section class="quick">
+        <div class="row">
+          <h2>Przykłady</h2>
+          <button id="all">Zobacz wszystkie<i data-lucide="arrow-right"></i></button>
+        </div>
+        <div id="tiles"></div>
+      </section>
+    </main>
+    <dialog id="modal" aria-labelledby="heading">
+      <div class="bar">
+        <h2 id="heading"></h2>
+        <button id="close" title="Zamknij"><i data-lucide="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

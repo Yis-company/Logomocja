@@ -1,0 +1,118 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.4.5
++ @types/react@19.3.3
++ @types/react-dom@19.3.0
++ typescript@7.0.2
++ vite@8.4.2
++ @codemirror/autocomplete@6.20.4
++ @codemirror/commands@6.11.2
++ @codemirror/language@6.13.1
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/jetbrains-mono@5.3.1
++ @fontsource-variable/nunito-sans@5.3.1
++ lucide-react@1.90.0
++ react@19.3.1
++ react-dom@19.3.1
+
+43 packages installed [52.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2241 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                     1.01 kB │ gzip:  0.51 kB
+dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2    7.50 kB
+dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2         9.00 kB
+dist/assets/nunito-sans-vietnamese-wght-normal-BhFYcaJr.woff2      10.30 kB
+dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2     12.10 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2    15.19 kB
+dist/assets/nunito-sans-cyrillic-wght-normal-B9hoeQUC.woff2        16.38 kB
+dist/assets/nunito-sans-cyrillic-ext-wght-normal-7w74d1lj.woff2    21.75 kB
+dist/assets/nunito-sans-latin-ext-wght-normal-DMEAsnHD.woff2       27.90 kB
+dist/assets/nunito-sans-latin-wght-normal-BWQ3gi2K.woff2           31.07 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2        40.40 kB
+dist/assets/index-D2zbVuJW.css                                     32.62 kB │ gzip:  9.83 kB
+dist/assets/codemirror-w0vts5tW.js                                284.59 kB │ gzip: 91.77 kB
+dist/assets/index-YLSdpI0M.js                                     301.29 kB │ gzip: 98.47 kB
+
+✓ built in 134ms
+$ tsc --noEmit && vite build
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/context.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/context.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/lucide-react/dist/esm/Icon.mjs" may not be preserved when bundling.
+   ╭─[ node_modules/lucide-react/dist/esm/Icon.mjs:2:1 ]
+   │
+ 2 │ "use client";
+   │ ──────┬──────  
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+tests/language.test.ts:
+(pass) tokens and expressions > comments, indentation, line breaks, accents and case [1.19ms]
+(pass) tokens and expressions > only unsigned decimal literals are recognized [0.15ms]
+(pass) tokens and expressions > operators respect precedence, associativity and stacked unary signs [0.30ms]
+(pass) tokens and expressions > comparisons need no spaces and use exact arithmetic [0.29ms]
+(pass) tokens and expressions > expressions use explicit stacks, including maximum-length unary chains [5.07ms]
+(pass) commands and turtle geometry > all aliases are executable and highlighted [2.93ms]
+(pass) commands and turtle geometry > initial state, pen, style changes, backward movement, zero-length movement [0.13ms]
+(pass) commands and turtle geometry > clear preserves variables, position, pen, style and orientation [0.03ms]
+(pass) commands and turtle geometry > home draws only with pen down and resets the complete basis [0.04ms]
+(pass) commands and turtle geometry > 3D rotations are relative to the current orientation [0.22ms]
+(pass) blocks, procedures and variables > innermost lexical repetition counter is restored across nested loops and calls [0.16ms]
+(pass) blocks, procedures and variables > signs distinguish binary operators from separate positional arguments [0.10ms]
+(pass) blocks, procedures and variables > forward definitions, legacy headers, parameter reassignment, shadowing and repeat scope [0.08ms]
+(pass) blocks, procedures and variables > procedure and parameter names coexist in their respective positions [0.02ms]
+(pass) blocks, procedures and variables > stop exits the nearest procedure, or the whole program [0.04ms]
+(pass) blocks, procedures and variables > recursive calls have independent parameters and locals [0.04ms]
+(pass) blocks, procedures and variables > procedure boundaries, headers and name collisions are checked before execution [0.16ms]
+(pass) parse errors and execution errors > every branch and unused definition is validated before drawing [0.22ms]
+(pass) parse errors and execution errors > missing arguments point to the unexpected token or the command at EOF [0.18ms]
+(pass) parse errors and execution errors > constant range violations are parse errors, computed values are checked at execution [0.16ms]
+(pass) parse errors and execution errors > runtime failures point to the beginning of the argument and preserve the latest drawing [0.17ms]
+(pass) limits > character count includes comments, token count includes delimiters and signs [7.24ms]
+(pass) limits > bracket depth includes conditionals and unused bodies [0.19ms]
+(pass) limits > calls and repeats share a frame limit, conditionals are excluded [0.27ms]
+(pass) limits > the operation budget includes commands and each completed body [5.60ms]
+(pass) limits > coordinate bounds apply on all axes, including pen-up moves [0.07ms]
+(pass) step execution and examples > each step runs exactly one command with the correct source line [0.04ms]
+(pass) step execution and examples > no extra steps for empty programs, parse failures, or empty bodies [0.05ms]
+(pass) step execution and examples > all bundled programs render identically by stepping and running [14.62ms]
+
+tests/challenges.test.ts:
+(pass) Kwadrat — expected shape, wrong shape, unfinished and invalid programs [0.64ms]
+(pass) Trójkąt — expected shape, wrong shape, unfinished and invalid programs [0.12ms]
+(pass) Linia przerywana — expected shape, wrong shape, unfinished and invalid programs [0.10ms]
+(pass) Pięć ramion — expected shape, wrong shape, unfinished and invalid programs [0.17ms]
+(pass) Trzy stopnie — expected shape, wrong shape, unfinished and invalid programs [0.17ms]
+(pass) Sześcian — expected shape, wrong shape, unfinished and invalid programs [0.30ms]
+(pass) reversed, retraced, restyled and subdivided edges [0.14ms]
+(pass) tiny closing segments do not change the outline [0.14ms]
+
+ 37 pass
+ 0 fail
+ 823 expect() calls
+Ran 37 tests across 2 files. [48.00ms]
+(exit 0)

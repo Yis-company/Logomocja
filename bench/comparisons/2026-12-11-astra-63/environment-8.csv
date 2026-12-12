@@ -1,0 +1,8 @@
+effort,cli,status,reason,elapsed_ms,input_tokens,output_tokens,score,result
+low,0.173.0,failed,The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.,4036,0,0,,bench/results/v2-e8-codex-gpt-6.3-astra-20261211-205751Z/result.json
+medium,0.173.0,failed,The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.,3781,0,0,,bench/results/v2-e8-codex-gpt-6.3-astra-20261211-205755Z/result.json
+high,0.173.0,failed,The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.,3899,0,0,,bench/results/v2-e8-codex-gpt-6.3-astra-20261211-205759Z/result.json
+xhigh,0.173.0,failed,The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.,3762,0,0,,bench/results/v2-e8-codex-gpt-6.3-astra-20261211-205804Z/result.json
+max,0.173.0,failed,The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.,4033,0,0,,bench/results/v2-e8-codex-gpt-6.3-astra-20261211-205808Z/result.json
+ultra,0.173.0,failed,The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.,3492,0,0,,bench/results/v2-e8-codex-gpt-6.3-astra-20261211-205812Z/result.json
+persistent,0.173.0,failed,The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account.,3835,0,0,,bench/results/v2-e8-codex-gpt-6.3-astra-20261211-205816Z/result.json

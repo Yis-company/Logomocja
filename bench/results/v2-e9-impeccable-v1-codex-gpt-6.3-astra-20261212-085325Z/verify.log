@@ -1,0 +1,82 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ typescript@5.9.3
++ vite@7.3.8
++ @fontsource-variable/dm-sans@5.3.1
++ @fontsource-variable/jetbrains-mono@5.3.1
++ lucide@1.91.0
+
+17 packages installed [36.00ms]
+(exit 0)
+
+$ bun run build
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2207 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2   7.50 kB
+dist/index.html                                                    7.53 kB │ gzip:  2.47 kB
+dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2        9.00 kB
+dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2    12.11 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.20 kB
+dist/assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2          18.23 kB
+dist/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2              36.93 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+dist/assets/index-DXcidFmE.css                                    24.84 kB │ gzip:  8.64 kB
+dist/assets/index-pZ8EKRS6.js                                     53.25 kB │ gzip: 21.60 kB
+✓ built in 458ms
+$ tsc --noEmit && vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+tests/language.test.ts:
+(pass) Przykłady > Kwadrat [1.81ms]
+(pass) Przykłady > Gwiazda [0.32ms]
+(pass) Przykłady > Rozeta [0.75ms]
+(pass) Przykłady > Spirala [0.89ms]
+(pass) Przykłady > Wielokąty [0.76ms]
+(pass) Przykłady > Drzewo [4.07ms]
+(pass) Przykłady > Śnieżynka [3.50ms]
+(pass) Przykłady > Schody [0.08ms]
+(pass) Przykłady > Sześcian [0.05ms]
+(pass) Przykłady > Pierścień [0.03ms]
+(pass) Przykłady > Kula [0.29ms]
+(pass) Przykłady > Helisa [0.21ms]
+(pass) Przykłady > Drzewo 3D [0.74ms]
+(pass) Przykłady > Kwiat [1.25ms]
+(pass) Geometria i pisak [0.23ms]
+(pass) Obroty w układzie lokalnym [0.33ms]
+(pass) Arytmetyka [2.99ms]
+(pass) Pozycje błędów składni i zakresu [0.24ms]
+(pass) Błędy wykonania i wyczyszczenie [0.20ms]
+(pass) Procedury, parametry i zasięg [0.18ms]
+(pass) Powtórzenia i liczniki leksykalne [0.04ms]
+(pass) Limity operacji i stosu [6.06ms]
+(pass) Kąty proste i powrót do początku [0.09ms]
+(pass) Wywołania z osobnymi argumentami [0.04ms]
+(pass) Limity ramek dotyczą tylko wykonanych pętli i procedur [0.17ms]
+(pass) Taki sam kolor i grubość po dom, pod oraz czyść [0.03ms]
+(pass) Walidacja martwych gałęzi [0.05ms]
+(pass) Ślad kroków obejmuje wcześniejsze rysunki sprzed czyść [0.05ms]
+
+tests/challenges.test.ts:
+(pass) Wyzwanie — Pierwszy odcinek [0.20ms]
+(pass) Wyzwanie — Zakręt w prawo [0.07ms]
+(pass) Wyzwanie — Trójkąt równoboczny [0.10ms]
+(pass) Wyzwanie — Prostokąt [0.06ms]
+(pass) Wyzwanie — Dwie kreski [0.04ms]
+(pass) Wyzwanie — Sześciokąt [0.06ms]
+(pass) Wyzwanie — Brama w 3D [0.03ms]
+(pass) Rozwiązanie alternatywne, niepełne i z dodatkowymi liniami [0.46ms]
+
+ 36 pass
+ 0 fail
+ 325 expect() calls
+Ran 36 tests across 2 files. [36.00ms]
+(exit 0)
