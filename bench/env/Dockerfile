@@ -1,12 +1,12 @@
 # Agent environment. Any change here, to the CLI flags in bench/runners.ts, to
 # bench/agent.ts or to the verification steps must bump bench/env/VERSION.
 # Image tag: logomocja-bench:env-<VERSION>. Only staged inputs mount at run time.
-FROM node:26.14.0-bookworm-slim
+FROM node:26.15.0-bookworm-slim
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates git curl python3 \
   && rm -rf /var/lib/apt/lists/* \
-  && npm install -g bun@1.4.5 @anthropic-ai/claude-code@2.1.334 @openai/codex@0.177.1 \
+  && npm install -g bun@1.4.5 @anthropic-ai/claude-code@2.1.348 @openai/codex@0.178.0 \
   && npm cache clean --force
 
 # The agent runs as a regular user: Claude Code refuses to bypass permissions as root.
