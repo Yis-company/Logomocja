@@ -1,5 +1,17 @@
 # logomocja
 
+## 0.8.0
+
+### Minor Changes
+
+- 454f580: Add playable GPT-6.3 Astra benchmarks for seven reasoning settings with and without Impeccable. Update the benchmark runner to Codex 0.177.1 in environment 9.
+- 4d76988: Add playable Claude Opus 5.6 benchmarks for five effort levels with and without Impeccable, and a comparison with Opus 5.5. Update the benchmark runner to Claude Code 2.1.354 in environment 11.
+
+### Patch Changes
+
+- 72bcd8c: Update dependencies to latest stable, move CI and the bench agent image to Node 26.14.0 and Bun 1.4.5, and bump the bench agent CLI pins (Claude Code 2.1.334, Codex 0.173.0).
+- 5f23b94: Update dependencies to latest stable, move CI and the bench agent image to Node 26.15.0, and bump the bench agent CLIs to Claude Code 2.1.348 and Codex 0.178.0 in environment 10.
+
 ## 0.7.0
 
 ### Minor Changes
