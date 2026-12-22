@@ -1,0 +1,135 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ typescript@7.1.2
++ vite@8.4.5
++ @fontsource-variable/overpass@5.3.1
++ @fontsource-variable/overpass-mono@5.3.1
+
+23 packages installed [24.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 21 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/overpass-mono-vietnamese-wght-normal-B_p7sZEm.woff2     6.94 kB
+dist/assets/overpass-vietnamese-wght-normal-BfgOsjc9.woff2          8.48 kB
+dist/assets/overpass-mono-cyrillic-ext-wght-normal-CM3vVNo5.woff2   9.84 kB
+dist/index.html                                                    13.22 kB │ gzip:  3.51 kB
+dist/assets/overpass-mono-cyrillic-wght-normal-BV0qkOfe.woff2      13.49 kB
+dist/assets/overpass-cyrillic-ext-wght-normal-B1PfurAb.woff2       16.70 kB
+dist/assets/overpass-mono-latin-wght-normal-CujxpGkb.woff2         22.01 kB
+dist/assets/overpass-cyrillic-wght-normal-Bb0oHPsy.woff2           27.44 kB
+dist/assets/overpass-mono-latin-ext-wght-normal-D14p1K_g.woff2     32.64 kB
+dist/assets/overpass-latin-wght-normal-qAR8M_co.woff2              39.38 kB
+dist/assets/overpass-latin-ext-wght-normal-DvafStyF.woff2          46.08 kB
+dist/assets/index-BClJPiv8.css                                     23.29 kB │ gzip:  5.86 kB
+dist/assets/index-CtXuSDW_.js                                      75.69 kB │ gzip: 29.31 kB
+
+✓ built in 74ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test test/
+
+test/check.test.ts:
+(pass) challenges > trojkat: solution passes, starter does not [2.50ms]
+(pass) challenges > schodki: solution passes, starter does not [2.05ms]
+(pass) challenges > przerywana: solution passes, starter does not [0.33ms]
+(pass) challenges > domek: solution passes, starter does not [2.71ms]
+(pass) challenges > kwiat: solution passes, starter does not [5.58ms]
+(pass) challenges > slimak: solution passes, starter does not [4.98ms]
+(pass) challenges > sierpinski: solution passes, starter does not [7.74ms]
+(pass) challenges > brama: solution passes, starter does not [0.20ms]
+(pass) challenges > ostroslup: solution passes, starter does not [1.06ms]
+(pass) challenges > order, direction, splitting and position do not matter [1.08ms]
+(pass) challenges > explains failures [1.33ms]
+(pass) permalink round trip [1.46ms]
+(pass) every reference example runs and draws [0.85ms]
+
+test/language.test.ts:
+(pass) lexer > case, accents, decomposed accents and comments [0.14ms]
+(pass) lexer > numbers [0.24ms]
+(pass) lexer > tokens may touch [0.03ms]
+(pass) lexer > windows line endings [0.81ms]
+(pass) lexer > unknown characters [0.09ms]
+(pass) expressions > 20 - 5 - 3 [0.03ms]
+(pass) expressions > 2 + 3 * 4
+(pass) expressions > 10 - 5
+(pass) expressions > 10-5
+(pass) expressions > -(3 - 5) [0.03ms]
+(pass) expressions > - -2 [0.01ms]
+(pass) expressions > 2 - -3 [0.01ms]
+(pass) expressions > 2--3 [0.02ms]
+(pass) expressions > 2*-3 [0.01ms]
+(pass) expressions > (2 + 3) * 4 [0.01ms]
+(pass) expressions > 24 / 4 / 2 [0.02ms]
+(pass) expressions > +5
+(pass) expressions > -2 * 3
+(pass) expressions > ((((7))))
+(pass) expressions > 10
+- 5
+(pass) expressions > binary operators need balanced spacing [0.55ms]
+(pass) expressions > unary minus starts the next argument [0.05ms]
+(pass) expressions > deep parentheses do not overflow [2.53ms]
+(pass) expressions > division by zero and overflow [0.14ms]
+(pass) expressions > comparisons are exact and ignore spacing [0.07ms]
+(pass) geometry > defaults [0.02ms]
+(pass) geometry > turns [0.05ms]
+(pass) geometry > pitch and roll [0.07ms]
+(pass) geometry > zero moves, pen and colour [0.03ms]
+(pass) geometry > home [0.07ms]
+(pass) geometry > clear keeps the turtle [0.03ms]
+(pass) geometry > flat programs match in both modes [8.71ms]
+(pass) repeat and conditionals > counter is the innermost one [0.08ms]
+(pass) repeat and conditionals > counter is lexical [0.08ms]
+(pass) repeat and conditionals > counts [0.09ms]
+(pass) repeat and conditionals > both branches [0.02ms]
+(pass) repeat and conditionals > conditional bodies are not frames [0.08ms]
+(pass) variables > locals shadow globals for the call only [0.03ms]
+(pass) variables > parameters can be reassigned, even when named like a procedure [0.02ms]
+(pass) variables > globals may be declared after the use [0.05ms]
+(pass) variables > unknown and forbidden names [0.06ms]
+(pass) procedures > both header styles and expression arguments [0.07ms]
+(pass) procedures > stop leaves the whole call [0.05ms]
+(pass) procedures > argument count [0.10ms]
+(pass) procedures > definition errors [0.14ms]
+(pass) error positions > missing arguments [0.11ms]
+(pass) error positions > stray values and brackets [0.08ms]
+(pass) error positions > unknown command suggests a fix [0.16ms]
+(pass) error positions > colours and widths [0.07ms]
+(pass) error positions > 3D commands in 2D [0.05ms]
+(pass) limits > source and tokens [7.27ms]
+(pass) limits > bracket depth [0.17ms]
+(pass) limits > frames [0.08ms]
+(pass) limits > operations [4.09ms]
+(pass) limits > coordinates [0.05ms]
+(pass) standard programs > there are thirteen
+(pass) standard programs > kwadrat [0.06ms]
+(pass) standard programs > gwiazda [0.02ms]
+(pass) standard programs > rozeta [0.04ms]
+(pass) standard programs > spirala [0.08ms]
+(pass) standard programs > wielokaty [0.08ms]
+(pass) standard programs > drzewo [0.49ms]
+(pass) standard programs > sniezynka [0.76ms]
+(pass) standard programs > schody [0.02ms]
+(pass) standard programs > szescian [0.03ms]
+(pass) standard programs > pierscien [0.02ms]
+(pass) standard programs > kula [1.03ms]
+(pass) standard programs > helisa [0.22ms]
+(pass) standard programs > drzewo3d [0.49ms]
+(pass) standard programs > closed shapes close exactly [0.04ms]
+(pass) trace replays to the same drawing [0.05ms]
+
+ 84 pass
+ 0 fail
+ 501 expect() calls
+Ran 84 tests across 2 files. [69.00ms]
+(exit 0)

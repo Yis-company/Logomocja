@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Logomocja</title>
+    <meta name="description" content="Polskie studio rysowania żółwiem: napisz program w Logo, uruchom go i patrz, jak żółw rysuje na płaszczyźnie i w przestrzeni." />
+    <meta name="theme-color" content="#fbcb19" />
+    <link rel="icon" href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-025044Z/assets/zolw-ASGO6hQg.svg" type="image/svg+xml" />
+    <link rel="preload" href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-025044Z/assets/osifont-BMt1gznX.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-025044Z/assets/atkinson-hyperlegible-next-Cjr0yQO4.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Before the first paint, so that a dark room never sees a white flash.
+      (function () {
+        var choice = null;
+        try {
+          choice = JSON.parse(localStorage.getItem('logomocja.motyw'));
+        } catch (e) {}
+        var dark = choice === 'dark' || (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <script type="module" crossorigin src="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-025044Z/assets/index-tR0wrTBm.js"></script>
+    <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-025044Z/assets/index-veoYioum.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Logomocja działa w przeglądarce i potrzebuje JavaScriptu. Włącz go, a potem odśwież stronę.</noscript>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Logomocja: rysowanie żółwiem w 2D i 3D</title>
+  <meta name="description" content="Pisz programy w polskim Logo i patrz, jak żółw rysuje na płaszczyźnie i w przestrzeni.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#17493d">
+  <link rel="icon" type="image/svg+xml" href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-011523Z/favicon.svg">
+  <script>
+    // Motyw przed pierwszym malowaniem, bez błysku.
+    try { const t = localStorage.getItem('logomocja.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <script type="module" crossorigin src="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-011523Z/assets/index-BUj7zAED.js"></script>
+  <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-011523Z/assets/index-DORH7jGu.css">
+</head>
+<body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header class="top">
+    <a class="brand" href="#/"><span class="blaze" aria-hidden="true"></span>Logomocja</a>
+    <nav aria-label="Główna">
+      <a href="#/" data-nav="work">Pracownia</a>
+      <a href="#/zadania" data-nav="tasks">Zadania</a>
+      <a href="#/jezyk" data-nav="reference">Polecenia</a>
+    </nav>
+    <button type="button" class="on-top" id="theme"></button>
+  </header>
+
+  <main id="tresc" tabindex="-1">
+    <section id="work" class="work" aria-label="Pracownia">
+      <h1 class="sr" id="work-title">Pracownia</h1>
+      <div class="desk">
+        <div class="bar" id="free-bar">
+          <div class="modes" role="group" aria-label="Tryb rysowania">
+            <button type="button" data-mode="2d" aria-pressed="true">2D</button>
+            <button type="button" data-mode="3d" aria-pressed="false">3D</button>
+          </div>
+          <button type="button" class="btn" popovertarget="examples" data-icon="shapes">Przykłady</button>
+          <button type="button" class="btn" popovertarget="file" data-icon="file">Program</button>
+          <button type="button" class="btn" id="share" data-icon="link">Udostępnij</button>
+        </div>
+        <section class="task" id="task" aria-label="Zadanie" hidden></section>
+        <div class="editor" id="editor"></div>
+        <div class="problem" id="problem"></div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Sterowanie programem">
+        <button type="button" class="btn primary" id="run" data-icon="play" title="Uruchom (Ctrl+Enter)">Uruchom</button>
+        <button type="button" class="btn" id="step" data-icon="step" title="Wykonaj jedno polecenie (F8)">Krok</button>
+        <button type="button" class="btn" id="pause" data-icon="pause" title="Pauza (F9)" disabled>Pauza</button>
+        <button type="button" class="btn" id="reset" data-icon="reset" title="Wyczyść rysunek (F10)">Od nowa</button>
+        <label class="tempo"><span>Tempo: <output id="tempo-name"></output></span>
+          <input type="range" id="tempo" min="0" max="5" step="1"></label>
+      </div>
+
+      <div class="sheet" id="sheet">
+        <canvas id="plane" tabindex="0" role="img" aria-label="Rysunek żółwia na płaszczyźnie. Strzałki przesuwają kartkę, plus i minus zmieniają skalę, zero dopasowuje."></canvas>
+        <canvas id="space" tabindex="0" role="img" aria-label="Rysunek żółwia w przestrzeni. Strzałki obracają kamerę, plus i minus przybliżają i oddalają, zero dopasowuje." hidden></canvas>
+        <div class="no3d" id="no3d" hidden></div>
+        <div class="tools" role="group" aria-label="Widok">
+          <button type="button" id="zoom-in" data-icon="zoomIn" aria-label="Przybliż" title="Przybliż (+)"></button>
+          <button type="button" id="zoom-out" data-icon="zoomOut" aria-label="Oddal" title="Oddal (-)"></button>
+          <button type="button" id="fit" data-icon="fit" aria-label="Dopasuj rysunek" title="Dopasuj rysunek (0)"></button>
+          <button type="button" id="camera" data-icon="camera" aria-label="Przywróć początkowe ustawienie kamery" title="Przywróć początkowe ustawienie kamery" hidden></button>
+          <button type="button" id="paper" data-icon="sheet" aria-pressed="false" aria-label="Odwróć jasność kartki" title="Odwróć jasność kartki"></button>
+          <button type="button" id="png" data-icon="image" aria-label="Pobierz rysunek PNG" title="Pobierz rysunek PNG"></button>
+        </div>
+        <p class="status" id="status"></p>
+      </div>
+    </section>
+
+    <section id="tasks" class="page" hidden></section>
+    <section id="reference" class="page reference" hidden></section>
+  </main>
+
+  <div id="examples" popover class="pop examples" aria-label="Przykłady"></div>
+  <div id="file" popover class="pop" aria-label="Program"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+  <input type="file" id="open-file" accept=".logo,.txt,.lgo,text/plain" hidden>
+  <noscript>Logomocja potrzebuje JavaScriptu. Włącz go w ustawieniach przeglądarki.</noscript>
+</body>
+</html>

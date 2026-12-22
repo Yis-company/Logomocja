@@ -1,0 +1,157 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ @types/three@0.188.0
++ typescript@7.1.2
++ vite@8.4.5
++ @codemirror/commands@6.11.2
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/red-hat-mono@5.3.1
++ @fontsource-variable/signika@5.3.1
++ fflate@0.8.4
++ three@0.188.0
+
+43 packages installed [76.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 51 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                  1.42 kB │ gzip:   0.73 kB
+dist/assets/red-hat-mono-latin-ext-wght-normal-BQQ6IFDA.woff2   11.72 kB
+dist/assets/signika-vietnamese-wght-normal-BW2yw0Vl.woff2       11.92 kB
+dist/assets/red-hat-mono-latin-wght-normal-Dwfc5A3M.woff2       22.41 kB
+dist/assets/signika-latin-ext-wght-normal-cpNNfbyE.woff2        36.53 kB
+dist/assets/signika-latin-wght-normal-bLA4Dcei.woff2            42.24 kB
+dist/assets/index-CaFDjqFm.css                                  22.87 kB │ gzip:   6.30 kB
+dist/assets/index-3JUm1hgl.js                                  382.32 kB │ gzip: 129.43 kB
+dist/assets/view3d-BHCdcnFg.js                                 598.63 kB │ gzip: 148.76 kB
+
+✓ built in 202ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+tests/lang.test.ts:
+(pass) leksyka > wielkość liter i pisownia polska oraz angielska [1.94ms]
+(pass) leksyka > komentarze, puste programy, końce wierszy [1.09ms]
+(pass) leksyka > liczby [0.24ms]
+(pass) leksyka > kolory [0.17ms]
+(pass) leksyka > obce znaki [0.09ms]
+(pass) wyrażenia > kolejność i łączność [0.12ms]
+(pass) wyrażenia > znaki przed wartością [0.16ms]
+(pass) wyrażenia > spacje wokół działań [0.19ms]
+(pass) wyrażenia > postać :nazwa [0.04ms]
+(pass) wyrażenia > dzielenie przez zero i przepełnienie zatrzymują program [0.33ms]
+(pass) wyrażenia > tysiące nawiasów i znaków nie wyczerpują stosu [2.90ms]
+(pass) wyrażenia > braki w wyrażeniach [0.66ms]
+(pass) żółw > stan początkowy i odcinki [0.09ms]
+(pass) żółw > obroty w płaszczyźnie [0.19ms]
+(pass) żółw > pochylanie i przechylanie [0.10ms]
+(pass) żółw > pióro, kolor i grubość trwają do zmiany [0.09ms]
+(pass) żółw > dom [0.30ms]
+(pass) żółw > czyść zapomina odcinki, a zostawia resztę [0.09ms]
+(pass) żółw > grubość [0.20ms]
+(pass) żółw > polecenia 3D są błędem w 2D [0.29ms]
+(pass) powtórzenia > liczba powtórzeń [0.16ms]
+(pass) powtórzenia > nrpowt [0.37ms]
+(pass) powtórzenia > nrpowt po wywołaniu procedury wraca do swojej pętli [0.14ms]
+(pass) powtórzenia > nawiasy [0.13ms]
+(pass) zmienne > przypisanie i zmiana [0.08ms]
+(pass) zmienne > zakres lokalny zasłania globalny [0.10ms]
+(pass) zmienne > parametr można zmienić [0.26ms]
+(pass) zmienne > nazwy nieznane to błąd całego programu [0.16ms]
+(pass) zmienne > zmienna bez wartości to błąd wykonania [0.33ms]
+(pass) zmienne > niedozwolone nazwy [0.16ms]
+(pass) warunki > porównania [0.48ms]
+(pass) warunki > postać warunku [0.09ms]
+(pass) procedury > parametry i wywołania [0.17ms]
+(pass) procedury > parametr o nazwie procedury [0.02ms]
+(pass) procedury > nagłówek i zakończenie [0.20ms]
+(pass) procedury > stop [0.05ms]
+(pass) procedury > procedura nie jest wartością [0.02ms]
+(pass) limity > znaki i tokeny [8.35ms]
+(pass) limity > zagnieżdżenie nawiasów [0.24ms]
+(pass) limity > ramki powtórzeń i wywołań [0.24ms]
+(pass) limity > operacje [6.01ms]
+(pass) limity > współrzędne [0.06ms]
+(pass) programy standardowe > jest ich trzynaście
+(pass) programy standardowe > kwadrat [0.10ms]
+(pass) programy standardowe > gwiazda [0.04ms]
+(pass) programy standardowe > rozeta [0.13ms]
+(pass) programy standardowe > spirala [0.33ms]
+(pass) programy standardowe > wielokaty [0.25ms]
+(pass) programy standardowe > drzewo [1.59ms]
+(pass) programy standardowe > sniezynka [3.30ms]
+(pass) programy standardowe > schody [0.04ms]
+(pass) programy standardowe > szescian [0.05ms]
+(pass) programy standardowe > pierscien [0.03ms]
+(pass) programy standardowe > kula [0.21ms]
+(pass) programy standardowe > helisa [0.14ms]
+(pass) programy standardowe > drzewo3d [0.49ms]
+(pass) programy standardowe > sześcian ma krawędzie długości 100 w kostce 100 × 100 × 100 [0.20ms]
+
+tests/content.test.ts:
+(pass) opis poleceń > opisuje cały słownik [0.04ms]
+(pass) opis poleceń > przykład: np 100 [0.17ms]
+(pass) opis poleceń > przykład: pw 45 np 80 ws 40 lw 90 np 40 [0.06ms]
+(pass) opis poleceń > przykład: np 60 pw 60 np 60 [0.05ms]
+(pass) opis poleceń > przykład: np 60 lw 60 np 60 [0.05ms]
+(pass) opis poleceń > przykład: pw 30 np 100 pw 90 np 60 dom [0.06ms]
+(pass) opis poleceń > przykład: np 30 pod np 30 opu np 30 [0.05ms]
+(pass) opis poleceń > przykład: pod pw 90 np 40 opu lw 90 np 70 [0.05ms]
+(pass) opis poleceń > przykład: kolor "#c1272d" np 60 [0.08ms]
+(pass) opis poleceń > przykład: grubosc 1 np 50 [0.06ms]
+(pass) opis poleceń > przykład: np 100 czyść pw 90 np 60 [0.14ms]
+(pass) opis poleceń > przykład: powtorz 6 [np 60 pw 60] [0.06ms]
+(pass) opis poleceń > przykład: powtorz 20 [np nrpowt * 5 pw 90] [0.07ms]
+(pass) opis poleceń > przykład: niech bok 10 [0.08ms]
+(pass) opis poleceń > przykład: powtorz 8 [ [0.26ms]
+(pass) opis poleceń > przykład: powtorz 10 [ [0.40ms]
+(pass) opis poleceń > przykład: oto kwadrat ma: bok, kąt [0.15ms]
+(pass) opis poleceń > przykład: oto ząb [0.14ms]
+(pass) opis poleceń > przykład: oto ślimak ma: bok [0.15ms]
+(pass) opis poleceń > przykład: np 60 gora 90 np 60 [0.06ms]
+(pass) opis poleceń > przykład: gora 90 np 60 dol 90 np 60 [0.05ms]
+(pass) opis poleceń > przykład: np 40 pp 90 gora 90 np 40 [0.05ms]
+(pass) opis poleceń > przykład: np 40 pl 45 gora 90 np 60 [0.06ms]
+(pass) opis poleceń > przykład: ; pierwszy róg
+(pass) opis poleceń > przykład: np (2 + 3 * 4) * 5
+(pass) opis poleceń > przykład: powtorz 7 [np 45 pw 360 / 7] [0.01ms]
+(pass) zadania > jest ich co najmniej pięć, a nazwy się nie powtarzają [0.03ms]
+(pass) zadania > prostokat [6.47ms]
+(pass) zadania > trojkat [4.72ms]
+(pass) zadania > schodki [3.74ms]
+(pass) zadania > przerywana [2.79ms]
+(pass) zadania > slonce [21.20ms]
+(pass) zadania > kwadraty [12.82ms]
+(pass) zadania > dwakolory [4.77ms]
+(pass) zadania > naroznik [4.34ms]
+(pass) zadania > wiatrak [9.52ms]
+(pass) zadania > droga do rysunku nie ma znaczenia [0.30ms]
+(pass) zadania > powody niepowodzenia [1.29ms]
+(pass) zadania > tysiące odcinków sprawdzają się szybko [96.01ms]
+(pass) odnośniki > program wraca bez zmian [8.24ms]
+(pass) odnośniki > uszkodzone dane nie psują strony [72.84ms]
+
+tests/player.test.ts:
+(pass) odtwarzacz > animacja kończy się tym samym rysunkiem co natychmiastowe uruchomienie [0.66ms]
+(pass) odtwarzacz > krok, a zaraz po nim wznowienie i pauza: żółw stoi [0.14ms]
+(pass) odtwarzacz > krokami do końca [0.04ms]
+(pass) odtwarzacz > ruch w połowie: odcinek częściowy i pozycja żółwia [0.04ms]
+(pass) odtwarzacz > błąd w trakcie zostawia rysunek [0.09ms]
+
+ 103 pass
+ 0 fail
+ 842 expect() calls
+Ran 103 tests across 3 files. [306.00ms]
+(exit 0)

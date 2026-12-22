@@ -1,0 +1,130 @@
+{
+  "schema": 4,
+  "id": "v2-e11-claude-claude-opus-5-6-20261221-214733Z",
+  "task": "app",
+  "runner": "claude",
+  "model": "claude-opus-5-6",
+  "cliVersion": "2.1.354",
+  "effort": "medium",
+  "startedAt": "2026-12-21T21:47:33.447Z",
+  "agentMs": 1112912,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "success",
+  "tokens": {
+    "input": 34,
+    "cachedInput": 1999777,
+    "output": 140229,
+    "reasoning": 33520
+  },
+  "costUsd": 4.619872199999999,
+  "costBasis": "cli",
+  "turns": 25,
+  "toolCalls": 24,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 12,
+    "distBytes": 569614
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "11",
+  "image": "logomocja-bench:env-11",
+  "commit": "160ef491579d4eb098e1a3a07000f895920a50ea",
+  "repoVersion": "0.7.0",
+  "totalMs": 1142554,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "quality": {
+    "version": "q1",
+    "q": 18,
+    "types": 71,
+    "families": {
+      "complexity": 15,
+      "defects": 3,
+      "types": 71
+    },
+    "rules": {
+      "anti-slop(no-known-value-widening)": 9,
+      "anti-slop(no-runtime-typeof)": 3,
+      "anti-slop(no-unknown-parameters)": 2,
+      "anti-slop(no-unsafe-dictionary-type)": 1,
+      "anti-slop(require-safety-comment-for-type-assertion)": 19,
+      "eslint(max-depth)": 7,
+      "eslint(no-nested-ternary)": 8,
+      "react-hooks(rules-of-hooks)": 3,
+      "typescript(no-non-null-assertion)": 37
+    },
+    "loc": 3466,
+    "language": "ts",
+    "files": [
+      "src/content/challenges.ts",
+      "src/content/check.ts",
+      "src/content/examples.ts",
+      "src/content/reference.ts",
+      "src/lang/errors.ts",
+      "src/lang/expr.ts",
+      "src/lang/index.ts",
+      "src/lang/lexer.ts",
+      "src/lang/machine.ts",
+      "src/lang/parser.ts",
+      "src/lang/turtle.ts",
+      "src/lang/words.ts",
+      "src/main.ts",
+      "src/ui/app.ts",
+      "src/ui/dom.ts",
+      "src/ui/editor.ts",
+      "src/ui/highlight.ts",
+      "src/ui/pages.ts",
+      "src/ui/runner.ts",
+      "src/ui/share.ts",
+      "src/ui/shortcuts.ts",
+      "src/ui/stage.ts",
+      "src/ui/storage.ts",
+      "src/view/camera.ts",
+      "src/view/thumb.ts",
+      "src/view/types.ts",
+      "src/view/view2d.ts",
+      "src/view/view3d.ts"
+    ]
+  }
+}

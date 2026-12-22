@@ -1,0 +1,11 @@
+effort,condition,generation_min,elapsed_min,uncached_input,cached_input,output,reasoning_within_output,combined,stress,combined@open,stress@open,drawings,tests,quality_findings,cost_usd,cli,result,baseline
+low,Base,18.98,19.47,40,2301934,137152,31251,595/595,23/23,595/595,23/23,13/13,pass,17,4.53,2.1.354,bench/results/v2-e11-claude-claude-opus-5-6-20261221-212804Z/result.json,
+low,Impeccable,18.82,19.29,58,4478239,142746,32250,595/595,23/23,595/595,23/23,13/13,pass,11,5.79,2.1.354,bench/results/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-005604Z/result.json,v2-e11-claude-claude-opus-5-6-20261221-212804Z
+medium,Base,18.55,19.04,34,1999777,140229,33520,595/595,23/23,595/595,23/23,13/13,pass,18,4.62,2.1.354,bench/results/v2-e11-claude-claude-opus-5-6-20261221-214733Z/result.json,
+medium,Impeccable,21.27,21.77,46,3762341,144544,31800,595/595,23/23,595/595,23/23,13/13,pass,26,5.64,2.1.354,bench/results/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-011523Z/result.json,v2-e11-claude-claude-opus-5-6-20261221-214733Z
+high,Base,22.50,23.01,54,4037947,161932,47752,595/595,23/23,595/595,23/23,13/13,pass,17,5.72,2.1.354,bench/results/v2-e11-claude-claude-opus-5-6-20261221-220636Z/result.json,
+high,Impeccable,26.50,27.35,68,7739115,189422,46369,594/595,23/23,594/595,23/23,13/13,pass,13,7.90,2.1.354,bench/results/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-013710Z/result.json,v2-e11-claude-claude-opus-5-6-20261221-220636Z
+xhigh,Base,30.55,31.06,64,6041560,236731,75720,595/595,23/23,595/595,23/23,13/13,pass,11,8.31,2.1.354,bench/results/v2-e11-claude-claude-opus-5-6-20261221-222937Z/result.json,
+xhigh,Impeccable,45.33,46.18,2128,12345292,306272,87793,595/595,23/23,595/595,23/23,13/13,pass,14,12.61,2.1.354,bench/results/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z/result.json,v2-e11-claude-claude-opus-5-6-20261221-222937Z
+max,Base,114.42,115.12,7957,39593784,727967,319129,595/595,23/23,595/595,23/23,13/13,pass,40,32.11,2.1.354,bench/results/v2-e11-claude-claude-opus-5-6-20261221-230042Z/result.json,
+max,Impeccable,141.39,141.89,16903,60163993,1015156,434949,595/595,23/23,595/595,23/23,13/13,pass,62,49.81,2.1.354,bench/results/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-025044Z/result.json,v2-e11-claude-claude-opus-5-6-20261221-230042Z

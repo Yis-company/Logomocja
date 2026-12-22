@@ -1,0 +1,112 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ @types/three@0.188.0
++ typescript@7.1.2
++ vite@8.4.5
++ three@0.188.0
+
+29 packages installed [48.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    1.80 kB │ gzip:   0.91 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB
+dist/assets/signika-latin-ext-wght-normal-cpNNfbyE.woff2          36.53 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+dist/assets/signika-latin-wght-normal-bLA4Dcei.woff2              42.24 kB
+dist/assets/index-gLnn0MDw.css                                    18.56 kB │ gzip:   5.09 kB
+dist/assets/index-CuHpelPC.js                                     82.44 kB │ gzip:  31.03 kB
+dist/assets/view3d-CDDzSG0x.js                                   585.56 kB │ gzip: 146.41 kB
+
+✓ built in 142ms
+$ tsc --noEmit && vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test test
+
+test/lang.test.ts:
+(pass) wyrażenia > pierwszeństwo i łączność [1.57ms]
+(pass) wyrażenia > odstępy wokół operatorów [0.47ms]
+(pass) wyrażenia > znaki jednoargumentowe [0.25ms]
+(pass) wyrażenia > długie i głębokie wyrażenia nie przepełniają stosu [11.00ms]
+(pass) wyrażenia > dzielenie przez zero i przepełnienie zatrzymują program [0.16ms]
+(pass) wyrażenia > zapisy, które nie są liczbami [0.16ms]
+(pass) żółw > ruch i skręty [0.15ms]
+(pass) żółw > stan początkowy, kolor i grubość [0.09ms]
+(pass) żółw > pisak i ruch o zero [0.03ms]
+(pass) żółw > dom rysuje powrót i przywraca kierunek, ale nie pisak [0.10ms]
+(pass) żółw > czyść usuwa odcinki i nic więcej [0.35ms]
+(pass) żółw > obroty przestrzenne [0.11ms]
+(pass) żółw > płaskie programy dają te same współrzędne w 2D i 3D [0.30ms]
+(pass) żółw > polecenia przestrzenne są błędem w 2D [0.06ms]
+(pass) aliasy, wielkość liter i znaki diakrytyczne [0.16ms]
+(pass) powtarzanie > nrpowt należy do najbliższego powtorz [0.25ms]
+(pass) powtarzanie > nrpowt poza powtorz [0.06ms]
+(pass) powtarzanie > liczba powtórzeń [0.10ms]
+(pass) zmienne i warunki > przypisanie i zasięg [0.14ms]
+(pass) zmienne i warunki > zmienna globalna może być przypisana po procedurze [0.03ms]
+(pass) zmienne i warunki > nieprzypisana i nieznana nazwa [0.07ms]
+(pass) zmienne i warunki > niedozwolone nazwy zmiennych [0.02ms]
+(pass) zmienne i warunki > jeśli i jeżeli [0.19ms]
+(pass) procedury > nagłówki, argumenty i kolejność [0.12ms]
+(pass) procedury > parametr może nazywać się jak procedura [0.02ms]
+(pass) procedury > stop kończy wywołanie albo program [0.04ms]
+(pass) procedury > błędy definicji [0.10ms]
+(pass) procedury > liczba argumentów [0.05ms]
+(pass) miejsca błędów > brakujące i zbędne elementy [0.37ms]
+(pass) miejsca błędów > nawiasy [0.07ms]
+(pass) miejsca błędów > kolory i grubość [0.14ms]
+(pass) miejsca błędów > komentarze, CRLF i pusty program [0.30ms]
+(pass) limity > znaki i tokeny [8.77ms]
+(pass) limity > zagnieżdżenie nawiasów [0.21ms]
+(pass) limity > ramki wywołań i powtórzeń [0.34ms]
+(pass) limity > operacje [9.36ms]
+(pass) limity > współrzędne [0.10ms]
+
+test/challenges.test.ts:
+(pass) wzorcowe rozwiązanie „Trójkąt” przechodzi [0.96ms]
+(pass) wzorcowe rozwiązanie „Linia przerywana” przechodzi [0.26ms]
+(pass) wzorcowe rozwiązanie „Schodki” przechodzi [0.39ms]
+(pass) wzorcowe rozwiązanie „Domek” przechodzi [0.46ms]
+(pass) wzorcowe rozwiązanie „Kwadratowa spirala” przechodzi [2.03ms]
+(pass) wzorcowe rozwiązanie „Plaster miodu” przechodzi [1.25ms]
+(pass) wzorcowe rozwiązanie „Dwukolorowe słońce” przechodzi [1.04ms]
+(pass) wzorcowe rozwiązanie „Trzy ściany” przechodzi [0.87ms]
+(pass) wzorcowe rozwiązanie „Pudełko” przechodzi [0.88ms]
+(pass) sprawdzanie nie zależy od miejsca, kolejności i podziału linii [0.30ms]
+(pass) odrzucenia mają powód [0.69ms]
+(pass) dokumentacja opisuje cały słownik, a jej przykłady działają [0.62ms]
+(pass) program w adresie wraca bez zmian [1.63ms]
+
+test/examples.test.ts:
+(pass) jest dokładnie trzynaście programów standardowych [0.03ms]
+(pass) kwadrat działa bez błędów [0.06ms]
+(pass) gwiazda działa bez błędów [0.02ms]
+(pass) rozeta działa bez błędów [0.03ms]
+(pass) spirala działa bez błędów [0.12ms]
+(pass) wielokaty działa bez błędów [0.10ms]
+(pass) drzewo działa bez błędów [0.81ms]
+(pass) sniezynka działa bez błędów [1.19ms]
+(pass) schody działa bez błędów [0.03ms]
+(pass) szescian działa bez błędów [0.03ms]
+(pass) pierscien działa bez błędów [0.02ms]
+(pass) kula działa bez błędów [0.22ms]
+(pass) helisa działa bez błędów [0.13ms]
+(pass) drzewo3d działa bez błędów [0.97ms]
+(pass) sześcian ma dwanaście krawędzi długości 100 [0.18ms]
+
+ 65 pass
+ 0 fail
+ 426 expect() calls
+Ran 65 tests across 3 files. [59.00ms]
+(exit 0)

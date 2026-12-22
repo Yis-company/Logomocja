@@ -1,0 +1,223 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ typescript@7.1.2
++ vite@8.4.5
++ @codemirror/commands@6.11.2
++ @codemirror/language@6.13.1
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/jetbrains-mono@5.3.1
++ @fontsource-variable/poltawski-nowy@5.3.1
++ @fontsource-variable/signika@5.3.1
+
+36 packages installed [26.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 53 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    1.51 kB │ gzip:   0.77 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB
+dist/assets/poltawski-nowy-latin-ext-wght-normal-vpdThr_k.woff2   23.97 kB
+dist/assets/signika-latin-ext-wght-normal-cpNNfbyE.woff2          36.53 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+dist/assets/signika-latin-wght-normal-bLA4Dcei.woff2              42.24 kB
+dist/assets/poltawski-nowy-latin-wght-normal-BtMCU7i0.woff2       44.36 kB
+dist/assets/index-DnXukF86.css                                    27.16 kB │ gzip:   6.86 kB
+dist/assets/index-CSLY2ddg.js                                    396.59 kB │ gzip: 132.96 kB
+
+✓ built in 124ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test tests
+
+tests/language.test.ts:
+(pass) turtle > starts at the origin, heading +Y, pen down, green, width 3 [0.95ms]
+(pass) turtle > right is clockwise, left is counter-clockwise [0.28ms]
+(pass) turtle > back moves against the heading [0.02ms]
+(pass) turtle > right angles stay exact and never give a negative zero [0.22ms]
+(pass) turtle > a move of zero or with the pen up draws nothing [0.10ms]
+(pass) turtle > colour is lower-cased and persists, width too [0.17ms]
+(pass) turtle > home draws, restores the orientation and keeps the pen [0.21ms]
+(pass) turtle > home resets a spatial orientation [0.05ms]
+(pass) turtle > clearing forgets segments and nothing else [0.32ms]
+(pass) turtle > pitch turns the nose towards the former up [0.07ms]
+(pass) turtle > roll turns the up vector towards the former right [0.09ms]
+(pass) turtle > flat programs give identical coordinates in both modes [0.52ms]
+(pass) spellings > np, naprzod, naprzód, fd, forward are equivalent [0.41ms]
+(pass) spellings > ws, wstecz, bk, back are equivalent [0.23ms]
+(pass) spellings > pw, prawo, rt, right are equivalent [0.15ms]
+(pass) spellings > lw, lewo, lt, left are equivalent [0.15ms]
+(pass) spellings > pod, podnies, podnieś, pu, penup are equivalent [0.16ms]
+(pass) spellings > opu, opusc, opuść, pd, pendown are equivalent [0.16ms]
+(pass) spellings > kolor, color are equivalent [0.08ms]
+(pass) spellings > grubosc, grubość, width are equivalent [0.11ms]
+(pass) spellings > powtorz, powtórz, repeat are equivalent [0.15ms]
+(pass) spellings > niech, let are equivalent [0.17ms]
+(pass) spellings > jeśli, jesli, if are equivalent [0.22ms]
+(pass) spellings > jeżeli, jezeli, ifelse are equivalent [0.15ms]
+(pass) spellings > stop are equivalent [0.03ms]
+(pass) spellings > dom, home are equivalent [0.06ms]
+(pass) spellings > czyść, czysc, cs, clearscreen are equivalent [0.10ms]
+(pass) spellings > gora, góra, pitchup are equivalent [0.09ms]
+(pass) spellings > gora is an error in 2D [0.16ms]
+(pass) spellings > dol, dół, pitchdown are equivalent [0.08ms]
+(pass) spellings > dol is an error in 2D [0.03ms]
+(pass) spellings > pp, przechylprawo, rr, rollright are equivalent [0.12ms]
+(pass) spellings > pp is an error in 2D [0.04ms]
+(pass) spellings > pl, przechyllewo, rl, rollleft are equivalent [0.10ms]
+(pass) spellings > pl is an error in 2D [0.03ms]
+(pass) spellings > definition words and the counter have aliases [0.29ms]
+(pass) expressions > np 20 - 5 - 3 [0.03ms]
+(pass) expressions > np 2 + 3 * 4
+(pass) expressions > np 10 - 5
+(pass) expressions > np 10-5
+(pass) expressions > np 10
+- 5
+(pass) expressions > np 10 - ; komentarz
+5
+(pass) expressions > np (2 + 3) * 4 [0.02ms]
+(pass) expressions > np 100 / 10 / 2
+(pass) expressions > np 100 / (10 / 2)
+(pass) expressions > np -(3 - 5) [0.02ms]
+(pass) expressions > np - -2
+(pass) expressions > np --2
+(pass) expressions > np +5
+(pass) expressions > np 10 - -5
+(pass) expressions > np 10--5
+(pass) expressions > np 2*-3 [0.01ms]
+(pass) expressions > np -2 * 3 + 10
+(pass) expressions > np .5 + 12.5
+(pass) expressions > np ((((7))))
+(pass) expressions > niech bok 4 np -bok [0.02ms]
+(pass) expressions > niech bok 4 np :bok * 2 [0.01ms]
+(pass) expressions > niech BOK 4 np Bok [0.01ms]
+(pass) expressions > np 1np 2 [0.06ms]
+(pass) expressions > an operator needs a space on both sides or on neither [0.13ms]
+(pass) expressions > only plain decimals are numbers [0.15ms]
+(pass) expressions > comparisons are exact and need no particular spacing [0.12ms]
+(pass) expressions > division by zero and overflow are run-time errors at the first token of the argument [0.10ms]
+(pass) expressions > thousands of parentheses and signs do not overflow the stack [3.82ms]
+(pass) repeat > runs the body and counts from one [0.08ms]
+(pass) repeat > the counter belongs to the innermost repeat [0.11ms]
+(pass) repeat > the counter outside a repeat is a parse-time error [0.09ms]
+(pass) repeat > the count is checked [0.14ms]
+(pass) width and colour > literal widths are checked before drawing, the others while running [0.08ms]
+(pass) width and colour > malformed colours [0.24ms]
+(pass) variables > assign, reassign and read before the text of the assignment [0.05ms]
+(pass) variables > a local shadows a global for the rest of the call only [0.17ms]
+(pass) variables > an unknown name is a parse-time error [0.09ms]
+(pass) variables > an unassigned variable is a run-time error at the start of the argument [0.11ms]
+(pass) variables > names may not be command words or procedures [0.09ms]
+(pass) variables > object property names are ordinary names [0.35ms]
+(pass) conditionals > if and if-else [0.04ms]
+(pass) conditionals > malformed conditions [0.15ms]
+(pass) procedures > both header forms and both ways to write a parameter [0.17ms]
+(pass) procedures > a signed argument starts a new value [0.07ms]
+(pass) procedures > wrong number of arguments [0.36ms]
+(pass) procedures > a parameter may share its name with a procedure [0.09ms]
+(pass) procedures > stop ends the call, or the program at top level [0.07ms]
+(pass) procedures > definition errors [0.50ms]
+(pass) procedures > comments may follow a header and the end [0.05ms]
+(pass) errors > nothing is drawn when the program does not parse [0.13ms]
+(pass) errors > missing arguments [0.12ms]
+(pass) errors > brackets [0.10ms]
+(pass) errors > strange characters [0.06ms]
+(pass) errors > line endings of every kind [0.20ms]
+(pass) limits > source length [1.80ms]
+(pass) limits > tokens [12.00ms]
+(pass) limits > bracket depth counts conditionals [1.87ms]
+(pass) limits > active frames count calls and repeats but not conditionals [0.40ms]
+(pass) limits > operations: commands and finished iterations, bodies and calls [30.95ms]
+(pass) limits > coordinates [0.19ms]
+(pass) limits > a run-time error keeps what was drawn after the last clearing [0.04ms]
+
+tests/examples.test.ts:
+(pass) standard programs > there are thirteen, found by id and by name [0.18ms]
+(pass) standard programs > kwadrat [0.09ms]
+(pass) standard programs > gwiazda [0.02ms]
+(pass) standard programs > rozeta [0.03ms]
+(pass) standard programs > spirala [0.08ms]
+(pass) standard programs > wielokaty [0.28ms]
+(pass) standard programs > drzewo [4.74ms]
+(pass) standard programs > sniezynka [0.89ms]
+(pass) standard programs > schody [0.06ms]
+(pass) standard programs > szescian [0.03ms]
+(pass) standard programs > pierscien [0.03ms]
+(pass) standard programs > kula [0.62ms]
+(pass) standard programs > helisa [0.20ms]
+(pass) standard programs > drzewo3d [0.47ms]
+(pass) standard programs > closed figures close [0.48ms]
+(pass) standard programs > the cube has the corners of a cube [0.20ms]
+
+tests/challenges.test.ts:
+(pass) challenges > prostokat: the solution passes, the starter does not [4.33ms]
+(pass) challenges > trojkat: the solution passes, the starter does not [4.02ms]
+(pass) challenges > przerywana: the solution passes, the starter does not [1.01ms]
+(pass) challenges > domek: the solution passes, the starter does not [8.91ms]
+(pass) challenges > slonce: the solution passes, the starter does not [0.29ms]
+(pass) challenges > rosnace: the solution passes, the starter does not [0.48ms]
+(pass) challenges > krata: the solution passes, the starter does not [16.32ms]
+(pass) challenges > brama: the solution passes, the starter does not [1.06ms]
+(pass) challenges > pudelko: the solution passes, the starter does not [10.60ms]
+(pass) challenges > krecone: the solution passes, the starter does not [1.84ms]
+(pass) challenges > no solution passes a different challenge [1494.20ms]
+(pass) challenges > another way to the same drawing passes [1.12ms]
+(pass) challenges > prostokat fails with a reason:  [0.06ms]
+(pass) challenges > prostokat fails with a reason: np 80 foo [0.11ms]
+(pass) challenges > prostokat fails with a reason: powtorz 2 [np 40 pw 90 np 80 pw 90] [0.57ms]
+(pass) challenges > prostokat fails with a reason: powtorz 2 [np 160 pw 90 np 80 pw 90] [0.72ms]
+(pass) challenges > prostokat fails with a reason: np 80 pw 90 np 160 pw 90 np 80 [2.17ms]
+(pass) challenges > prostokat fails with a reason: powtorz 2 [np 80 pw 90 np 160 pw 90] pw 90 np 160 lw 135 np 60 [3.05ms]
+(pass) challenges > prostokat fails with a reason: powtorz 2 [np 85 pw 90 np 160 pw 90] [3.48ms]
+(pass) challenges > trojkat fails with a reason: powtorz 3 [np 150 lw 120] [0.99ms]
+(pass) challenges > przerywana fails with a reason: np 230 [1.22ms]
+(pass) challenges > brama fails with a reason: np 120 pw 90 np 80 pw 90 np 120 [2.26ms]
+
+tests/reference.test.ts:
+(pass) reference > documents every command [0.06ms]
+(pass) reference > every example runs, draws something and uses the command it explains [0.59ms]
+
+tests/player.test.ts:
+(pass) trace > one step per executed command, with the visible values [0.35ms]
+(pass) trace > a snapshot in the middle of a command [0.10ms]
+(pass) trace > errors [0.11ms]
+(pass) player > plays in time, pauses and resumes [0.13ms]
+(pass) player > steps one command at a time and can go back [0.05ms]
+(pass) player > the instant speed jumps to the end, an empty program ends at once [0.20ms]
+(pass) player > long programs are sped up [2.30ms]
+
+tests/share.test.ts:
+(pass) programs survive the link and need only URL-safe characters [1.99ms]
+(pass) broken or oversized payloads give null [8.09ms]
+
+tests/camera.test.ts:
+(pass) fitting shows the whole drawing > kwadrat [0.38ms]
+(pass) fitting shows the whole drawing > gwiazda [0.10ms]
+(pass) fitting shows the whole drawing > rozeta [0.26ms]
+(pass) fitting shows the whole drawing > spirala [0.46ms]
+(pass) fitting shows the whole drawing > wielokaty [0.23ms]
+(pass) fitting shows the whole drawing > drzewo [1.13ms]
+(pass) fitting shows the whole drawing > sniezynka [2.68ms]
+(pass) fitting shows the whole drawing > schody [0.78ms]
+(pass) fitting shows the whole drawing > szescian [0.37ms]
+(pass) fitting shows the whole drawing > pierscien [0.64ms]
+(pass) fitting shows the whole drawing > kula [5.25ms]
+(pass) fitting shows the whole drawing > helisa [2.47ms]
+(pass) fitting shows the whole drawing > drzewo3d [1.60ms]
+(pass) fitting shows the whole drawing > zooming keeps the point under the pointer [0.08ms]
+
+ 160 pass
+ 0 fail
+ 107810 expect() calls
+Ran 160 tests across 7 files. [1.68s]
+(exit 0)

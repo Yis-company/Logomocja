@@ -1,0 +1,124 @@
+{
+  "schema": 4,
+  "id": "v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-005604Z",
+  "task": "app",
+  "runner": "claude",
+  "model": "claude-opus-5-6",
+  "cliVersion": "2.1.354",
+  "effort": "low",
+  "startedAt": "2026-12-22T00:56:05.240Z",
+  "agentMs": 1128966,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "success",
+  "tokens": {
+    "input": 58,
+    "cachedInput": 4478239,
+    "output": 142746,
+    "reasoning": 32250
+  },
+  "costUsd": 5.7883236,
+  "costBasis": "cli",
+  "turns": 54,
+  "toolCalls": 53,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 14,
+    "distBytes": 335447
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "11",
+  "image": "logomocja-bench:env-11",
+  "commit": "160ef491579d4eb098e1a3a07000f895920a50ea",
+  "repoVersion": "0.7.0",
+  "totalMs": 1157246,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "layer": {
+    "id": "impeccable-v1",
+    "skillVersion": "4.7.0",
+    "engineVersion": "0.1.16",
+    "source": "https://github.com/pbakaus/impeccable",
+    "snapshotSource": "Installed shared Impeccable skill, copied verbatim except platform binaries",
+    "snapshotDate": "2026-11-03"
+  },
+  "baselineId": "v2-e11-claude-claude-opus-5-6-20261221-212804Z",
+  "quality": {
+    "version": "q1",
+    "q": 11,
+    "types": 127,
+    "families": {
+      "complexity": 11,
+      "defects": 0,
+      "types": 127
+    },
+    "rules": {
+      "anti-slop(no-known-value-widening)": 4,
+      "anti-slop(no-runtime-typeof)": 1,
+      "anti-slop(no-unknown-parameters)": 2,
+      "anti-slop(require-safety-comment-for-type-assertion)": 21,
+      "eslint(max-depth)": 2,
+      "eslint(no-nested-ternary)": 9,
+      "typescript(no-non-null-assertion)": 99
+    },
+    "loc": 2818,
+    "language": "ts",
+    "files": [
+      "src/app/challenges.ts",
+      "src/app/check.ts",
+      "src/app/editor.ts",
+      "src/app/examples.ts",
+      "src/app/main.ts",
+      "src/app/player.ts",
+      "src/app/reference.ts",
+      "src/app/scene.ts",
+      "src/app/share.ts",
+      "src/app/store.ts",
+      "src/lang/interpreter.ts",
+      "src/lang/lexer.ts",
+      "src/lang/parser.ts",
+      "src/lang/types.ts",
+      "src/lang/vocabulary.ts"
+    ]
+  }
+}

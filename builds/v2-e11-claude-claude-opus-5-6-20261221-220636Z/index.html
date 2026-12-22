@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <title>Logomocja</title>
+    <meta name="description" content="Polska pracownia grafiki żółwia: pisz programy w Logo i rysuj na płaszczyźnie oraz w przestrzeni." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23c1763d'%3E%3Cellipse cx='20' cy='6' rx='4' ry='5'/%3E%3Cellipse cx='9' cy='13' rx='3.4' ry='6' transform='rotate(-50 9 13)'/%3E%3Cellipse cx='31' cy='13' rx='3.4' ry='6' transform='rotate(50 31 13)'/%3E%3Cellipse cx='10' cy='31' rx='3' ry='5.4' transform='rotate(50 10 31)'/%3E%3Cellipse cx='30' cy='31' rx='3' ry='5.4' transform='rotate(-50 30 31)'/%3E%3C/g%3E%3Cellipse cx='20' cy='22' rx='11.5' ry='13' fill='%2316866a'/%3E%3C/svg%3E" />
+    <script>
+      // Motyw przed pierwszym rysowaniem, żeby strona nie mrugnęła.
+      try {
+        var t = localStorage.getItem('logomocja:motyw');
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    </script>
+    <script type="module" crossorigin src="/Logomocja/builds/v2-e11-claude-claude-opus-5-6-20261221-220636Z/assets/index-CuHpelPC.js"></script>
+    <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e11-claude-claude-opus-5-6-20261221-220636Z/assets/index-gLnn0MDw.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <noscript>Logomocja potrzebuje włączonego JavaScriptu.</noscript>
+  </body>
+</html>

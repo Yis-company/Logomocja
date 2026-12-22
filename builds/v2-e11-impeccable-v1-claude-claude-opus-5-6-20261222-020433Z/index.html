@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Logomocja</title>
+    <meta name="description" content="Polskie studio żółwiej grafiki. Pisz programy w Logo i patrz, jak żółw rysuje na płaszczyźnie i w przestrzeni." />
+    <meta name="theme-color" content="#1c3484" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z/assets/signika-latin-wght-normal-bLA4Dcei.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z/assets/signika-latin-ext-wght-normal-cpNNfbyE.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z/assets/ubuntu-sans-mono-latin-wght-normal-BVVH6RZe.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z/assets/ubuntu-sans-mono-latin-ext-wght-normal-DWGkTEcU.woff2" />
+    <script>
+      // Motyw ustawiamy przed pierwszym malowaniem, żeby strona nie mignęła innym kolorem.
+      (function () {
+        var choice = null;
+        try {
+          choice = localStorage.getItem('logomocja:motyw');
+        } catch (error) {}
+        var dark = choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+    <script type="module" crossorigin src="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z/assets/index-WlJVwbrc.js"></script>
+    <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z/assets/index-0nHRL0ou.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
+    <header class="shell">
+      <a class="brand" href="#/" aria-label="Logomocja, pracownia">
+        <svg class="mark" viewBox="4 4 24 24" aria-hidden="true"><path d="M16 16L16 7L25 7L25 16L16 16L23.79 11.5L28.29 19.29L20.5 23.79L16 16L23.79 20.5L19.29 28.29L11.5 23.79L16 16L16 25L7 25L7 16L16 16L8.21 20.5L3.71 12.71L11.5 8.21L16 16L8.21 11.5L12.71 3.71L20.5 8.21L16 16" /></svg>
+        <span>Logomocja</span>
+      </a>
+      <nav class="destinations" aria-label="Główne części"></nav>
+      <div class="shell-actions"></div>
+    </header>
+    <main id="tresc" tabindex="-1">
+      <noscript><p class="page">Logomocja działa w przeglądarce i potrzebuje włączonego JavaScriptu.</p></noscript>
+    </main>
+  </body>
+</html>

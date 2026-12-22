@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Logomocja: rysowanie żółwiem w Logo</title>
+    <meta
+      name="description"
+      content="Polska pracownia grafiki żółwia. Pisz programy w Logo i patrz, jak żółw rysuje na kartce i w przestrzeni."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#0f5a48" />
+    <link rel="icon" href="/Logomocja/builds/v2-e11-claude-claude-opus-5-6-20261221-230042Z/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Before the first paint, so that a dark room does not get a flash of white paper.
+      var theme = null;
+      try {
+        theme = JSON.parse(localStorage.getItem('logomocja:theme'));
+      } catch (error) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    </script>
+    <script type="module" crossorigin src="/Logomocja/builds/v2-e11-claude-claude-opus-5-6-20261221-230042Z/assets/index-ge5WXD4Y.js"></script>
+    <link rel="stylesheet" crossorigin href="/Logomocja/builds/v2-e11-claude-claude-opus-5-6-20261221-230042Z/assets/index-DZioTArL.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Logomocja to program działający w przeglądarce. Włącz JavaScript, aby jej użyć.</noscript>
+  </body>
+</html>

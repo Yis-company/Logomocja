@@ -1,0 +1,222 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @fontsource-variable/atkinson-hyperlegible-mono@5.3.1
++ @fontsource-variable/atkinson-hyperlegible-next@5.3.1
++ @types/bun@1.5.0
++ typescript@7.1.2
++ vite@8.4.5
+
+23 packages installed [30.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 30 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                               0.96 kB │ gzip:  0.51 kB
+dist/assets/atkinson-hyperlegible-mono-latin-ext-wght-normal-CXgNM06D.woff2  10.74 kB
+dist/assets/atkinson-hyperlegible-mono-latin-wght-normal-CoA7y8X5.woff2      17.75 kB
+dist/assets/atkinson-hyperlegible-next-latin-ext-wght-normal-C6vrW8VD.woff2  19.09 kB
+dist/assets/atkinson-hyperlegible-next-latin-wght-normal-BcXVPD7q.woff2      33.99 kB
+dist/assets/index-s_6KsTeH.css                                               17.51 kB │ gzip:  4.82 kB
+dist/assets/index-BfneFLNH.js                                                89.80 kB │ gzip: 34.13 kB
+
+✓ built in 68ms
+$ tsc --noEmit && vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test tests
+
+tests/language.test.ts:
+(pass) wyrażenia > np 20 - 5 - 3 [1.30ms]
+(pass) wyrażenia > np 2 + 3 * 4 [0.05ms]
+(pass) wyrażenia > np 10 - 5 [0.05ms]
+(pass) wyrażenia > np 10-5 [0.07ms]
+(pass) wyrażenia > np (2 + 3) * 4 [0.03ms]
+(pass) wyrażenia > np -(3 - 5) [0.03ms]
+(pass) wyrażenia > np - -2 [0.02ms]
+(pass) wyrażenia > np --2 [0.01ms]
+(pass) wyrażenia > np +.5 [0.01ms]
+(pass) wyrażenia > np 100 / 10 / 2 [0.02ms]
+(pass) wyrażenia > np 2*-3 [0.02ms]
+(pass) wyrażenia > np 2 * -3 [0.02ms]
+(pass) wyrażenia > np 5--3 [0.02ms]
+(pass) wyrażenia > np 10
+- 4 [0.02ms]
+(pass) wyrażenia > niech bok 7 np -bok [0.09ms]
+(pass) wyrażenia > niech bok 7 np :BOK [0.05ms]
+(pass) wyrażenia > np 12.5 [0.02ms]
+(pass) wyrażenia > np -2 * 3 + 10 [0.03ms]
+(pass) wyrażenia > NAPRZÓD 3 [0.01ms]
+(pass) wyrażenia > np 10 -;x
+ 4 [0.02ms]
+(pass) wyrażenia > błąd składni: np 10 -5 [0.14ms]
+(pass) wyrażenia > błąd składni: np 10- 5 [0.02ms]
+(pass) wyrażenia > błąd składni: np 10 *5 [0.02ms]
+(pass) wyrażenia > błąd składni: np (10 -5) [0.02ms]
+(pass) wyrażenia > błąd składni: np 1e3 [0.01ms]
+(pass) wyrażenia > błąd składni: np 0x10 [0.01ms]
+(pass) wyrażenia > błąd składni: np NaN [0.06ms]
+(pass) wyrażenia > błąd składni: np Infinity [0.02ms]
+(pass) wyrażenia > błąd składni: np 5. [0.02ms]
+(pass) wyrażenia > błąd składni: np 1.2.3 [0.01ms]
+(pass) wyrażenia > błąd składni: np () [0.01ms]
+(pass) wyrażenia > błąd składni: np (5 [0.01ms]
+(pass) wyrażenia > błąd składni: np 5) [0.02ms]
+(pass) wyrażenia > błąd składni: np 5 + [0.02ms]
+(pass) wyrażenia > błąd składni: np "#112233" [0.02ms]
+(pass) wyrażenia > błąd składni: np 5 5 [0.02ms]
+(pass) wyrażenia > błąd składni: np # 5 [0.02ms]
+(pass) wyrażenia > dzielenie przez zero i wynik nieskończony zachowują rysunek [0.08ms]
+(pass) wyrażenia > bardzo głębokie nawiasy i znaki nie wywracają interpretera [9.03ms]
+(pass) polecenia i położenie błędów > npp 5 [0.26ms]
+(pass) polecenia i położenie błędów > np [0.03ms]
+(pass) polecenia i położenie błędów > np np 5 [0.02ms]
+(pass) polecenia i położenie błędów > powtorz 2 [np ] [0.09ms]
+(pass) polecenia i położenie błędów > kolor "#12345" [0.03ms]
+(pass) polecenia i położenie błędów > kolor 5
+(pass) polecenia i położenie błędów > kolor
+(pass) polecenia i położenie błędów > kolor "#123456 [0.02ms]
+(pass) polecenia i położenie błędów > grubosc 13 [0.04ms]
+(pass) polecenia i położenie błędów > grubosc 0 [0.01ms]
+(pass) polecenia i położenie błędów > grubosc 1 + 0.5 [0.02ms]
+(pass) polecenia i położenie błędów > powtorz 2.5 []
+(pass) polecenia i położenie błędów > powtorz -1 [] [0.01ms]
+(pass) polecenia i położenie błędów > powtorz 10001 []
+(pass) polecenia i położenie błędów > powtorz 1 / 0 [] [0.01ms]
+(pass) polecenia i położenie błędów > powtorz 4 np 5 [0.02ms]
+(pass) polecenia i położenie błędów > powtorz 4 [np 5 [0.02ms]
+(pass) polecenia i położenie błędów > np 5 ]
+(pass) polecenia i położenie błędów > 5
+(pass) polecenia i położenie błędów > np 5 "#112233"
+(pass) polecenia i położenie błędów > gora 90
+(pass) polecenia i położenie błędów > pl 1
+(pass) polecenia i położenie błędów > np nrpowt [0.01ms]
+(pass) polecenia i położenie błędów > np bok [0.02ms]
+(pass) polecenia i położenie błędów > niech np 5
+(pass) polecenia i położenie błędów > niech x
+(pass) polecenia i położenie błędów > jeśli 1 [np 1] [0.21ms]
+(pass) polecenia i położenie błędów > jeśli 1 < [np 1] [0.08ms]
+(pass) polecenia i położenie błędów > jeżeli 1 < 2 [np 1] [0.03ms]
+(pass) polecenia i położenie błędów > jeżeli 1 < 2 [np 1] np 2 [0.01ms]
+(pass) polecenia i położenie błędów > nrpowt
+(pass) polecenia i położenie błędów > już
+(pass) polecenia i położenie błędów > komentarze i wielkość liter [0.04ms]
+(pass) polecenia i położenie błędów > zagnieżdżenie nawiasów do 32 [0.24ms]
+(pass) polecenia i położenie błędów > znaki końca wiersza CRLF [0.02ms]
+(pass) geometria > kierunki w przestrzeni [0.28ms]
+(pass) geometria > ruch o zero i podniesiony pisak nie rysują [0.03ms]
+(pass) geometria > kwadrat zamyka się dokładnie [0.08ms]
+(pass) geometria > dom [0.05ms]
+(pass) geometria > czyść usuwa kreski, ale nie stan żółwia [0.05ms]
+(pass) geometria > płaskie programy rysują to samo w 2D i 3D [0.28ms]
+(pass) powtarzanie, zmienne, warunki > nrpowt najbliższego powtórzenia [0.16ms]
+(pass) powtarzanie, zmienne, warunki > nrpowt w liczbie powtórzeń należy do zewnętrznej pętli [0.04ms]
+(pass) powtarzanie, zmienne, warunki > nrpowt jest leksykalny [0.19ms]
+(pass) powtarzanie, zmienne, warunki > powtorz 0 [0.01ms]
+(pass) powtarzanie, zmienne, warunki > zmienna lokalna przesłania globalną [0.15ms]
+(pass) powtarzanie, zmienne, warunki > zmienna bez wartości [0.05ms]
+(pass) powtarzanie, zmienne, warunki > zła wartość wyliczona z nazwy zatrzymuje program [0.04ms]
+(pass) powtarzanie, zmienne, warunki > porównania są dokładne [0.09ms]
+(pass) powtarzanie, zmienne, warunki > zmienna nie może nazywać się jak procedura [0.01ms]
+(pass) procedury > obie postaci nagłówka [0.08ms]
+(pass) procedury > wywołanie przed definicją [0.02ms]
+(pass) procedury > argument z minusem po odstępie to osobny argument [0.03ms]
+(pass) procedury > parametr może nazywać się jak procedura [0.05ms]
+(pass) procedury > stop [0.05ms]
+(pass) procedury > oto p
+np 1 [0.01ms]
+(pass) procedury > oto p ma:
+już
+(pass) procedury > oto p ma: a b
+już
+(pass) procedury > oto p np 5
+już
+(pass) procedury > oto
+już
+(pass) procedury > oto np
+już
+(pass) procedury > oto p
+już
+oto p
+już
+(pass) procedury > oto p
+np 1 już [0.02ms]
+(pass) procedury > oto p
+już np 1
+(pass) procedury > powtorz 2 [
+oto p
+już
+]
+(pass) procedury > oto p
+oto q
+już
+(pass) procedury > np 1 oto p
+już
+(pass) procedury > oto p
+powtorz 2 [np 1
+już [0.01ms]
+(pass) procedury > oto p ma: a
+np a
+już
+p [0.01ms]
+(pass) procedury > oto p ma: a
+np a
+już
+p 1 2
+(pass) procedury > oto p ma: a, b
+np a
+już
+p 1 np 2 [0.01ms]
+(pass) procedury > oto p ma: a, a
+już
+(pass) procedury > oto p
+np
+już
+(pass) limity > znaki i elementy [7.12ms]
+(pass) limity > operacje [6.80ms]
+(pass) limity > ramki wywołań i powtórzeń [0.20ms]
+(pass) limity > współrzędne [0.04ms]
+
+tests/programs.test.ts:
+(pass) standardowe programy > jest ich trzynaście [0.02ms]
+(pass) standardowe programy > kwadrat [0.09ms]
+(pass) standardowe programy > gwiazda [0.02ms]
+(pass) standardowe programy > rozeta [0.06ms]
+(pass) standardowe programy > spirala [0.14ms]
+(pass) standardowe programy > wielokaty [0.09ms]
+(pass) standardowe programy > drzewo [2.31ms]
+(pass) standardowe programy > sniezynka [0.99ms]
+(pass) standardowe programy > schody [0.04ms]
+(pass) standardowe programy > szescian [0.04ms]
+(pass) standardowe programy > pierscien [0.03ms]
+(pass) standardowe programy > kula [0.15ms]
+(pass) standardowe programy > helisa [0.10ms]
+(pass) standardowe programy > drzewo3d [0.67ms]
+(pass) standardowe programy > figury zamknięte wracają do początku [0.13ms]
+(pass) wyzwania > trojkat: rozwiązanie przechodzi, inne nie [4.16ms]
+(pass) wyzwania > prostokat: rozwiązanie przechodzi, inne nie [0.89ms]
+(pass) wyzwania > przerywana: rozwiązanie przechodzi, inne nie [1.02ms]
+(pass) wyzwania > domek: rozwiązanie przechodzi, inne nie [1.46ms]
+(pass) wyzwania > kolo: rozwiązanie przechodzi, inne nie [1.30ms]
+(pass) wyzwania > kwadraty: rozwiązanie przechodzi, inne nie [4.09ms]
+(pass) wyzwania > spirala: rozwiązanie przechodzi, inne nie [23.50ms]
+(pass) wyzwania > galazka: rozwiązanie przechodzi, inne nie [1.10ms]
+(pass) wyzwania > brama: rozwiązanie przechodzi, inne nie [0.33ms]
+(pass) wyzwania > pudelko: rozwiązanie przechodzi, inne nie [1.60ms]
+(pass) wyzwania > inne ustawienie zgodne z treścią zadania też przechodzi [12.39ms]
+(pass) wyzwania > kolejność, kierunek i miejsce nie mają znaczenia [0.30ms]
+(pass) dokumentacja i linki > każde polecenie jest opisane, a każdy przykład działa [0.43ms]
+(pass) dokumentacja i linki > program przechodzi przez link bez zmian [2.36ms]
+
+ 145 pass
+ 0 fail
+ 437 expect() calls
+Ran 145 tests across 2 files. [99.00ms]
+(exit 0)
