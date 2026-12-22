@@ -1,0 +1,52 @@
+Logomocja: licencje krojów pisma i bibliotek
+============================================
+
+Kroje pisma i biblioteki wymienione niżej są częścią tej strony i mają własnych autorów.
+Teksty licencji leżą w tym samym folderze.
+
+
+Kroje pisma
+-----------
+
+osifont
+  Autor: Zefram Cochrane (hikikomori82) i współtwórcy
+  Strona i pliki źródłowe: https://github.com/hikikomori82/osifont
+  Licencja: GNU LGPL, wersja 3, z wyjątkiem dla krojów pisma
+  Teksty: osifont-lgpl-3.0.txt oraz osifont-gpl-3.0.txt
+
+  Plik na tej stronie jest zmieniony. W grudniu 2026:
+  - ograniczono go do znaków łacińskich i kilku symboli,
+  - poprawiono zapisaną w nim wysokość wiersza (1 em nad linią pisma, 0.25 em pod nią),
+    żeby mieściły się w niej akcenty wielkich liter,
+  - zapisano go w formacie WOFF2.
+  Kształty liter są takie same.
+
+  Wyjątek w oryginalnym brzmieniu:
+  "As a special exception, if you create a document which uses this font, and embed
+  this font or unaltered portions of this font into the document, this font does not
+  by itself cause the resulting document to be covered by the GNU General Public
+  License. This exception does not however invalidate any other reasons why the
+  document might be covered by the GNU General Public License. If you modify this
+  font, you may extend this exception to your version of the font, but you are not
+  obligated to do so. If you do not wish to do so, delete this exception statement
+  from your version."
+  Wyjątek obejmuje także zmieniony plik.
+
+Atkinson Hyperlegible Next
+  Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors
+  Strona: https://github.com/googlefonts/atkinson-hyperlegible-next
+  Licencja: SIL Open Font License 1.1, tekst: atkinson-hyperlegible-next.txt
+  Plik ograniczony do znaków łacińskich i zapisany w formacie WOFF2.
+
+Atkinson Hyperlegible Mono
+  Copyright 2020-2024 The Atkinson Hyperlegible Mono Project Authors
+  Strona: https://github.com/googlefonts/atkinson-hyperlegible-next-mono
+  Licencja: SIL Open Font License 1.1, tekst: atkinson-hyperlegible-mono.txt
+  Plik ograniczony do znaków łacińskich i zapisany w formacie WOFF2.
+
+
+Biblioteki
+----------
+
+Preact, Preact Signals, CodeMirror, Lezer i ich drobne części składowe są udostępnione
+na licencji MIT. Ich noty i tekst licencji: biblioteki.txt

@@ -1,0 +1,117 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ typescript@7.1.2
++ vite@8.4.5
++ @codemirror/commands@6.11.2
++ @codemirror/language@6.13.1
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/jetbrains-mono@5.3.1
++ @fontsource-variable/lexend@5.3.1
+
+35 packages installed [25.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 46 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2    7.50 kB
+dist/index.html                                                     8.09 kB │ gzip:   2.48 kB
+dist/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2         9.00 kB
+dist/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2     12.10 kB
+dist/assets/lexend-vietnamese-wght-normal-RvljkFvg.woff2           13.84 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2    15.19 kB
+dist/assets/lexend-latin-ext-wght-normal-B6JQhE1e.woff2            34.47 kB
+dist/assets/lexend-latin-wght-normal-ci0D1wrL.woff2                39.68 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2        40.40 kB
+dist/assets/index-DBV-Gdj5.css                                     22.36 kB │ gzip:   7.49 kB
+dist/assets/index-rwHEsqr-.js                                     366.22 kB │ gzip: 123.72 kB
+
+✓ built in 111ms
+$ tsc --noEmit && vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test tests
+
+tests/lang.test.ts:
+(pass) leksyka > liczby [1.19ms]
+(pass) leksyka > wielkość liter, aliasy, komentarze, CRLF, NFD [1.35ms]
+(pass) leksyka > kolory [0.12ms]
+(pass) leksyka > nazwy z prototypu obiektu są zwykłymi nazwami [0.26ms]
+(pass) wyrażenia > pierwszeństwo i łączność [0.12ms]
+(pass) wyrażenia > znaki [0.10ms]
+(pass) wyrażenia > odstępy wokół operatorów [0.39ms]
+(pass) wyrażenia > błędy obliczeń [0.11ms]
+(pass) wyrażenia > głębokie nawiasy nie przepełniają stosu [6.15ms]
+(pass) geometria > stan początkowy [0.04ms]
+(pass) geometria > skręty i kierunki [0.16ms]
+(pass) geometria > przestrzeń [0.09ms]
+(pass) geometria > polecenia 3D w trybie 2D są błędem, także w martwym kodzie [0.12ms]
+(pass) geometria > ruch zerowy i pisak [0.07ms]
+(pass) geometria > dom [0.25ms]
+(pass) geometria > czyść usuwa tylko odcinki [0.05ms]
+(pass) geometria > płaskie programy są takie same w 2D i 3D [0.22ms]
+(pass) powtórzenia i nrpowt > zakres [0.24ms]
+(pass) powtórzenia i nrpowt > nrpowt wskazuje najbliższe powtorz [0.06ms]
+(pass) powtórzenia i nrpowt > nrpowt poza powtorz [0.08ms]
+(pass) powtórzenia i nrpowt > nrpowt po wywołaniu procedury z własnym powtorz [0.04ms]
+(pass) zmienne > zasięg [0.10ms]
+(pass) zmienne > niech w bloku na głównym poziomie jest globalne [0.06ms]
+(pass) zmienne > parametr można zmienić, także gdy dzieli nazwę z procedurą [0.04ms]
+(pass) zmienne > zmienne lokalne nie wyciekają [0.08ms]
+(pass) zmienne > nieprzypisana zmienna [0.10ms]
+(pass) zmienne > niedozwolone nazwy [0.10ms]
+(pass) warunki > porównania [0.13ms]
+(pass) warunki > jeżeli [0.13ms]
+(pass) procedury > oba nagłówki, wywołanie przed definicją, wyrażenia w argumentach [0.11ms]
+(pass) procedury > stop kończy wywołanie, a na głównym poziomie program [0.05ms]
+(pass) procedury > liczba argumentów [0.09ms]
+(pass) procedury > błędy definicji [0.12ms]
+(pass) błędy i ograniczenia > położenie [0.27ms]
+(pass) błędy i ograniczenia > grubość [0.13ms]
+(pass) błędy i ograniczenia > ramki i zagnieżdżenie [0.38ms]
+(pass) błędy i ograniczenia > operacje [2.62ms]
+(pass) błędy i ograniczenia > znaki, elementy, współrzędne [6.35ms]
+(pass) błędy i ograniczenia > pusty program [0.02ms]
+
+tests/content.test.ts:
+(pass) programy standardowe > kwadrat [0.11ms]
+(pass) programy standardowe > gwiazda [0.03ms]
+(pass) programy standardowe > rozeta [0.04ms]
+(pass) programy standardowe > spirala [0.13ms]
+(pass) programy standardowe > wielokaty [0.09ms]
+(pass) programy standardowe > drzewo [0.65ms]
+(pass) programy standardowe > sniezynka [1.05ms]
+(pass) programy standardowe > schody [0.05ms]
+(pass) programy standardowe > szescian [0.03ms]
+(pass) programy standardowe > pierscien [0.03ms]
+(pass) programy standardowe > kula [0.27ms]
+(pass) programy standardowe > helisa [2.23ms]
+(pass) programy standardowe > drzewo3d [0.51ms]
+(pass) programy standardowe > jest ich trzynaście [0.06ms]
+(pass) sprawdzanie wyzwań > trojkat [0.87ms]
+(pass) sprawdzanie wyzwań > schodki [0.61ms]
+(pass) sprawdzanie wyzwań > przerywana [0.19ms]
+(pass) sprawdzanie wyzwań > domek [0.52ms]
+(pass) sprawdzanie wyzwań > wiatraczek [2.69ms]
+(pass) sprawdzanie wyzwań > plaster [0.95ms]
+(pass) sprawdzanie wyzwań > labirynt [0.39ms]
+(pass) sprawdzanie wyzwań > brama [0.06ms]
+(pass) sprawdzanie wyzwań > naroznik [0.28ms]
+(pass) sprawdzanie wyzwań > inna kolejność, podział i kierunek kresek też są dobre [0.22ms]
+(pass) sprawdzanie wyzwań > złe rysunki dostają powód [1.25ms]
+(pass) opis języka > opisuje każde polecenie, a przykłady działają [1.43ms]
+
+ 65 pass
+ 0 fail
+ 482 expect() calls
+Ran 65 tests across 2 files. [46.00ms]
+(exit 0)

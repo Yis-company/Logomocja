@@ -1,0 +1,203 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ @types/three@0.188.0
++ typescript@7.1.2
++ vite@8.4.5
++ @codemirror/autocomplete@6.20.4
++ @codemirror/commands@6.11.2
++ @codemirror/language@6.13.1
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/signika@5.3.1
++ @fontsource-variable/ubuntu-sans-mono@5.3.1
++ three@0.188.0
+
+44 packages installed [61.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 58 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                      3.05 kB │ gzip:   1.21 kB
+dist/assets/ubuntu-sans-mono-latin-wght-normal-BVVH6RZe.woff2       21.04 kB
+dist/assets/ubuntu-sans-mono-latin-ext-wght-normal-DWGkTEcU.woff2   32.16 kB
+dist/assets/signika-latin-ext-wght-normal-cpNNfbyE.woff2            36.53 kB
+dist/assets/signika-latin-wght-normal-bLA4Dcei.woff2                42.24 kB
+dist/assets/index-0nHRL0ou.css                                      30.02 kB │ gzip:   7.39 kB
+dist/assets/index-WlJVwbrc.js                                      403.92 kB │ gzip: 135.73 kB
+dist/assets/view3d-D2hsUblQ.js                                     553.83 kB │ gzip: 138.44 kB
+
+✓ built in 193ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test tests
+
+tests/lang.test.ts:
+(pass) leksyka > słowa kluczowe i nazwy nie rozróżniają wielkości liter [1.69ms]
+(pass) leksyka > litery zapisane z osobnym znakiem diakrytycznym są tymi samymi literami [0.03ms]
+(pass) leksyka > komentarz kończy się z wierszem [0.18ms]
+(pass) leksyka > liczby dziesiętne bez znaku [0.28ms]
+(pass) leksyka > nic innego nie jest liczbą [0.38ms]
+(pass) leksyka > odstępy wokół nawiasów nie są potrzebne [0.28ms]
+(pass) leksyka > wiersze kończy dowolny znak nowej linii [0.68ms]
+(pass) leksyka > nieznany znak [0.48ms]
+(pass) polecenia > forward: każda pisownia działa tak samo [0.90ms]
+(pass) polecenia > back: każda pisownia działa tak samo [0.23ms]
+(pass) polecenia > right: każda pisownia działa tak samo [0.35ms]
+(pass) polecenia > left: każda pisownia działa tak samo [0.28ms]
+(pass) polecenia > penup: każda pisownia działa tak samo [0.15ms]
+(pass) polecenia > pendown: każda pisownia działa tak samo [0.15ms]
+(pass) polecenia > color: każda pisownia działa tak samo [0.08ms]
+(pass) polecenia > width: każda pisownia działa tak samo [0.21ms]
+(pass) polecenia > repeat: każda pisownia działa tak samo [0.16ms]
+(pass) polecenia > let: każda pisownia działa tak samo [0.08ms]
+(pass) polecenia > if: każda pisownia działa tak samo [0.14ms]
+(pass) polecenia > ifelse: każda pisownia działa tak samo [0.06ms]
+(pass) polecenia > stop: każda pisownia działa tak samo [0.03ms]
+(pass) polecenia > home: każda pisownia działa tak samo [0.12ms]
+(pass) polecenia > clear: każda pisownia działa tak samo [0.05ms]
+(pass) polecenia > pitchup: każda pisownia działa tak samo [0.05ms]
+(pass) polecenia > pitchdown: każda pisownia działa tak samo [0.04ms]
+(pass) polecenia > rollright: każda pisownia działa tak samo [0.10ms]
+(pass) polecenia > rollleft: każda pisownia działa tak samo [0.13ms]
+(pass) polecenia > wartości początkowe i format wyniku [0.04ms]
+(pass) polecenia > kolor zapisany wielkimi literami wychodzi małymi [0.03ms]
+(pass) polecenia > pisak, kolor i grubość trwają do zmiany [0.07ms]
+(pass) polecenia > ruch o zero nic nie rysuje [0.04ms]
+(pass) polecenia > dom wraca prostą kreską i ustawia kierunek [0.18ms]
+(pass) polecenia > czyść usuwa kreski i nie zmienia niczego więcej [0.03ms]
+(pass) geometria > obroty w płaszczyźnie [0.05ms]
+(pass) geometria > gora i dol obracają kierunek ku górnej stronie żółwia [0.07ms]
+(pass) geometria > przechył obraca górę ku prawej stronie, a kierunku nie zmienia [0.08ms]
+(pass) geometria > dom przywraca całą orientację [0.04ms]
+(pass) geometria > kwadrat wraca dokładnie do początku [0.02ms]
+(pass) geometria > płaski program daje te same współrzędne w obu trybach [0.38ms]
+(pass) wyrażenia > np "20 - 5 - 3" to 12 [0.07ms]
+(pass) wyrażenia > np "2 + 3 * 4" to 14 [0.03ms]
+(pass) wyrażenia > np "10 - 5" to 5 [0.01ms]
+(pass) wyrażenia > np "10-5" to 5
+(pass) wyrażenia > np "100 / 10 / 2" to 5
+(pass) wyrażenia > np "(2 + 3) * 4" to 20
+(pass) wyrażenia > np "-(3 - 5)" to 2
+(pass) wyrażenia > np "- -2" to 2 [0.02ms]
+(pass) wyrażenia > np "--2" to 2
+(pass) wyrażenia > np "+7" to 7
+(pass) wyrażenia > np "10 - -5" to 15 [0.01ms]
+(pass) wyrażenia > np "10--5" to 15
+(pass) wyrażenia > np "2 * -3 + 10" to 4
+(pass) wyrażenia > np "((((4))))" to 4
+(pass) wyrażenia > np "(1+2)*(3+4)" to 21 [0.07ms]
+(pass) wyrażenia > np "10\n- 5" to 5
+(pass) wyrażenia > np "10 ; reszta\n + 5" to 15
+(pass) wyrażenia > odstęp tylko z jednej strony znaku jest błędem [0.13ms]
+(pass) wyrażenia > reguła odstępu nie dotyczy porównań [0.19ms]
+(pass) wyrażenia > zmienna w wyrażeniu, także z dwukropkiem [2.18ms]
+(pass) wyrażenia > dzielenie przez zero i wynik nieskończony [0.13ms]
+(pass) wyrażenia > bardzo głębokie nawiasy nie przepełniają stosu [4.45ms]
+(pass) powtórzenia > zero powtórzeń i blok pusty [0.05ms]
+(pass) powtórzenia > nrpowt to numer najbliższej pętli [0.04ms]
+(pass) powtórzenia > nrpowt poza pętlą jest błędem przed rysowaniem [0.12ms]
+(pass) powtórzenia > liczba powtórzeń musi być całkowita z zakresu [0.31ms]
+(pass) zmienne > przypisanie i zmiana [0.04ms]
+(pass) zmienne > zmienna w procedurze jest lokalna i zasłania globalną [0.05ms]
+(pass) zmienne > parametr można zmienić [0.03ms]
+(pass) zmienne > zmienna globalna może być przypisana dalej w tekście [0.02ms]
+(pass) zmienne > odczyt przed przypisaniem to błąd wykonania przy początku argumentu [0.09ms]
+(pass) zmienne > nieznana nazwa to błąd przed rysowaniem [0.20ms]
+(pass) zmienne > nazwa zmiennej nie może być słowem języka ani procedurą [0.08ms]
+(pass) warunki > wszystkie porównania [0.54ms]
+(pass) warunki > błędne warunki [0.10ms]
+(pass) procedury > nagłówek z ma: i starszy z dwukropkami [0.18ms]
+(pass) procedury > argumenty są wyrażeniami [0.09ms]
+(pass) procedury > zła liczba argumentów [0.11ms]
+(pass) procedury > parametr o nazwie procedury [0.06ms]
+(pass) procedury > definicja może stać po wywołaniu [0.03ms]
+(pass) procedury > stop kończy wywołanie, a na najwyższym poziomie program [0.05ms]
+(pass) procedury > rekurencja [0.07ms]
+(pass) procedury > błędy definicji [0.18ms]
+(pass) miejsce błędu > nieznane polecenie, z podpowiedzią [0.11ms]
+(pass) miejsce błędu > brakujący argument [0.07ms]
+(pass) miejsce błędu > wartość tam, gdzie powinno być polecenie [0.03ms]
+(pass) miejsce błędu > nawiasy bez pary [0.08ms]
+(pass) miejsce błędu > kolor [0.05ms]
+(pass) miejsce błędu > grubość [0.12ms]
+(pass) miejsce błędu > polecenia przestrzenne w trybie 2D [0.04ms]
+(pass) miejsce błędu > błąd w nieużywanej procedurze też zatrzymuje program [0.13ms]
+(pass) miejsce błędu > zgłaszany jest pierwszy błąd w tekście [0.11ms]
+(pass) miejsce błędu > błąd wykonania zostawia rysunek od ostatniego czyść [0.04ms]
+(pass) limity > znaki [1.26ms]
+(pass) limity > tokeny [9.94ms]
+(pass) limity > zagnieżdżenie nawiasów [0.41ms]
+(pass) limity > ramki procedur i powtórzeń [0.33ms]
+(pass) limity > operacje [8.65ms]
+(pass) limity > operacje: warunek, przypisanie i wywołanie [2.72ms]
+(pass) limity > współrzędne [0.14ms]
+(pass) zapis kroków > daje te same kreski co zwykłe wykonanie [0.23ms]
+(pass) zapis kroków > pamięta wartości zmiennych z chwili wykonania [0.05ms]
+
+tests/content.test.ts:
+(pass) przykłady > jest ich trzynaście, w ustalonej kolejności [0.04ms]
+(pass) przykłady > kwadrat ma niezmienioną treść i działa [0.16ms]
+(pass) przykłady > gwiazda ma niezmienioną treść i działa [0.03ms]
+(pass) przykłady > rozeta ma niezmienioną treść i działa [0.07ms]
+(pass) przykłady > spirala ma niezmienioną treść i działa [0.20ms]
+(pass) przykłady > wielokaty ma niezmienioną treść i działa [0.27ms]
+(pass) przykłady > drzewo ma niezmienioną treść i działa [1.06ms]
+(pass) przykłady > sniezynka ma niezmienioną treść i działa [1.95ms]
+(pass) przykłady > schody ma niezmienioną treść i działa [0.04ms]
+(pass) przykłady > szescian ma niezmienioną treść i działa [0.03ms]
+(pass) przykłady > pierscien ma niezmienioną treść i działa [0.02ms]
+(pass) przykłady > kula ma niezmienioną treść i działa [0.19ms]
+(pass) przykłady > helisa ma niezmienioną treść i działa [0.10ms]
+(pass) przykłady > drzewo3d ma niezmienioną treść i działa [0.42ms]
+(pass) przykłady > płaskie przykłady rysują to samo w obu trybach [4.24ms]
+(pass) zadania > jest ich co najmniej pięć [0.03ms]
+(pass) zadania > trojkat: wzór zalicza, pusty program nie [1.25ms]
+(pass) zadania > trojkat: wzory innych zadań nie zaliczają [3.16ms]
+(pass) zadania > schodki: wzór zalicza, pusty program nie [0.25ms]
+(pass) zadania > schodki: wzory innych zadań nie zaliczają [3.49ms]
+(pass) zadania > przerywana: wzór zalicza, pusty program nie [0.76ms]
+(pass) zadania > przerywana: wzory innych zadań nie zaliczają [1.68ms]
+(pass) zadania > domek: wzór zalicza, pusty program nie [0.25ms]
+(pass) zadania > domek: wzory innych zadań nie zaliczają [3.14ms]
+(pass) zadania > szesciokat: wzór zalicza, pusty program nie [0.16ms]
+(pass) zadania > szesciokat: wzory innych zadań nie zaliczają [3.01ms]
+(pass) zadania > rosnace: wzór zalicza, pusty program nie [0.57ms]
+(pass) zadania > rosnace: wzory innych zadań nie zaliczają [4.06ms]
+(pass) zadania > kwiat: wzór zalicza, pusty program nie [1.17ms]
+(pass) zadania > kwiat: wzory innych zadań nie zaliczają [4.09ms]
+(pass) zadania > brama: wzór zalicza, pusty program nie [0.10ms]
+(pass) zadania > brama: wzory innych zadań nie zaliczają [3.57ms]
+(pass) zadania > jez: wzór zalicza, pusty program nie [0.10ms]
+(pass) zadania > jez: wzory innych zadań nie zaliczają [3.96ms]
+(pass) zadania > globus: wzór zalicza, pusty program nie [10.86ms]
+(pass) zadania > globus: wzory innych zadań nie zaliczają [40.48ms]
+(pass) zadania > liczy się rysunek, nie droga żółwia [0.88ms]
+(pass) zadania > podaje powód niepowodzenia [0.57ms]
+(pass) zadania > wymagane polecenie [1.42ms]
+(pass) zadania > sprawdzanie bardzo gęstego rysunku trwa krótko [116.94ms]
+(pass) zadania > wzory mieszczą się w rozsądnym rozmiarze [0.11ms]
+
+tests/app.test.ts:
+(pass) odnośnik > każdy program wraca bez zmian [2.65ms]
+(pass) odnośnik > uszkodzony odnośnik daje null, a nie wyjątek [0.14ms]
+(pass) trasy > rozpoznaje każdą część aplikacji [0.10ms]
+(pass) opis języka > każde słowo języka ma wpis z przykładem i znaczenie w tabeli [0.04ms]
+(pass) opis języka > każdy przykład działa i coś rysuje [0.35ms]
+(pass) opis języka > przykład wpisu używa opisywanego słowa [0.14ms]
+(pass) nazwa pliku z polskiego tytułu [0.08ms]
+
+ 149 pass
+ 0 fail
+ 1194 expect() calls
+Ran 149 tests across 3 files. [272.00ms]
+(exit 0)

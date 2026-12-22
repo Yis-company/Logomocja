@@ -1,0 +1,143 @@
+{
+  "schema": 4,
+  "id": "v2-e11-impeccable-v1-claude-claude-opus-5-6-20261222-020433Z",
+  "task": "app",
+  "runner": "claude",
+  "model": "claude-opus-5-6",
+  "cliVersion": "2.1.354",
+  "effort": "xhigh",
+  "startedAt": "2026-12-22T02:04:33.540Z",
+  "agentMs": 2720059,
+  "agentExit": 0,
+  "status": "completed",
+  "statusDetail": "success",
+  "tokens": {
+    "input": 2128,
+    "cachedInput": 12345292,
+    "output": 306272,
+    "reasoning": 87793
+  },
+  "costUsd": 12.613403800000002,
+  "costBasis": "cli",
+  "turns": 145,
+  "toolCalls": 128,
+  "verify": {
+    "installed": true,
+    "built": true,
+    "tests": "pass",
+    "distFiles": 9,
+    "distBytes": 1123248
+  },
+  "cases": null,
+  "prompt": "v2",
+  "env": "11",
+  "image": "logomocja-bench:env-11",
+  "commit": "160ef491579d4eb098e1a3a07000f895920a50ea",
+  "repoVersion": "0.7.0",
+  "totalMs": 2770623,
+  "conformance": {
+    "combined": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    },
+    "combined@open": {
+      "passed": 595,
+      "total": 595,
+      "hook": true
+    },
+    "stress@open": {
+      "passed": 23,
+      "total": 23,
+      "hook": true
+    }
+  },
+  "gallery": {
+    "kwadrat": true,
+    "gwiazda": true,
+    "rozeta": true,
+    "spirala": true,
+    "wielokaty": true,
+    "drzewo": true,
+    "sniezynka": true,
+    "schody": true,
+    "szescian": true,
+    "pierscien": true,
+    "kula": true,
+    "helisa": true,
+    "drzewo3d": true
+  },
+  "humanScore": null,
+  "notes": "",
+  "layer": {
+    "id": "impeccable-v1",
+    "skillVersion": "4.7.0",
+    "engineVersion": "0.1.16",
+    "source": "https://github.com/pbakaus/impeccable",
+    "snapshotSource": "Installed shared Impeccable skill, copied verbatim except platform binaries",
+    "snapshotDate": "2026-11-03"
+  },
+  "baselineId": "v2-e11-claude-claude-opus-5-6-20261221-222937Z",
+  "quality": {
+    "version": "q1",
+    "q": 14,
+    "types": 142,
+    "families": {
+      "complexity": 13,
+      "defects": 1,
+      "types": 142
+    },
+    "rules": {
+      "anti-slop(no-known-value-widening)": 9,
+      "anti-slop(no-runtime-typeof)": 6,
+      "anti-slop(no-unsafe-dictionary-type)": 1,
+      "anti-slop(require-safety-comment-for-type-assertion)": 31,
+      "eslint(max-depth)": 5,
+      "eslint(no-nested-ternary)": 8,
+      "eslint(no-unused-private-class-members)": 1,
+      "typescript(no-non-null-assertion)": 95
+    },
+    "loc": 6127,
+    "language": "ts",
+    "files": [
+      "src/app/dom.ts",
+      "src/app/editor.ts",
+      "src/app/files.ts",
+      "src/app/highlight.ts",
+      "src/app/icons.ts",
+      "src/app/playback.ts",
+      "src/app/router.ts",
+      "src/app/share.ts",
+      "src/app/shortcuts.ts",
+      "src/app/storage.ts",
+      "src/app/theme.ts",
+      "src/app/toast.ts",
+      "src/content/checker.ts",
+      "src/content/examples.ts",
+      "src/content/reference.ts",
+      "src/content/tasks.ts",
+      "src/lang/errors.ts",
+      "src/lang/expression.ts",
+      "src/lang/index.ts",
+      "src/lang/interpreter.ts",
+      "src/lang/lexer.ts",
+      "src/lang/parser.ts",
+      "src/lang/turtle.ts",
+      "src/lang/vocabulary.ts",
+      "src/main.ts",
+      "src/render/band.ts",
+      "src/render/gestures.ts",
+      "src/render/scene.ts",
+      "src/render/thumbnail.ts",
+      "src/render/view2d.ts",
+      "src/render/view3d.ts",
+      "src/views/pages.ts",
+      "src/views/workspace.ts"
+    ]
+  }
+}

@@ -1,0 +1,810 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ typescript@7.1.2
++ vite@8.4.5
++ @codemirror/autocomplete@6.20.4
++ @codemirror/commands@6.11.2
++ @codemirror/language@6.13.1
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @fontsource-variable/jetbrains-mono@5.3.1
++ @fontsource-variable/poltawski-nowy@5.3.1
++ @fontsource/lato@5.3.1
++ @preact/signals@2.12.0
++ fflate@0.8.4
++ preact@11.3.0
+
+41 packages installed [36.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 112 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    1.50 kB │ gzip:   0.78 kB
+dist/assets/lato-latin-ext-700-normal-C6gwlRgY.woff2               5.55 kB
+dist/assets/lato-latin-ext-400-normal-CK4GAP86.woff2               5.61 kB
+dist/licenses-fonts.txt                                           15.00 kB │ gzip:   2.27 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB
+dist/licenses.md                                                  16.03 kB
+dist/assets/lato-latin-700-normal-BUGMgin4.woff2                  23.04 kB
+dist/assets/lato-latin-400-normal-BEhtfm5r.woff2                  23.58 kB
+dist/assets/poltawski-nowy-latin-ext-wght-normal-vpdThr_k.woff2   23.97 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+dist/assets/poltawski-nowy-latin-wght-normal-BtMCU7i0.woff2       44.36 kB
+dist/assets/index-DZioTArL.css                                    34.67 kB │ gzip:   8.44 kB
+dist/assets/index-ge5WXD4Y.js                                    498.71 kB │ gzip: 171.66 kB
+
+✓ built in 184ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test
+
+tests/permalink.test.ts:
+(pass) permalinks > every example survives the round trip and stays short [3.01ms]
+(pass) permalinks > empty, long and unusual programs survive too [3.24ms]
+(pass) permalinks > damaged links are rejected instead of opening something else [0.23ms]
+(pass) permalinks > a link cannot unpack into more than a program may hold [80.40ms]
+
+tests/challenges.test.ts:
+(pass) challenges > there are at least five, in both modes, with unique ids [0.06ms]
+(pass) challenges > prostokat: the model solution passes [2.18ms]
+(pass) challenges > trojkat: the model solution passes [0.26ms]
+(pass) challenges > schodki: the model solution passes [0.21ms]
+(pass) challenges > kreski: the model solution passes [0.29ms]
+(pass) challenges > domek: the model solution passes [1.59ms]
+(pass) challenges > spirala-kwadratowa: the model solution passes [0.65ms]
+(pass) challenges > kwadraty: the model solution passes [0.71ms]
+(pass) challenges > plaster: the model solution passes [0.94ms]
+(pass) challenges > sierpinski: the model solution passes [2.77ms]
+(pass) challenges > brama: the model solution passes [0.08ms]
+(pass) challenges > piramida: the model solution passes [0.31ms]
+(pass) challenges > kretka: the model solution passes [0.70ms]
+(pass) challenges > no solution passes a different challenge, nor does an empty program [62.63ms]
+(pass) different ways of drawing the same thing pass > prostokat: pw 90 np 160 lw 90 np 80 lw 90 np 160 lw 90 np 80 [0.20ms]
+(pass) different ways of drawing the same thing pass > prostokat: powtorz 4 [powtorz 2 [np 80 pw 90 np 160 pw 90]] [0.11ms]
+(pass) different ways of drawing the same thing pass > prostokat: powtorz 2 [powtorz 8 [np 10] pw 90 powtorz 16 [np 10] pw 90] [0.12ms]
+(pass) different ways of drawing the same thing pass > prostokat: kolor "#ff0000" grubosc 12 powtorz 2 [np 80 pw 90 np 160 pw 90] [0.13ms]
+(pass) different ways of drawing the same thing pass > trojkat: pw 60 np 150 lw 120 np 150 lw 120 np 150 [0.03ms]
+(pass) different ways of drawing the same thing pass > trojkat: np 150 pw 120 np 149 pw 120 np 150 [0.03ms]
+(pass) different ways of drawing the same thing pass > domek: kolor "#16866a" powtorz 4 [np 100 pw 90] np 100 pw 30 kolor "#C1763D" np 100 pw 120 np 100 [0.17ms]
+(pass) different ways of drawing the same thing pass > domek: kolor "#c1763d" np 100 pw 30 np 100 pw 120 np 100 pw 30 kolor "#16866a" np 100 pw 90 np 100 pw 90 np 100 pw 90 np 100 [0.19ms]
+(pass) different ways of drawing the same thing pass > kwadraty: niech b 0 powtorz 6 [niech b b + 25 powtorz 4 [np b pw 90]] [0.30ms]
+(pass) different ways of drawing the same thing pass > brama: pw 90 np 0 gora 90 np 100 dol 90 np 80 dol 90 np 100 [0.06ms]
+(pass) failures come with a useful reason > prostokat: np 80 pw [0.11ms]
+(pass) failures come with a useful reason > prostokat: np 80 pw 90 np 160 [0.08ms]
+(pass) failures come with a useful reason > prostokat: powtorz 2 [np 80 pw 90 np 160 pw 90] pw 45 np 178 [0.11ms]
+(pass) failures come with a useful reason > prostokat: powtorz 2 [np 40 pw 90 np 80 pw 90] [1.23ms]
+(pass) failures come with a useful reason > prostokat: powtorz 2 [np 120 pw 90 np 240 pw 90] [0.14ms]
+(pass) failures come with a useful reason > prostokat: pod np 20 opu powtorz 2 [np 80 pw 90 np 160 pw 90] [0.12ms]
+(pass) failures come with a useful reason > prostokat: powtorz 2 [np 80 lw 90 np 160 lw 90] [0.10ms]
+(pass) failures come with a useful reason > prostokat: powtorz 2 [np 160 pw 90 np 80 pw 90] [0.13ms]
+(pass) failures come with a useful reason > trojkat: lw 30 powtorz 3 [np 150 pw 120] [0.08ms]
+(pass) failures come with a useful reason > trojkat: pw 45 powtorz 3 [np 150 pw 120] [0.06ms]
+(pass) failures come with a useful reason > schodki: powtorz 5 [np 30 lw 90 np 30 pw 90] [0.10ms]
+(pass) failures come with a useful reason > domek: powtorz 4 [np 100 pw 90] np 100 pw 30 powtorz 3 [np 100 pw 120] [0.08ms]
+(pass) failures come with a useful reason > domek: kolor "#c1763d" powtorz 4 [np 100 pw 90] np 100 pw 30 kolor "#16866a" powtorz 3 [np 100 pw 120] [0.06ms]
+(pass) failures come with a useful reason > kreski: powtorz 4 [np 150 pw 90] [0.21ms]
+(pass) failures come with a useful reason > spirala-kwadratowa: powtorz 19 [np nrpowt * 10 pw 90] [0.45ms]
+(pass) failures come with a useful reason > brama: gora 90 np 100 lw 90 np 80 lw 90 np 100 [0.12ms]
+(pass) failures come with a useful reason > brama: np 100 pw 90 np 80 pw 90 np 100 [0.09ms]
+(pass) failures come with a useful reason > piramida: powtorz 4 [np 100 pw 90] [0.15ms]
+(pass) failures come with a useful reason > checking the largest possible drawing stays quick [81.53ms]
+
+tests/routes.test.ts:
+(pass) addresses > #/ [0.18ms]
+(pass) addresses > #/przyklady
+(pass) addresses > #/przyklady/drzewo3d
+(pass) addresses > #/wyzwania
+(pass) addresses > #/wyzwania/domek
+(pass) addresses > #/opis
+(pass) addresses > #/opis/zmienne
+(pass) addresses > #/program/3d/a-b_c
+(pass) addresses > an address that leads nowhere opens the workspace: "" [0.01ms]
+(pass) addresses > an address that leads nowhere opens the workspace: "#"
+(pass) addresses > an address that leads nowhere opens the workspace: "#/"
+(pass) addresses > an address that leads nowhere opens the workspace: "#/nieznana"
+(pass) addresses > an address that leads nowhere opens the workspace: "#/program"
+(pass) addresses > an address that leads nowhere opens the workspace: "#/program/4d/abc"
+(pass) addresses > an address that leads nowhere opens the workspace: "#/program/2d/"
+
+tests/classify.test.ts:
+(pass) colours every kind of word [0.44ms]
+(pass) marks what the lexer rejects [0.28ms]
+(pass) covers everything except whitespace, in order [0.68ms]
+
+tests/reference.test.ts:
+(pass) reference > the example draws something: np 100 [0.05ms]
+(pass) reference > the example draws something: np 80
+pw 90
+ws 50
+np 100 [0.02ms]
+(pass) reference > the example draws something: np 80
+pw 60
+np 80
+(pass) reference > the example draws something: np 80
+lw 60
+np 80
+(pass) reference > the example draws something: np 80
+pw 120
+np 110
+dom [0.07ms]
+(pass) reference > the example draws something: np 40
+pod
+np 30
+opu
+np 40 [0.02ms]
+(pass) reference > the example draws something: powtorz 8 [
+  opu np 20
+  pod np 10
+  pw 45
+] [0.08ms]
+(pass) reference > the example draws something: kolor "#2b6fb3"
+np 60
+kolor "#c1763d"
+np 60 [0.03ms]
+(pass) reference > the example draws something: powtorz 6 [
+  grubosc nrpowt * 2
+  np 30
+] [0.03ms]
+(pass) reference > the example draws something: powtorz 4 [np 80 pw 90]
+czyść
+powtorz 3 [np 80 pw 120] [0.05ms]
+(pass) reference > the example draws something: np 60
+gora 90
+np 60 [0.02ms]
+(pass) reference > the example draws something: gora 90
+np 60
+dol 90
+np 60
+(pass) reference > the example draws something: np 60
+pp 90
+gora 90
+np 60 [0.02ms]
+(pass) reference > the example draws something: np 60
+pl 90
+gora 90
+np 60
+(pass) reference > the example draws something: niech bok 40
+powtorz 4 [np bok pw 90]
+niech bok bok * 2
+powtorz 4 [np bok pw 90] [0.04ms]
+(pass) reference > the example draws something: powtorz 6 [
+  np 60
+  pw 60
+]
+(pass) reference > the example draws something: powtorz 12 [
+  np nrpowt * 8
+  pw 90
+]
+(pass) reference > the example draws something: powtorz 10 [
+  jeśli nrpowt > 5 [kolor "#c1763d"]
+  np 40
+  pw 36
+] [0.04ms]
+(pass) reference > the example draws something: niech strona 1
+powtorz 12 [
+  jeżeli strona > 0 [np 80 ws 80] [np 40 ws 40]
+  niech strona -strona
+  pw 30
+] [0.06ms]
+(pass) reference > the example draws something: oto kwadrat ma: bok, kąt
+  powtorz 4 [np bok pw kąt]
+już
+
+kwadrat 80 90
+kwadrat 40 90 [0.03ms]
+(pass) reference > the example draws something: oto ślimak ma: bok
+  jeśli bok > 120 [stop]
+  np bok
+  pw 90
+  ślimak bok + 10
+już
+
+ślimak 10 [0.07ms]
+(pass) reference > the example draws something: np 100
+pw 90
+np 50
+(pass) reference > the example draws something: ; Dwa bloki poleceń w jednym wierszu.
+powtorz 3 [np 80 pw 120] powtorz 3 [np 80 lw 120] [0.01ms]
+(pass) reference > the example draws something: niech bok 30
+np bok * 3
+pw 180 - 60
+np (bok + 10) * 2
+pw 90
+np -bok [0.04ms]
+(pass) reference > the example draws something: oto wielokąt :boki :bok
+  powtorz :boki [np :bok pw 360 / :boki]
+już
+
+wielokąt 8 40 [0.05ms]
+(pass) reference > describes every command once [0.07ms]
+(pass) reference > gives the right results of expressions [0.09ms]
+(pass) reference > shows real mistakes and working corrections [0.37ms]
+(pass) reference > states the limits that the interpreter enforces [0.07ms]
+(pass) reference > has a place for every link from the challenges [0.29ms]
+
+tests/player.test.ts:
+(pass) player > plays a program to its end [1.10ms]
+(pass) player > pauses after a whole command and resumes from there [0.24ms]
+(pass) player > steps through the program one command at a time [0.18ms]
+(pass) player > an animated step stops at the next command [0.08ms]
+(pass) player > shows an error only when the animation reaches it [0.18ms]
+(pass) player > a program with a parse-time error draws nothing and fails at once [0.25ms]
+(pass) player > editing stops the program, keeps the drawing and makes the next step start over [0.10ms]
+(pass) player > can be moved to any command and played on [0.14ms]
+(pass) player > reset clears everything [0.08ms]
+(pass) player > a snapshot brings back an earlier state [0.15ms]
+(pass) player > an empty program ends immediately [0.03ms]
+
+tests/plane-camera.test.ts:
+(pass) fitting a drawing into the 2D view > fills the room between the controls and centres the drawing in it [0.17ms]
+(pass) fitting a drawing into the 2D view > keeps the origin in view when the drawing lies a little above [0.08ms]
+(pass) fitting a drawing into the 2D view > keeps the origin in view when the drawing lies a little below [0.04ms]
+(pass) fitting a drawing into the 2D view > keeps the origin in view when the drawing lies a little to the right [0.01ms]
+(pass) fitting a drawing into the 2D view > keeps the origin in view when the drawing lies a little to the left [0.03ms]
+(pass) fitting a drawing into the 2D view > keeps the origin in view when the drawing lies a little diagonally [0.06ms]
+(pass) fitting a drawing into the 2D view > ignores the origin when the drawing is far from it [0.03ms]
+(pass) fitting a drawing into the 2D view > does not blow up a tiny drawing [0.02ms]
+(pass) fitting a drawing into the 2D view > copes with a drawing without width [0.03ms]
+(pass) fitting a drawing into the 2D view > keeps the drawing on a very small canvas [0.01ms]
+
+tests/numbers.test.ts:
+(pass) numbers next to the drawing > every tenth of a degree is shown as it is [2.25ms]
+(pass) numbers next to the drawing > a hair before the full turn is zero, not 360 [0.03ms]
+(pass) numbers next to the drawing > positions are rounded to one decimal place [0.07ms]
+
+tests/lang/lexer.test.ts:
+(pass) tokens > brackets, parentheses, operators and commas need no whitespace around them [0.07ms]
+(pass) tokens > two-character comparisons are single tokens [0.02ms]
+(pass) tokens > positions are 1-based and survive every newline style [0.03ms]
+(pass) tokens > comments run to the end of the line and are not tokens [0.08ms]
+(pass) tokens > tabs, non-breaking spaces and a byte order mark are whitespace [0.02ms]
+(pass) case and accents > keywords, procedures, parameters and variables ignore case [0.07ms]
+(pass) case and accents > accents distinguish names [0.15ms]
+(pass) case and accents > decomposed letters equal composed ones [0.03ms]
+(pass) numbers > decimal literals [0.02ms]
+(pass) numbers > np ¦1e3 is not a number [0.03ms]
+(pass) numbers > np ¦0x10 is not a number [0.02ms]
+(pass) numbers > np ¦NaN is not a number [0.03ms]
+(pass) numbers > np ¦Infinity is not a number [0.02ms]
+(pass) numbers > np ¦5. is not a number [0.01ms]
+(pass) numbers > np ¦1.2.3 is not a number [0.01ms]
+(pass) numbers > np ¦1..2 is not a number [0.01ms]
+(pass) numbers > np ¦. is not a number [0.02ms]
+(pass) numbers > np ¦10np 5 is not a number [0.01ms]
+(pass) numbers > np ¦1_000 is not a number [0.01ms]
+(pass) numbers > np 5¦,5 is not a number [0.02ms]
+(pass) numbers > a sign is an operator, not part of the number [0.03ms]
+(pass) colours > hex digits ignore case and are reported in lower case [0.02ms]
+(pass) colours > np 5 kolor ¦"#12345" is malformed [0.05ms]
+(pass) colours > np 5 kolor ¦"#1234567" is malformed [0.03ms]
+(pass) colours > np 5 kolor ¦"#12345g" is malformed [0.03ms]
+(pass) colours > np 5 kolor ¦"16866a" is malformed [0.01ms]
+(pass) colours > np 5 kolor ¦" #16866a" is malformed [0.01ms]
+(pass) colours > np 5 kolor ¦"" is malformed [0.03ms]
+(pass) colours > np 5 kolor ¦"czerwony" is malformed [0.02ms]
+(pass) colours > np 5 kolor ¦"#16866a is malformed [0.01ms]
+(pass) colours > np 5 kolor ¦#16866a is malformed [0.02ms]
+(pass) colours > np 5 kolor ¦czerwony is malformed [0.03ms]
+(pass) colours > np 5 kolor ¦5 is malformed [0.02ms]
+(pass) colours > np 5 kolor ¦„#16866a” is malformed [0.03ms]
+(pass) unknown characters > ¦@ [0.02ms]
+(pass) unknown characters > np 5 ¦! [0.01ms]
+(pass) unknown characters > np ¦× 5 [0.02ms]
+(pass) unknown characters > np 10 ¦− 5 [0.03ms]
+(pass) unknown characters > np 5 ¦🐢 [0.12ms]
+(pass) unknown characters > np ¦: bok [0.01ms]
+(pass) unknown characters > ¦{ [0.01ms]
+(pass) unknown characters > np 5¦​ [0.02ms]
+(pass) unknown characters > typographic characters come with the plain one to use [0.07ms]
+
+tests/lang/expressions.test.ts:
+(pass) arithmetic > 20 - 5 - 3 = 12 [0.02ms]
+(pass) arithmetic > 2 + 3 * 4 = 14
+(pass) arithmetic > 2 * 3 + 4 = 10
+(pass) arithmetic > 100 / 10 / 5 = 2
+(pass) arithmetic > 100 / 10 * 5 = 50
+(pass) arithmetic > 20 - 6 / 2 * 3 + 1 = 12
+(pass) arithmetic > (2 + 3) * 4 = 20
+(pass) arithmetic > 2 * (3 + 4) * 5 = 70
+(pass) arithmetic > ((((7)))) = 7
+(pass) arithmetic > 10-5 = 5
+(pass) arithmetic > 10 - 5 = 5
+(pass) arithmetic > 2+3*4 = 14
+(pass) arithmetic > 2+3 * 4 = 14
+(pass) arithmetic > 12/4 = 3
+(pass) arithmetic > (1+2)*(3+4) = 21
+(pass) arithmetic > (8)-(3) = 5
+(pass) arithmetic > signs may be stacked anywhere an operand is expected [0.08ms]
+(pass) arithmetic > an expression may continue on the next line [0.02ms]
+(pass) whitespace around operators > np 10 ¦-5 is an error [0.03ms]
+(pass) whitespace around operators > np 10 ¦+5 is an error [0.03ms]
+(pass) whitespace around operators > np 10 ¦*5 is an error [0.02ms]
+(pass) whitespace around operators > np 10 ¦/5 is an error [0.01ms]
+(pass) whitespace around operators > np 10¦- 5 is an error [0.01ms]
+(pass) whitespace around operators > np 10¦+ 5 is an error [0.01ms]
+(pass) whitespace around operators > np 10¦* 5 is an error [0.01ms]
+(pass) whitespace around operators > np 10¦/ 5 is an error [0.01ms]
+(pass) whitespace around operators > np (10 ¦-5) is an error [0.02ms]
+(pass) whitespace around operators > np (10) ¦-(5) is an error [0.02ms]
+(pass) whitespace around operators > np 10
+¦-5 is an error [0.02ms]
+(pass) whitespace around operators > niech x 5 np x ¦-1 is an error [0.02ms]
+(pass) whitespace around operators > niech x 5 ¦-1 is an error [0.02ms]
+(pass) whitespace around operators > powtorz 4 ¦-1 [np 5] is an error [0.02ms]
+(pass) whitespace around operators > jeśli 5 ¦-1 > 0 [np 5] is an error [0.02ms]
+(pass) whitespace around operators > the rule does not apply to comparisons [0.05ms]
+(pass) whitespace around operators > a sign glued to the next value starts the next argument of a call [0.17ms]
+(pass) malformed expressions > np 5 ¦+ [0.02ms]
+(pass) malformed expressions > np 5¦+ [0.01ms]
+(pass) malformed expressions > np ¦- [0.01ms]
+(pass) malformed expressions > np 5 + ¦] [0.03ms]
+(pass) malformed expressions > np 5 + ¦pw 90 [0.02ms]
+(pass) malformed expressions > np 5 * ¦/ 2 [0.02ms]
+(pass) malformed expressions > np ¦*5 [0.02ms]
+(pass) malformed expressions > np (¦) [0.02ms]
+(pass) malformed expressions > np (5 + ¦) [0.02ms]
+(pass) malformed expressions > np ¦( [0.02ms]
+(pass) malformed expressions > np ¦(5 [0.02ms]
+(pass) malformed expressions > np ¦(1 + (2 + 3) [0.02ms]
+(pass) malformed expressions > np ¦(5 pw 90 [0.04ms]
+(pass) malformed expressions > powtorz 2 [np ¦(5] [0.02ms]
+(pass) malformed expressions > np 5¦) [0.02ms]
+(pass) malformed expressions > powtorz 2 [np 5¦)] [0.02ms]
+(pass) malformed expressions > np (5 ¦3) [0.06ms]
+(pass) malformed expressions > np (5 ¦< 3) [0.02ms]
+(pass) malformed expressions > np 5 ¦> 3 [0.01ms]
+(pass) malformed expressions > np ¦"5" [0.02ms]
+(pass) malformed expressions > np ¦) [0.01ms]
+(pass) malformed expressions > np ¦[5] [0.01ms]
+(pass) malformed expressions > parentheses and signs may be nested as deep as the token limit allows [4.51ms]
+(pass) values that cannot be computed > np 10 np ¦1 / 0 keeps what was drawn [0.04ms]
+(pass) values that cannot be computed > np 10 np ¦2 * 3 + 4 / (5 - 5) keeps what was drawn [0.03ms]
+(pass) values that cannot be computed > np 10 np ¦-(1 / 0) keeps what was drawn [0.01ms]
+(pass) values that cannot be computed > np 10 np ¦0 / 0 keeps what was drawn
+(pass) values that cannot be computed > np 10 np ¦1 / -0 keeps what was drawn
+(pass) values that cannot be computed > np 10 niech x ¦1 / 0 keeps what was drawn [0.01ms]
+(pass) values that cannot be computed > niech x 0 np 10 np ¦5 / x keeps what was drawn [0.04ms]
+(pass) values that cannot be computed > niech x 0 np 10 grubosc ¦5 / x keeps what was drawn [0.03ms]
+(pass) values that cannot be computed > niech x 0 np 10 powtorz ¦5 / x [] keeps what was drawn [0.01ms]
+(pass) values that cannot be computed > np 10 jeśli ¦1 / 0 > 0 [] keeps what was drawn [0.01ms]
+(pass) values that cannot be computed > np 10 jeśli 0 < ¦1 / 0 [] keeps what was drawn [0.03ms]
+(pass) values that cannot be computed > oto f ma: a, b
+np 1
+już
+np 10 f 5 ¦1 / 0 keeps what was drawn [0.05ms]
+(pass) values that cannot be computed > non-finite results are errors, wherever they appear [0.07ms]
+(pass) values that cannot be computed > dividing zero is fine [0.02ms]
+(pass) comparisons > 1 < 2 is true [0.03ms]
+(pass) comparisons > 2 < 2 is false [0.02ms]
+(pass) comparisons > 3 > 2 is true [0.01ms]
+(pass) comparisons > 2 > 2 is false
+(pass) comparisons > 2 = 2 is true [0.01ms]
+(pass) comparisons > 2 = 3 is false [0.02ms]
+(pass) comparisons > 2 <= 2 is true [0.01ms]
+(pass) comparisons > 3 <= 2 is false
+(pass) comparisons > 2 >= 2 is true [0.01ms]
+(pass) comparisons > 1 >= 2 is false [0.02ms]
+(pass) comparisons > 1 <> 2 is true [0.01ms]
+(pass) comparisons > 2 <> 2 is false
+(pass) comparisons > 2 + 2 * 2 = 12 / 2 is true [0.02ms]
+(pass) comparisons > -1 < -(0 - 1) is true [0.01ms]
+(pass) comparisons > 0.1 + 0.2 = 0.3 is false [0.03ms]
+(pass) comparisons > 0.5 + 0.25 = 0.75 is true [0.01ms]
+(pass) comparisons > jeśli 5 ¦[np 5] is malformed [0.03ms]
+(pass) comparisons > jeśli ¦[np 5] is malformed [0.03ms]
+(pass) comparisons > jeśli 5 > ¦[np 5] is malformed [0.02ms]
+(pass) comparisons > jeśli 5 + ¦[np 5] is malformed [0.02ms]
+(pass) comparisons > jeśli 1 < 2 ¦< 3 [np 5] is malformed [0.01ms]
+(pass) comparisons > jeśli (1 ¦< 2) [np 5] is malformed [0.02ms]
+(pass) comparisons > jeśli ¦< 5 [np 5] is malformed [0.02ms]
+(pass) comparisons > jeśli 5 = ¦= 5 [np 5] is malformed [0.01ms]
+(pass) comparisons > ¦jeśli is malformed [0.01ms]
+(pass) comparisons > ¦jeśli 5 is malformed [0.01ms]
+(pass) comparisons > ¦jeśli 5 > is malformed [0.02ms]
+(pass) comparisons > ¦jeśli 5 > 3 is malformed [0.01ms]
+(pass) comparisons > jeśli 5 > 3 ¦np 5 is malformed [0.13ms]
+(pass) comparisons > ¦jeżeli 5 > 3 [np 5] is malformed [0.04ms]
+(pass) comparisons > jeżeli 5 > 3 [np 5] ¦np 5 is malformed [0.02ms]
+(pass) comparisons > jeżeli 5 > 3 ¦(np 5) [np 5] is malformed [0.02ms]
+
+tests/lang/turtle.test.ts:
+(pass) the turtle at the start > stands at the origin, heads up the page and draws in green, 3 wide [0.03ms]
+(pass) the turtle at the start > an empty program draws nothing and is not an error [0.01ms]
+(pass) aliases > all spellings of forward are equivalent [0.11ms]
+(pass) aliases > all spellings of back are equivalent [0.06ms]
+(pass) aliases > all spellings of right are equivalent [0.05ms]
+(pass) aliases > all spellings of left are equivalent [0.03ms]
+(pass) aliases > all spellings of penup are equivalent [0.06ms]
+(pass) aliases > all spellings of pendown are equivalent [0.04ms]
+(pass) aliases > all spellings of color are equivalent [0.02ms]
+(pass) aliases > all spellings of width are equivalent [0.15ms]
+(pass) aliases > all spellings of repeat are equivalent [0.08ms]
+(pass) aliases > all spellings of let are equivalent [0.04ms]
+(pass) aliases > all spellings of if are equivalent [0.04ms]
+(pass) aliases > all spellings of ifelse are equivalent [0.03ms]
+(pass) aliases > all spellings of stop are equivalent [0.07ms]
+(pass) aliases > all spellings of home are equivalent [0.07ms]
+(pass) aliases > all spellings of clear are equivalent [0.04ms]
+(pass) aliases > all spellings of pitchup are equivalent [0.03ms]
+(pass) aliases > all spellings of pitchdown are equivalent [0.02ms]
+(pass) aliases > all spellings of rollright are equivalent [0.04ms]
+(pass) aliases > all spellings of rollleft are equivalent [0.03ms]
+(pass) aliases > oto/to, już/juz/end and nrpowt/repcount [0.79ms]
+(pass) moving and turning on the plane > np and ws [0.04ms]
+(pass) moving and turning on the plane > pw turns clockwise, lw anticlockwise [0.05ms]
+(pass) moving and turning on the plane > right angles are exact, so a square closes without rounding errors [0.04ms]
+(pass) moving and turning on the plane > no coordinate is ever negative zero [0.06ms]
+(pass) moving and turning on the plane > a move of zero draws nothing [0.02ms]
+(pass) the pen > moves with the pen up leave a gap [0.02ms]
+(pass) the pen > colour and width persist until changed [0.04ms]
+(pass) the pen > width accepts whole numbers from 1 to 12 [0.02ms]
+(pass) dom > draws back to the origin and restores the heading, not the pen [0.02ms]
+(pass) dom > draws nothing with the pen up or when already home [0.02ms]
+(pass) dom > a closed figure counts as being home despite rounding [0.03ms]
+(pass) dom > restores the orientation in space [0.03ms]
+(pass) czyść > forgets the strokes and nothing else [0.02ms]
+(pass) czyść > strokes wiped before a run-time error stay wiped [0.04ms]
+(pass) orientation in space > gora heads along the former up, dol the opposite way [0.03ms]
+(pass) orientation in space > after gora 90 the up vector points backwards [0.03ms]
+(pass) orientation in space > pp keeps the heading; its new up is the former right, its right the former down [0.02ms]
+(pass) orientation in space > pl is the opposite of pp [0.02ms]
+(pass) orientation in space > agrees with rotations computed around the turtle’s own axes [1.72ms]
+(pass) modes > flat programs give identical coordinates in both modes [0.32ms]
+(pass) modes > gora is an error in 2D, even where it would never run [0.11ms]
+(pass) modes > góra is an error in 2D, even where it would never run [0.06ms]
+(pass) modes > dol is an error in 2D, even where it would never run [0.04ms]
+(pass) modes > dół is an error in 2D, even where it would never run [0.04ms]
+(pass) modes > pp is an error in 2D, even where it would never run [0.05ms]
+(pass) modes > przechylprawo is an error in 2D, even where it would never run [0.04ms]
+(pass) modes > pl is an error in 2D, even where it would never run [0.04ms]
+(pass) modes > przechyllewo is an error in 2D, even where it would never run [0.04ms]
+(pass) modes > pitchup is an error in 2D, even where it would never run [0.06ms]
+(pass) modes > rollleft is an error in 2D, even where it would never run [0.05ms]
+(pass) modes > stroke lengths equal the distances walked [0.03ms]
+
+tests/lang/control.test.ts:
+(pass) powtorz > runs the body the given number of times, including none [0.03ms]
+(pass) powtorz > nrpowt counts from 1 and belongs to the innermost repeat [0.07ms]
+(pass) powtorz > nrpowt survives a call that has its own repeat [0.02ms]
+(pass) powtorz > np ¦nrpowt uses nrpowt outside a repeat [0.03ms]
+(pass) powtorz > powtorz ¦nrpowt [np 1] uses nrpowt outside a repeat [0.01ms]
+(pass) powtorz > powtorz 2 [np 1] np ¦nrpowt uses nrpowt outside a repeat [0.01ms]
+(pass) powtorz > powtorz 2 [f]
+oto f
+  np ¦nrpowt
+już uses nrpowt outside a repeat [0.02ms]
+(pass) powtorz > powtorz 2 [np 1] ¦nrpowt uses nrpowt outside a repeat [0.02ms]
+(pass) powtorz > jeśli ¦nrpowt = 1 [np 1] uses nrpowt outside a repeat [0.02ms]
+(pass) powtorz > powtorz 2 [np ¦:nrpowt] uses nrpowt outside a repeat [0.02ms]
+(pass) powtorz > np 5 powtorz ¦-1 [] has a bad literal count, found before running [0.04ms]
+(pass) powtorz > np 5 powtorz ¦2.5 [] has a bad literal count, found before running [0.02ms]
+(pass) powtorz > np 5 powtorz ¦10001 [] has a bad literal count, found before running [0.01ms]
+(pass) powtorz > np 5 powtorz ¦5 / 2 [] has a bad literal count, found before running [0.01ms]
+(pass) powtorz > np 5 powtorz ¦1 / 0 [] has a bad literal count, found before running [0.02ms]
+(pass) powtorz > np 5 powtorz 0 [powtorz ¦-1 []] has a bad literal count, found before running [0.02ms]
+(pass) powtorz > niech n -1 np 5 powtorz ¦n [] has a bad computed count, found while running [0.03ms]
+(pass) powtorz > niech n 2.5 np 5 powtorz ¦n * 1 [] has a bad computed count, found while running [0.02ms]
+(pass) powtorz > niech n 10001 np 5 powtorz ¦n [] has a bad computed count, found while running [0.01ms]
+(pass) powtorz > powtorz 1 [np 5 powtorz ¦nrpowt / 2 []] has a bad computed count, found while running
+(pass) powtorz > oto f ma: n
+ powtorz ¦:n [np 1]
+już
+np 5 f 0.5 has a bad computed count, found while running [0.02ms]
+(pass) powtorz > ¦powtorz is malformed [0.02ms]
+(pass) powtorz > ¦powtorz 4 is malformed [0.01ms]
+(pass) powtorz > powtorz ¦[np 5] is malformed [0.01ms]
+(pass) powtorz > powtorz 4 ¦np 5 is malformed [0.02ms]
+(pass) powtorz > powtorz 4 ¦(np 5) is malformed [0.01ms]
+(pass) powtorz > powtorz 4 ¦[np 5 is malformed [0.01ms]
+(pass) powtorz > powtorz 4 ¦[powtorz 2 [np 5] is malformed [0.01ms]
+(pass) powtorz > powtorz 4 [np 5]¦] is malformed [0.01ms]
+(pass) powtorz > powtorz 4 [np¦] is malformed [0.01ms]
+(pass) powtorz > ¦[np 5] is malformed [0.03ms]
+(pass) powtorz > ¦] is malformed [0.03ms]
+(pass) niech > assigns and reassigns [0.04ms]
+(pass) niech > inside a procedure it is local to the call and shadows a global [0.02ms]
+(pass) niech > every recursive call has its own variables [0.03ms]
+(pass) niech > a procedure sees globals, but not the locals of its caller [0.08ms]
+(pass) niech > a parameter can be reassigned without touching anything outside the call [0.02ms]
+(pass) niech > a declaration anywhere at top level makes the name usable, even before it [0.02ms]
+(pass) niech > np 5 np ¦x niech x 5 reads a variable before it is assigned [0.01ms]
+(pass) niech > np 5 np ¦2 * x niech x 5 reads a variable before it is assigned [0.02ms]
+(pass) niech > np 5 np ¦(1 + x) * 2 niech x 5 reads a variable before it is assigned [0.01ms]
+(pass) niech > np 5 jeśli 1 = 2 [niech x 5] np ¦x reads a variable before it is assigned [0.01ms]
+(pass) niech > np 5 niech x ¦x + 1 reads a variable before it is assigned
+(pass) niech > oto f
+ np ¦bok
+już
+np 5 f niech bok 4 reads a variable before it is assigned [0.01ms]
+(pass) niech > oto f
+ np 5
+ np ¦x
+ niech x 1
+już
+f reads a variable before it is assigned [0.01ms]
+(pass) niech > np 5 powtorz ¦x [] niech x 5 reads a variable before it is assigned
+(pass) niech > np 5 grubosc ¦x niech x 5 reads a variable before it is assigned [0.01ms]
+(pass) niech > np 5 jeśli ¦x > 0 [] niech x 5 reads a variable before it is assigned [0.01ms]
+(pass) niech > np 5 jeśli 0 < ¦x [] niech x 5 reads a variable before it is assigned [0.01ms]
+(pass) niech > oto f ma: a, b
+już
+np 5 f 1 ¦2 + x niech x 5 reads a variable before it is assigned [0.02ms]
+(pass) niech > np 5 np ¦x uses an undeclared name [0.02ms]
+(pass) niech > np 5 np 2 * ¦x uses an undeclared name [0.02ms]
+(pass) niech > np 5 np ¦:x uses an undeclared name [0.02ms]
+(pass) niech > oto f
+ niech x 5
+już
+np 5 np ¦x uses an undeclared name [0.02ms]
+(pass) niech > oto f ma: x
+ np x
+już
+f 5 np ¦x uses an undeclared name [0.03ms]
+(pass) niech > niech y 5 np ¦x uses an undeclared name [0.03ms]
+(pass) niech > niech x ¦y uses an undeclared name [0.02ms]
+(pass) niech > ¦niech is malformed [0.03ms]
+(pass) niech > ¦niech x is malformed [0.02ms]
+(pass) niech > niech ¦5 5 is malformed [0.01ms]
+(pass) niech > niech ¦:x 5 is malformed [0.01ms]
+(pass) niech > niech ¦"x" 5 is malformed [0.01ms]
+(pass) niech > niech ¦np 5 is malformed [0.01ms]
+(pass) niech > niech ¦nrpowt 5 is malformed
+(pass) niech > niech ¦oto 5 is malformed
+(pass) niech > niech ¦już 5 is malformed [0.01ms]
+(pass) niech > niech x ¦np 5 is malformed [0.02ms]
+(pass) niech > niech ¦f 5
+oto f
+ np 1
+już is malformed [0.02ms]
+(pass) niech > oto f
+ np 1
+już
+niech ¦F 5 is malformed [0.02ms]
+(pass) niech > oto f
+ niech ¦g 5
+już
+oto g
+ np 1
+już is malformed [0.02ms]
+(pass) niech > powtorz 1 [niech x¦] is malformed [0.02ms]
+(pass) procedures > take positional arguments, each an expression [0.12ms]
+(pass) procedures > the legacy header and references mean the same [0.07ms]
+(pass) procedures > may be defined before or after use, with an empty body or indented [0.02ms]
+(pass) procedures > a parameter may share its name with a procedure [0.03ms]
+(pass) procedures > parameters work as repeat counts and as arguments of other calls [0.02ms]
+(pass) procedures > arguments are evaluated in the caller [0.02ms]
+(pass) procedures > may call each other and themselves [0.04ms]
+(pass) procedures > ¦oto is a malformed definition [0.08ms]
+(pass) procedures > ¦oto
+np 5
+już is a malformed definition [0.03ms]
+(pass) procedures > oto ¦5
+już is a malformed definition [0.03ms]
+(pass) procedures > oto ¦np
+już is a malformed definition [0.02ms]
+(pass) procedures > oto ¦nrpowt
+już is a malformed definition [0.02ms]
+(pass) procedures > oto ¦ma: bok
+już is a malformed definition [0.03ms]
+(pass) procedures > oto f ¦ma:
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f ma: ¦5
+już is a malformed definition [0.03ms]
+(pass) procedures > oto f ma: ¦:bok
+już is a malformed definition [0.03ms]
+(pass) procedures > oto f ma: ¦np
+już is a malformed definition [0.03ms]
+(pass) procedures > oto f ma: a¦,
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f ma: a¦,  is a malformed definition [0.02ms]
+(pass) procedures > oto f ma: a ¦b
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f ma: a, ¦a
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f ma: a, ¦, b
+już is a malformed definition [0.03ms]
+(pass) procedures > oto f :a ¦:A
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f :a¦, :b
+już is a malformed definition [0.03ms]
+(pass) procedures > oto f :a ¦b
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f ¦a, b
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f ¦ma a
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f ¦np 5
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f ma: a ¦np 5
+już is a malformed definition [0.02ms]
+(pass) procedures > ¦oto f
+ np 5 is a malformed definition [0.03ms]
+(pass) procedures > ¦oto f is a malformed definition [0.01ms]
+(pass) procedures > oto f
+ np 5 ¦już is a malformed definition [0.02ms]
+(pass) procedures > oto f
+ np 5
+już ¦np 5 is a malformed definition [0.02ms]
+(pass) procedures > np 5
+¦już is a malformed definition [0.03ms]
+(pass) procedures > np 5 ¦już is a malformed definition [0.01ms]
+(pass) procedures > oto f
+ np 5
+już
+¦już is a malformed definition [0.02ms]
+(pass) procedures > oto f
+ np 5
+już
+oto ¦f
+ np 5
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f
+ np 5
+już
+oto ¦F ma: a
+ np 5
+już is a malformed definition [0.03ms]
+(pass) procedures > np 5 ¦oto f
+ np 5
+już is a malformed definition [0.04ms]
+(pass) procedures > powtorz 2 [
+¦oto f
+ np 5
+już
+] is a malformed definition [0.03ms]
+(pass) procedures > jeśli 1 = 1 [
+¦oto f
+ np 5
+już
+] is a malformed definition [0.02ms]
+(pass) procedures > oto f
+¦oto g
+ np 5
+już
+już is a malformed definition [0.02ms]
+(pass) procedures > oto f
+ powtorz 2 ¦[
+ np 5
+już is a malformed definition [0.02ms]
+(pass) procedures > ¦para has the wrong number of arguments [0.04ms]
+(pass) procedures > ¦para 1 has the wrong number of arguments [0.02ms]
+(pass) procedures > para ¦np 5 has the wrong number of arguments [0.03ms]
+(pass) procedures > para 1 ¦np 5 has the wrong number of arguments [0.03ms]
+(pass) procedures > para 1 2 ¦3 has the wrong number of arguments [0.03ms]
+(pass) procedures > para 1 2 ¦(3) has the wrong number of arguments [0.02ms]
+(pass) procedures > para 1¦, 2 has the wrong number of arguments [0.03ms]
+(pass) procedures > powtorz 2 [para 1¦] has the wrong number of arguments [0.02ms]
+(pass) procedures > para 1 ¦para has the wrong number of arguments [0.03ms]
+(pass) procedures > para (1 ¦2) has the wrong number of arguments [0.02ms]
+(pass) procedures > a call without parameters rejects values [0.04ms]
+(pass) stop > ends the program at top level, even inside bodies [0.04ms]
+(pass) stop > ends the whole procedure call, not just the body it is in [0.02ms]
+(pass) stop > takes no value [0.02ms]
+(pass) unknown and misplaced words > ¦nap 5 [0.12ms]
+(pass) unknown and misplaced words > np 5 ¦foo [0.07ms]
+(pass) unknown and misplaced words > np 5 ¦np10 [0.01ms]
+(pass) unknown and misplaced words > np 5 ¦20 [0.01ms]
+(pass) unknown and misplaced words > ¦20 [0.01ms]
+(pass) unknown and misplaced words > ¦"#16866a" [0.01ms]
+(pass) unknown and misplaced words > ¦(5) [0.01ms]
+(pass) unknown and misplaced words > ¦:bok
+(pass) unknown and misplaced words > niech x 5 ¦x [0.01ms]
+(pass) unknown and misplaced words > np 5 ¦, pw 90 [0.01ms]
+(pass) unknown and misplaced words > np 5 ¦= 5 [0.01ms]
+(pass) unknown and misplaced words > np 5 ¦ma: bok [0.01ms]
+(pass) unknown and misplaced words > np 5 ¦* [0.02ms]
+(pass) unknown and misplaced words > ¦np [0.01ms]
+(pass) unknown and misplaced words > np 5 ¦np [0.01ms]
+(pass) unknown and misplaced words > np ¦pw 90 [0.01ms]
+(pass) unknown and misplaced words > np
+¦pw 90 [0.01ms]
+(pass) unknown and misplaced words > np 5
+¦pw [0.01ms]
+(pass) unknown and misplaced words > np ¦dom [0.01ms]
+(pass) unknown and misplaced words > ¦kolor [0.01ms]
+(pass) unknown and misplaced words > kolor ¦np 5 [0.01ms]
+(pass) unknown and misplaced words > kolor ¦] [0.01ms]
+(pass) unknown and misplaced words > ¦grubosc [0.01ms]
+(pass) unknown and misplaced words > grubosc ¦"#16866a" [0.01ms]
+(pass) unknown and misplaced words > np ¦f
+oto f
+ np 1
+już [0.02ms]
+(pass) unknown and misplaced words > oto f
+ np
+¦już [0.02ms]
+(pass) unknown and misplaced words > messages suggest what was probably meant [0.79ms]
+(pass) grubosc > np 5 grubosc ¦0 is checked before running [0.03ms]
+(pass) grubosc > np 5 grubosc ¦13 is checked before running [0.01ms]
+(pass) grubosc > np 5 grubosc ¦-1 is checked before running [0.02ms]
+(pass) grubosc > np 5 grubosc ¦2.5 is checked before running [0.01ms]
+(pass) grubosc > np 5 grubosc ¦(6 + 7) is checked before running [0.01ms]
+(pass) grubosc > np 5 grubosc ¦0.1 * 3 * 10 is checked before running [0.01ms]
+(pass) grubosc > np 5 grubosc ¦5 / 0 is checked before running [0.01ms]
+(pass) grubosc > np 5
+oto f
+ grubosc ¦99
+już is checked before running [0.02ms]
+(pass) grubosc > niech w 0 np 5 grubosc ¦w is checked while running [0.02ms]
+(pass) grubosc > niech w 13 np 5 grubosc ¦w is checked while running [0.01ms]
+(pass) grubosc > niech w 1.5 np 5 grubosc ¦w is checked while running
+(pass) grubosc > np 5 powtorz 13 [grubosc ¦nrpowt] is checked while running [0.01ms]
+
+tests/lang/limits.test.ts:
+(pass) source and tokens > 50,000 characters are fine, one more is not [0.16ms]
+(pass) source and tokens > 10,000 tokens are fine, one more is not [6.54ms]
+(pass) source and tokens > operators, parentheses, brackets and commas count, comments and newlines do not [5.78ms]
+(pass) nesting > 32 brackets are fine, the 33rd is not [0.59ms]
+(pass) nesting > parentheses do not count [0.09ms]
+(pass) frames > 32 nested calls are fine, the 33rd is not [0.13ms]
+(pass) frames > repeats count together with calls, conditions do not [0.19ms]
+(pass) frames > the 33rd frame may also be a repeat [0.09ms]
+(pass) frames > finished frames are released [0.49ms]
+(pass) frames > endless recursion ends with an error [0.05ms]
+(pass) operations > a repeat costs one, plus one for finishing each iteration [0.59ms]
+(pass) operations > each command costs one [4.39ms]
+(pass) operations > a condition costs one, plus one when a body runs to its end [4.07ms]
+(pass) operations > a call costs one, plus one for finishing it [0.59ms]
+(pass) operations > evaluating expressions is free [11.34ms]
+(pass) operations > what was drawn before the limit stays [1.91ms]
+(pass) coordinates > the border itself is still inside [0.08ms]
+(pass) coordinates > crossing it is an error at the command, with or without the pen [0.11ms]
+
+tests/lang/recording.test.ts:
+(pass) recordings > kwadrat ends with the same drawing as a plain run [0.12ms]
+(pass) recordings > gwiazda ends with the same drawing as a plain run [0.03ms]
+(pass) recordings > rozeta ends with the same drawing as a plain run [0.13ms]
+(pass) recordings > spirala ends with the same drawing as a plain run [0.37ms]
+(pass) recordings > wielokaty ends with the same drawing as a plain run [0.20ms]
+(pass) recordings > drzewo ends with the same drawing as a plain run [1.99ms]
+(pass) recordings > sniezynka ends with the same drawing as a plain run [2.95ms]
+(pass) recordings > schody ends with the same drawing as a plain run [0.05ms]
+(pass) recordings > szescian ends with the same drawing as a plain run [0.08ms]
+(pass) recordings > pierscien ends with the same drawing as a plain run [0.05ms]
+(pass) recordings > kula ends with the same drawing as a plain run [1.93ms]
+(pass) recordings > helisa ends with the same drawing as a plain run [0.42ms]
+(pass) recordings > drzewo3d ends with the same drawing as a plain run [1.04ms]
+(pass) recordings > has one moment per command, preceded by the start [0.09ms]
+(pass) recordings > remembers variables, parameters and loop counters of every moment [0.05ms]
+(pass) recordings > keeps what happened before an error [0.11ms]
+(pass) recordings > a command covers itself and its arguments, not its body [0.03ms]
+
+tests/lang/fuzz.test.ts:
+(pass) random programs > never break the interpreter (seed 1) [35.89ms]
+(pass) random programs > never break the interpreter (seed 2) [33.89ms]
+(pass) random programs > never break the interpreter (seed 3) [32.76ms]
+(pass) random programs > never break the interpreter (seed 4) [32.23ms]
+
+tests/lang/examples.test.ts:
+(pass) standard programs > there are thirteen, seven flat and six spatial [0.03ms]
+(pass) standard programs > kwadrat draws 4 strokes [0.07ms]
+(pass) standard programs > gwiazda draws 5 strokes [0.01ms]
+(pass) standard programs > rozeta draws 48 strokes [0.02ms]
+(pass) standard programs > spirala draws 90 strokes [0.06ms]
+(pass) standard programs > wielokaty draws 42 strokes [0.04ms]
+(pass) standard programs > drzewo draws 255 strokes [0.86ms]
+(pass) standard programs > sniezynka draws 768 strokes [0.75ms]
+(pass) standard programs > schody draws 12 strokes [0.02ms]
+(pass) standard programs > szescian draws 17 strokes [0.03ms]
+(pass) standard programs > pierscien draws 36 strokes [0.03ms]
+(pass) standard programs > kula draws 432 strokes [0.15ms]
+(pass) standard programs > helisa draws 240 strokes [0.09ms]
+(pass) standard programs > drzewo3d draws 121 strokes [0.40ms]
+(pass) standard programs > sizes match the geometry they describe [0.44ms]
+(pass) standard programs > colours alternate where the program says so [0.11ms]
+
+ 541 pass
+ 0 fail
+ 40089 expect() calls
+Ran 541 tests across 16 files. [482.00ms]
+(exit 0)

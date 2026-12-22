@@ -1,0 +1,161 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ @types/three@0.188.0
++ lucide-static@1.94.0
++ typescript@7.1.2
++ vite@8.4.5
++ three@0.188.0
+
+30 packages installed [98.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 56 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    5.33 kB │ gzip:   1.89 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB
+dist/assets/signika-latin-ext-wght-normal-cpNNfbyE.woff2          36.53 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+dist/assets/signika-latin-wght-normal-bLA4Dcei.woff2              42.24 kB
+dist/assets/index-DORH7jGu.css                                    18.90 kB │ gzip:   5.24 kB
+dist/assets/index-BUj7zAED.js                                     79.28 kB │ gzip:  28.96 kB
+dist/assets/view3d-DDLzCBEh.js                                   603.14 kB │ gzip: 149.70 kB
+
+✓ built in 143ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test test/
+
+test/lang.test.ts:
+(pass) wyrażenia > np 20 - 5 - 3 [0.91ms]
+(pass) wyrażenia > np 2 + 3 * 4 [0.03ms]
+(pass) wyrażenia > np 10-5 [0.02ms]
+(pass) wyrażenia > np 10 - 5 [0.01ms]
+(pass) wyrażenia > np .5
+(pass) wyrażenia > np -(3 - 5) [0.01ms]
+(pass) wyrażenia > np - -2
+(pass) wyrażenia > np 2 * -3 + 10 [0.14ms]
+(pass) wyrażenia > np (2 + 3) * 4 [0.01ms]
+(pass) wyrażenia > np 12 / 2 / 3 [0.01ms]
+(pass) wyrażenia > np 10--5 [0.01ms]
+(pass) wyrażenia > np 10 -
+5 [0.02ms]
+(pass) wyrażenia > np 10 ; komentarz
+- 5 [0.01ms]
+(pass) wyrażenia > niech bok 7 np -bok + 10 [0.06ms]
+(pass) wyrażenia > niech Bok 7 NP :BOK [0.02ms]
+(pass) wyrażenia > np(5)
+(pass) wyrażenia > np +5
+(pass) wyrażenia > operator z odstępem tylko z jednej strony [0.18ms]
+(pass) wyrażenia > zła liczba 1e3 [0.03ms]
+(pass) wyrażenia > zła liczba 0x10 [0.01ms]
+(pass) wyrażenia > zła liczba NaN [0.01ms]
+(pass) wyrażenia > zła liczba Infinity [0.01ms]
+(pass) wyrażenia > zła liczba 5. [0.03ms]
+(pass) wyrażenia > zła liczba 1.2.3 [0.01ms]
+(pass) wyrażenia > zła liczba 80pw [0.01ms]
+(pass) wyrażenia > głębokie nawiasy nie psują stosu [2.04ms]
+(pass) wyrażenia > porównania są dokładne i nie wymagają odstępów [0.37ms]
+(pass) geometria > stan początkowy i odcinek [0.02ms]
+(pass) geometria > kwadrat wraca dokładnie [0.14ms]
+(pass) geometria > skręty [0.09ms]
+(pass) geometria > przestrzeń [0.10ms]
+(pass) geometria > pisak, kolor, grubość [0.07ms]
+(pass) geometria > dom i czyść [0.08ms]
+(pass) geometria > każdy alias działa [3.26ms]
+(pass) powtórzenia, zmienne, warunki > nrpowt należy do najbliższego powtórzenia [0.21ms]
+(pass) powtórzenia, zmienne, warunki > zasięg zmiennych [0.25ms]
+(pass) powtórzenia, zmienne, warunki > zero powtórzeń i stop [0.05ms]
+(pass) procedury > oba nagłówki, wywołanie przed definicją, wyrażenia jako argumenty [0.13ms]
+(pass) procedury > błędy definicji [0.16ms]
+(pass) procedury > liczba argumentów [0.12ms]
+(pass) pozycje błędów > "skok 5" [0.01ms]
+(pass) pozycje błędów > "np"
+(pass) pozycje błędów > "np 5\n  np"
+(pass) pozycje błędów > "powtorz 4 [np]" [0.02ms]
+(pass) pozycje błędów > "np )"
+(pass) pozycje błędów > "np pw 5" [0.01ms]
+(pass) pozycje błędów > "5"
+(pass) pozycje błędów > "np 5 7"
+(pass) pozycje błędów > "powtorz 4 [np 5"
+(pass) pozycje błędów > "np 5 ]"
+(pass) pozycje błędów > "np (3 + 4" [0.04ms]
+(pass) pozycje błędów > "powtorz 4 np 5" [0.01ms]
+(pass) pozycje błędów > "powtorz 4"
+(pass) pozycje błędów > "kolor \"#12\"" [0.01ms]
+(pass) pozycje błędów > "kolor"
+(pass) pozycje błędów > "kolor 5"
+(pass) pozycje błędów > "kolor \"#16866a" [0.02ms]
+(pass) pozycje błędów > "grubosc 0" [0.03ms]
+(pass) pozycje błędów > "grubosc 13" [0.01ms]
+(pass) pozycje błędów > "np 5 grubosc 2.5" [0.03ms]
+(pass) pozycje błędów > "grubosc (6 + 7)" [0.02ms]
+(pass) pozycje błędów > "powtorz -1 [np 5]" [0.03ms]
+(pass) pozycje błędów > "powtorz 10001 [np 5]" [0.02ms]
+(pass) pozycje błędów > "powtorz 1.5 []" [0.01ms]
+(pass) pozycje błędów > "np 5 gora 5"
+(pass) pozycje błędów > "np abc"
+(pass) pozycje błędów > "jeśli 5 [np 5]" [0.01ms]
+(pass) pozycje błędów > "jeżeli 1 = 1 [np 5]" [0.02ms]
+(pass) pozycje błędów > "np 5 > 3"
+(pass) pozycje błędów > "np 5\r\npw ąę" [0.02ms]
+(pass) pozycje błędów > "np {" [0.03ms]
+(pass) pozycje błędów > "np 5 +"
+(pass) pozycje błędów > błędy wykonania zachowują rysunek i wskazują argument [0.09ms]
+(pass) limity > znaki [0.59ms]
+(pass) limity > tokeny [9.81ms]
+(pass) limity > zagnieżdżenie nawiasów [1.83ms]
+(pass) limity > ramki [0.26ms]
+(pass) limity > operacje [8.79ms]
+(pass) limity > współrzędne [0.09ms]
+(pass) programy standardowe > jest ich trzynaście [0.01ms]
+(pass) programy standardowe > kwadrat [0.10ms]
+(pass) programy standardowe > gwiazda [0.02ms]
+(pass) programy standardowe > rozeta [0.17ms]
+(pass) programy standardowe > spirala [0.75ms]
+(pass) programy standardowe > wielokaty [0.20ms]
+(pass) programy standardowe > drzewo [1.67ms]
+(pass) programy standardowe > sniezynka [3.19ms]
+(pass) programy standardowe > schody [0.05ms]
+(pass) programy standardowe > szescian [0.05ms]
+(pass) programy standardowe > pierscien [0.03ms]
+(pass) programy standardowe > kula [0.23ms]
+(pass) programy standardowe > helisa [0.17ms]
+(pass) programy standardowe > drzewo3d [0.55ms]
+(pass) programy standardowe > polecenia płaskie dają ten sam rysunek w obu trybach [9.10ms]
+(pass) ślad wykonania prowadzi po wierszach [0.11ms]
+
+test/reference.test.ts:
+(pass) każdy przykład z opisu języka działa i coś rysuje [0.64ms]
+(pass) opis zna każdą nazwę każdego polecenia [0.12ms]
+
+test/checker.test.ts:
+(pass) zadania > trojkat: wzór przechodzi, a początek nie [2.07ms]
+(pass) zadania > schodki: wzór przechodzi, a początek nie [0.64ms]
+(pass) zadania > sciezka: wzór przechodzi, a początek nie [0.16ms]
+(pass) zadania > domek: wzór przechodzi, a początek nie [2.54ms]
+(pass) zadania > kwadraty: wzór przechodzi, a początek nie [3.56ms]
+(pass) zadania > sierpinski: wzór przechodzi, a początek nie [9.91ms]
+(pass) zadania > naroznik: wzór przechodzi, a początek nie [0.38ms]
+(pass) zadania > brama: wzór przechodzi, a początek nie [0.51ms]
+(pass) zadania > inny sposób rysowania też przechodzi [0.66ms]
+(pass) zadania > powody są konkretne [0.95ms]
+
+test/share.test.ts:
+(pass) link oddaje program bez zmian [2.31ms]
+(pass) uszkodzony link jest odrzucany [0.16ms]
+
+ 109 pass
+ 0 fail
+ 708 expect() calls
+Ran 109 tests across 4 files. [91.00ms]
+(exit 0)

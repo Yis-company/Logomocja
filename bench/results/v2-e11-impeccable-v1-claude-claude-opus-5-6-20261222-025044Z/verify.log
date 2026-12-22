@@ -1,0 +1,591 @@
+
+$ bun install
+bun install v1.4.5 (a7733435c)
+
++ @types/bun@1.5.0
++ typescript@7.1.2
++ vite@8.4.5
++ @codemirror/autocomplete@6.20.4
++ @codemirror/commands@6.11.2
++ @codemirror/language@6.13.1
++ @codemirror/state@6.7.6
++ @codemirror/view@6.44.3
++ @preact/signals@2.12.0
++ preact@11.3.0
+
+37 packages installed [29.00ms]
+(exit 0)
+
+$ bun run build
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 103 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/zolw-ASGO6hQg.svg                            0.85 kB │ gzip:   0.39 kB
+dist/index.html                                          1.95 kB │ gzip:   0.89 kB
+dist/assets/osifont-BMt1gznX.woff2                      13.13 kB
+dist/assets/atkinson-hyperlegible-mono-B2UYo3Ha.woff2   19.00 kB
+dist/assets/atkinson-hyperlegible-next-Cjr0yQO4.woff2   22.66 kB
+dist/assets/index-veoYioum.css                          36.36 kB │ gzip:   8.54 kB
+dist/assets/index-tR0wrTBm.js                          481.38 kB │ gzip: 164.52 kB
+
+✓ built in 267ms
+$ vite build
+(exit 0)
+
+$ bun run test
+bun test v1.4.5 (a7733435c)
+$ bun test tests
+
+tests/lexical.test.ts:
+(pass) numbers > whole, decimal and leading-dot literals [1.48ms]
+(pass) numbers > 1e3 is not a number [0.21ms]
+(pass) numbers > 0x10 is not a number [0.19ms]
+(pass) numbers > 5. is not a number [0.05ms]
+(pass) numbers > 1.2.3 is not a number [0.05ms]
+(pass) numbers > 10abc is not a number [0.02ms]
+(pass) numbers > 1_000 is not a number [0.04ms]
+(pass) numbers > NaN is an unknown name [0.30ms]
+(pass) numbers > Infinity is an unknown name [0.04ms]
+(pass) numbers > nan is an unknown name [0.09ms]
+(pass) numbers > infinity is an unknown name [0.05ms]
+(pass) numbers > a decimal comma is explained [0.09ms]
+(pass) spelling > commands and names ignore case [0.88ms]
+(pass) spelling > accented letters work composed and decomposed [0.09ms]
+(pass) spelling > brackets and parentheses need no spaces around them [0.42ms]
+(pass) comments and lines > a semicolon hides the rest of the line only [0.41ms]
+(pass) comments and lines > newlines are plain whitespace between commands [0.12ms]
+(pass) comments and lines > Windows and old Mac line ends count as one line each [0.94ms]
+(pass) comments and lines > tabs and no-break spaces separate tokens and take one column [0.50ms]
+(pass) colour literals > hex digits ignore case and come back in lowercase [0.06ms]
+(pass) colour literals > "#fff" is malformed [0.03ms]
+(pass) colour literals > "16866a" is malformed
+(pass) colour literals > "#16866g" is malformed
+(pass) colour literals > "#16866a0" is malformed [0.02ms]
+(pass) colour literals > "red" is malformed
+(pass) colour literals > "" is malformed
+(pass) colour literals > "#16866a is malformed
+(pass) colour literals > a colour must be quoted and literal [0.08ms]
+(pass) characters outside the language > np 10 @ [0.02ms]
+(pass) characters outside the language > np 10 { [0.02ms]
+(pass) characters outside the language > np “10” [0.03ms]
+(pass) characters outside the language > np 10 − 5
+(pass) characters outside the language > np : bok
+(pass) characters outside the language > np 1 🐢
+(pass) the lexer survives anything and keeps offsets inside the text [5.62ms]
+
+tests/expressions.test.ts:
+(pass) arithmetic > np 20 - 5 - 3 moves 12 [0.07ms]
+(pass) arithmetic > np 2 + 3 * 4 moves 14 [0.05ms]
+(pass) arithmetic > np (2 + 3) * 4 moves 20 [0.04ms]
+(pass) arithmetic > np 100 / 5 / 2 moves 10 [0.01ms]
+(pass) arithmetic > np 2 * 3 + 4 * 5 moves 26 [0.02ms]
+(pass) arithmetic > np 20 - 2 * 3 - 1 moves 13 [0.01ms]
+(pass) arithmetic > np ((((7)))) moves 7 [0.02ms]
+(pass) arithmetic > np 10-5 moves 5 [0.08ms]
+(pass) arithmetic > np 10 - 5 moves 5 [0.01ms]
+(pass) arithmetic > np 2*3+1 moves 7 [0.02ms]
+(pass) arithmetic > np 2 *
+3 moves 6 [0.02ms]
+(pass) arithmetic > signs: np -(3 - 5) moves 2 [0.03ms]
+(pass) arithmetic > signs: np - -2 moves 2 [0.01ms]
+(pass) arithmetic > signs: niech bok 5 np -bok moves -5 [0.02ms]
+(pass) arithmetic > signs: np --2 moves 2
+(pass) arithmetic > signs: np +5 moves 5 [0.01ms]
+(pass) arithmetic > signs: np + - + 5 moves -5 [0.01ms]
+(pass) arithmetic > signs: np 10 - -5 moves 15 [0.11ms]
+(pass) arithmetic > signs: np 10--5 moves 15 [0.02ms]
+(pass) arithmetic > signs: np 10 * -2 moves -20 [0.02ms]
+(pass) arithmetic > signs: np -2 * 3 moves -6 [0.01ms]
+(pass) arithmetic > signs: np - 5 moves -5
+(pass) arithmetic > signs: np -(-(2)) moves 2
+(pass) arithmetic > legacy names with a colon [0.05ms]
+(pass) spaces around operators > a space only on the left starts a stray token [0.19ms]
+(pass) spaces around operators > a space only on the right is an error at the operator [0.05ms]
+(pass) spaces around operators > the left-only form separates call arguments [0.05ms]
+(pass) spaces around operators > a line break counts as space on that side [0.02ms]
+(pass) spaces around operators > comparisons ignore the rule [0.49ms]
+(pass) malformed expressions > np fails at 1:1 [0.03ms]
+(pass) malformed expressions > np 1 np fails at 1:6
+(pass) malformed expressions > powtorz 2 [np ] fails at 1:15 [0.01ms]
+(pass) malformed expressions > np () fails at 1:5
+(pass) malformed expressions > np ) fails at 1:4
+(pass) malformed expressions > np np 10 fails at 1:4
+(pass) malformed expressions > np 10 + ] fails at 1:9
+(pass) malformed expressions > np 10 + fails at 1:7
+(pass) malformed expressions > np ( fails at 1:4 [0.04ms]
+(pass) malformed expressions > np (10 fails at 1:4 [0.02ms]
+(pass) malformed expressions > np (10 pw 90 fails at 1:4 [0.04ms]
+(pass) malformed expressions > powtorz 2 [np (10] fails at 1:15 [0.02ms]
+(pass) malformed expressions > np (10 20) fails at 1:8
+(pass) malformed expressions > np 10) fails at 1:6
+(pass) malformed expressions > np 10 20 fails at 1:7 [0.01ms]
+(pass) malformed expressions > np "#16866a" fails at 1:4
+(pass) malformed expressions > np 5 = 5 fails at 1:6
+(pass) malformed expressions > np 1 np * 5 fails at 1:9
+(pass) run-time arithmetic errors > division by zero keeps the drawing and points at the first token of the argument [0.11ms]
+(pass) run-time arithmetic errors > results too large for a number [0.03ms]
+(pass) run-time arithmetic errors > evaluating is not an operation [2.78ms]
+(pass) deep nesting does not exhaust the call stack [7.59ms]
+
+tests/geometry.test.ts:
+(pass) flat movement > starts at the origin heading +Y with the default pen [0.05ms]
+(pass) flat movement > forward, back and quarter turns are exact [0.11ms]
+(pass) flat movement > results contain no negative zero [0.41ms]
+(pass) flat movement > a move of zero draws nothing [0.03ms]
+(pass) flat movement > all aliases are equivalent [0.71ms]
+(pass) spatial movement > pitch raises and lowers the nose [0.05ms]
+(pass) spatial movement > roll keeps the heading and moves up towards right [0.03ms]
+(pass) spatial movement > turns happen around the turtle’s own axes [0.14ms]
+(pass) spatial movement > opposite turns cancel out [0.03ms]
+(pass) spatial movement > flat programs give identical coordinates in both modes [1.05ms]
+(pass) pen, colour and width > persist until changed [0.07ms]
+(pass) pen, colour and width > a raised pen moves without drawing [0.06ms]
+(pass) dom > draws back to the origin and restores the orientation [1.54ms]
+(pass) dom > draws nothing when already home or with the pen up [0.04ms]
+(pass) dom > leaves pen state, colour and width alone [0.05ms]
+(pass) czyść > forgets the drawing and changes nothing else [0.04ms]
+(pass) czyść > a later run-time error keeps only what came after it [0.03ms]
+
+tests/control.test.ts:
+(pass) repeat > runs the body the given number of times [0.08ms]
+(pass) repeat > a bad literal count is found before anything is drawn [0.13ms]
+(pass) repeat > a bad computed count stops the run and keeps the drawing [0.05ms]
+(pass) repeat > missing parts [0.07ms]
+(pass) nrpowt > is the iteration of the innermost repeat [0.12ms]
+(pass) nrpowt > reaches through conditionals and into call arguments [0.09ms]
+(pass) nrpowt > belongs to the text around it, not to the caller [0.06ms]
+(pass) nrpowt > is not a command and cannot be assigned [0.02ms]
+(pass) variables > are assigned and reassigned [0.03ms]
+(pass) variables > a local shadows a global for the rest of the call only [0.05ms]
+(pass) variables > a parameter can be reassigned and shadows a global [0.04ms]
+(pass) variables > a caller’s locals are invisible to the procedures it calls [0.04ms]
+(pass) variables > each call has its own variables [0.03ms]
+(pass) variables > a global may be assigned after the text that uses it [0.04ms]
+(pass) variables > an unassigned variable is reported at the first token of its argument [0.10ms]
+(pass) variables > unknown names are found before anything is drawn [0.06ms]
+(pass) variables > names that cannot be variables [0.06ms]
+(pass) variables > missing parts [0.04ms]
+(pass) conditionals > jeśli 1 < 2 [0.03ms]
+(pass) conditionals > jeśli 2 < 2 [0.02ms]
+(pass) conditionals > jeśli 2 > 1 [0.01ms]
+(pass) conditionals > jeśli 2 = 2 [0.03ms]
+(pass) conditionals > jeśli 2 <= 2 [0.04ms]
+(pass) conditionals > jeśli 2 >= 3 [0.01ms]
+(pass) conditionals > jeśli 2 <> 3 [0.01ms]
+(pass) conditionals > jeśli 2 <> 2 [0.02ms]
+(pass) conditionals > jeśli 1 + 1 = 4 / 2 [0.02ms]
+(pass) conditionals > jeśli 0.1 + 0.2 = 0.3 [0.02ms]
+(pass) conditionals > jeśli -1 < 0 [0.02ms]
+(pass) conditionals > English and unaccented words [0.03ms]
+(pass) conditionals > malformed conditions [0.10ms]
+(pass) conditionals > run-time errors inside a condition [0.02ms]
+(pass) stop > ends the program at top level [0.06ms]
+(pass) stop > ends only the current call, through any open bodies [0.03ms]
+(pass) stop > does not hide errors further on [0.04ms]
+(pass) width > accepts whole numbers from 1 to 12 [0.05ms]
+(pass) width > literal widths are checked first, computed ones when they run [0.09ms]
+(pass) width > division by zero is a run-time error even in a literal width or count [0.03ms]
+
+tests/procedures.test.ts:
+(pass) definitions > the documented example [0.08ms]
+(pass) definitions > every header form and ending word [0.37ms]
+(pass) definitions > a call may come before the definition [0.02ms]
+(pass) definitions > defining draws nothing [0.03ms]
+(pass) definitions > a parameter may share its name with a procedure [0.06ms]
+(pass) malformed definitions > "oto" fails at 1:1 [0.02ms]
+(pass) malformed definitions > "oto\nkwadrat\njuż" fails at 1:1
+(pass) malformed definitions > "np 1 oto f\n np 1\njuż" fails at 1:6
+(pass) malformed definitions > "oto 5\njuż" fails at 1:5
+(pass) malformed definitions > "oto np\njuż" fails at 1:5
+(pass) malformed definitions > "oto f np 5\njuż" fails at 1:7
+(pass) malformed definitions > "oto f ma:\n np 1\njuż" fails at 1:7
+(pass) malformed definitions > "oto f ma: a,\n np 1\njuż" fails at 1:12
+(pass) malformed definitions > "oto f ma: a b\n np a\njuż" fails at 1:13
+(pass) malformed definitions > "oto f ma: a, a\n np a\njuż" fails at 1:14
+(pass) malformed definitions > "oto f ma: a, np\n np a\njuż" fails at 1:14
+(pass) malformed definitions > "oto f ma: a, 5\n np a\njuż" fails at 1:14
+(pass) malformed definitions > "oto f ma: a, b np 5\njuż" fails at 1:16
+(pass) malformed definitions > "oto f ma a\n np 1\njuż" fails at 1:7
+(pass) malformed definitions > "oto f\n np 5" fails at 1:1
+(pass) malformed definitions > "oto f\n np 5 już" fails at 2:7
+(pass) malformed definitions > "oto f\n np 5\njuż np 5" fails at 3:1
+(pass) malformed definitions > "np 5\njuż" fails at 2:1
+(pass) malformed definitions > "oto f\n np 1\njuż\noto f\n np 2\njuż" fails at 4:5
+(pass) malformed definitions > "oto f\n np 1\njuż\noto F\n np 2\njuż" fails at 4:5 [0.01ms]
+(pass) malformed definitions > "oto f\n oto g\n np 1\n już\njuż" fails at 2:2
+(pass) malformed definitions > "powtorz 2 [\noto f\n np 1\njuż\n]" fails at 2:1
+(pass) malformed definitions > "jeśli 1 < 2 [\noto f\n np 1\njuż\n]" fails at 2:1 [0.01ms]
+(pass) malformed definitions > "oto f\n powtorz 2 [np 1\njuż\nf" fails at 2:12
+(pass) malformed definitions > "powtorz 2 [np 1 już]" fails at 1:17
+(pass) malformed definitions > "np ma: 5" fails at 1:4
+(pass) calls > each argument is a whole expression [0.05ms]
+(pass) calls > too few arguments: at the token found instead, or at the call when the program ends [0.08ms]
+(pass) calls > too many arguments: at the first spare value [0.04ms]
+(pass) calls > a wrong header is reported even when a call comes first [0.01ms]
+(pass) calls > unknown commands suggest what was meant [0.33ms]
+(pass) calls > values standing where a command should be [0.03ms]
+(pass) recursion > direct [0.03ms]
+(pass) recursion > through another procedure [0.03ms]
+(pass) spatial commands in 2D > gora is a parse-time error [0.03ms]
+(pass) spatial commands in 2D > góra is a parse-time error
+(pass) spatial commands in 2D > dol is a parse-time error
+(pass) spatial commands in 2D > dół is a parse-time error [0.01ms]
+(pass) spatial commands in 2D > pp is a parse-time error
+(pass) spatial commands in 2D > pl is a parse-time error
+(pass) spatial commands in 2D > pitchup is a parse-time error
+(pass) spatial commands in 2D > rollleft is a parse-time error
+(pass) spatial commands in 2D > even in code that never runs [0.01ms]
+
+tests/examples.test.ts:
+(pass) all thirteen standard programs ship byte for byte, in order [0.02ms]
+(pass) drawings > kwadrat has 4 segments [0.07ms]
+(pass) drawings > gwiazda has 5 segments [0.02ms]
+(pass) drawings > rozeta has 48 segments [0.08ms]
+(pass) drawings > spirala has 90 segments [0.36ms]
+(pass) drawings > wielokaty has 42 segments [0.10ms]
+(pass) drawings > drzewo has 255 segments [1.42ms]
+(pass) drawings > sniezynka has 768 segments [4.50ms]
+(pass) drawings > schody has 12 segments [0.06ms]
+(pass) drawings > szescian has 17 segments [0.05ms]
+(pass) drawings > pierscien has 36 segments [0.03ms]
+(pass) drawings > kula has 432 segments [0.19ms]
+(pass) drawings > helisa has 240 segments [0.12ms]
+(pass) drawings > drzewo3d has 121 segments [0.52ms]
+(pass) drawings > kwadrat closes [0.05ms]
+(pass) drawings > gwiazda closes [0.01ms]
+(pass) drawings > rozeta closes [0.03ms]
+(pass) drawings > wielokaty closes [0.06ms]
+(pass) drawings > sniezynka closes [0.72ms]
+(pass) drawings > pierscien closes [0.03ms]
+(pass) drawings > kula closes [0.16ms]
+(pass) drawings > the stairs climb 20 for every 35 forward [0.06ms]
+(pass) drawings > the cube has twelve different edges of 100 [0.19ms]
+(pass) drawings > the spiral alternates its two colours [0.14ms]
+(pass) drawings > the helix rises 1.5 per step to 180 [0.68ms]
+
+tests/limits.test.ts:
+(pass) source size > 50 000 characters [0.17ms]
+(pass) source size > 10 000 tokens [16.99ms]
+(pass) nesting > 32 brackets [0.21ms]
+(pass) nesting > conditional bodies count as brackets but not as frames [0.27ms]
+(pass) nesting > parentheses are not brackets [0.03ms]
+(pass) active frames > 32 calls at once [0.13ms]
+(pass) active frames > repeats and calls share the limit [0.09ms]
+(pass) active frames > a finished call frees its frame [0.06ms]
+(pass) active frames > a stopped call frees its frames too [0.26ms]
+(pass) active frames > endless recursion ends with an error [0.04ms]
+(pass) operations > repeat, commands and finished iterations [2.58ms]
+(pass) operations > the 10 001st operation has no effect [1.44ms]
+(pass) operations > conditionals count once, plus once for a finished body [1.57ms]
+(pass) operations > calls count once, plus once when they finish [1.84ms]
+(pass) operations > assignments count, reaching the end of the program does not [0.77ms]
+(pass) coordinates > reach 100 000 in every direction and no further [0.08ms]
+(pass) coordinates > hold with the pen up as well [0.02ms]
+(pass) clearing resets the count of kept segments [0.56ms]
+
+tests/challenges.test.ts:
+(pass) zadania > jest ich co najmniej pięć, z różnymi nazwami w adresach [0.03ms]
+(pass) zadania > kwadrat: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [8.29ms]
+(pass) zadania > trojkat: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [5.57ms]
+(pass) zadania > schodki: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [8.93ms]
+(pass) zadania > kreski: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [1.75ms]
+(pass) zadania > domek: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [2.30ms]
+(pass) zadania > okno: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [4.61ms]
+(pass) zadania > promienie: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [6.77ms]
+(pass) zadania > okrag: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [4.37ms]
+(pass) zadania > spirala: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [5.52ms]
+(pass) zadania > brama: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [3.07ms]
+(pass) zadania > stolik: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [2.91ms]
+(pass) zadania > piramida: wzorcowe rozwiązanie przechodzi, a puste i cudze nie [4.41ms]
+(pass) wymiary na wzorze widać w całości > kwadrat, arkusz 390 × 177 [0.84ms]
+(pass) wymiary na wzorze widać w całości > kwadrat, arkusz 360 × 125 [0.11ms]
+(pass) wymiary na wzorze widać w całości > kwadrat, arkusz 320 × 94 [0.11ms]
+(pass) wymiary na wzorze widać w całości > kwadrat, arkusz 402 × 268 [0.03ms]
+(pass) wymiary na wzorze widać w całości > kwadrat, arkusz 780 × 590 [0.02ms]
+(pass) wymiary na wzorze widać w całości > trojkat, arkusz 390 × 177 [0.04ms]
+(pass) wymiary na wzorze widać w całości > trojkat, arkusz 360 × 125 [0.05ms]
+(pass) wymiary na wzorze widać w całości > trojkat, arkusz 320 × 94 [0.04ms]
+(pass) wymiary na wzorze widać w całości > trojkat, arkusz 402 × 268 [0.05ms]
+(pass) wymiary na wzorze widać w całości > trojkat, arkusz 780 × 590 [0.02ms]
+(pass) wymiary na wzorze widać w całości > schodki, arkusz 390 × 177 [0.05ms]
+(pass) wymiary na wzorze widać w całości > schodki, arkusz 360 × 125 [0.04ms]
+(pass) wymiary na wzorze widać w całości > schodki, arkusz 320 × 94 [0.05ms]
+(pass) wymiary na wzorze widać w całości > schodki, arkusz 402 × 268 [0.03ms]
+(pass) wymiary na wzorze widać w całości > schodki, arkusz 780 × 590 [0.03ms]
+(pass) wymiary na wzorze widać w całości > kreski, arkusz 390 × 177 [0.06ms]
+(pass) wymiary na wzorze widać w całości > kreski, arkusz 360 × 125 [0.06ms]
+(pass) wymiary na wzorze widać w całości > kreski, arkusz 320 × 94 [0.05ms]
+(pass) wymiary na wzorze widać w całości > kreski, arkusz 402 × 268 [0.05ms]
+(pass) wymiary na wzorze widać w całości > kreski, arkusz 780 × 590 [0.04ms]
+(pass) wymiary na wzorze widać w całości > domek, arkusz 390 × 177 [0.05ms]
+(pass) wymiary na wzorze widać w całości > domek, arkusz 360 × 125 [0.06ms]
+(pass) wymiary na wzorze widać w całości > domek, arkusz 320 × 94 [0.04ms]
+(pass) wymiary na wzorze widać w całości > domek, arkusz 402 × 268 [0.02ms]
+(pass) wymiary na wzorze widać w całości > domek, arkusz 780 × 590 [0.02ms]
+(pass) wymiary na wzorze widać w całości > okno, arkusz 390 × 177 [0.07ms]
+(pass) wymiary na wzorze widać w całości > okno, arkusz 360 × 125 [0.06ms]
+(pass) wymiary na wzorze widać w całości > okno, arkusz 320 × 94 [0.04ms]
+(pass) wymiary na wzorze widać w całości > okno, arkusz 402 × 268 [0.02ms]
+(pass) wymiary na wzorze widać w całości > okno, arkusz 780 × 590 [0.02ms]
+(pass) wymiary na wzorze widać w całości > promienie, arkusz 390 × 177 [0.04ms]
+(pass) wymiary na wzorze widać w całości > promienie, arkusz 360 × 125 [0.08ms]
+(pass) wymiary na wzorze widać w całości > promienie, arkusz 320 × 94 [0.08ms]
+(pass) wymiary na wzorze widać w całości > promienie, arkusz 402 × 268 [0.03ms]
+(pass) wymiary na wzorze widać w całości > promienie, arkusz 780 × 590 [0.03ms]
+(pass) wymiary na wzorze widać w całości > brama, arkusz 390 × 177 [0.02ms]
+(pass) wymiary na wzorze widać w całości > brama, arkusz 360 × 125 [0.02ms]
+(pass) wymiary na wzorze widać w całości > brama, arkusz 320 × 94 [0.02ms]
+(pass) wymiary na wzorze widać w całości > brama, arkusz 402 × 268 [0.03ms]
+(pass) wymiary na wzorze widać w całości > brama, arkusz 780 × 590 [0.54ms]
+(pass) wymiary na wzorze widać w całości > stolik, arkusz 390 × 177 [0.11ms]
+(pass) wymiary na wzorze widać w całości > stolik, arkusz 360 × 125 [0.06ms]
+(pass) wymiary na wzorze widać w całości > stolik, arkusz 320 × 94 [0.04ms]
+(pass) wymiary na wzorze widać w całości > stolik, arkusz 402 × 268 [0.03ms]
+(pass) wymiary na wzorze widać w całości > stolik, arkusz 780 × 590 [0.03ms]
+(pass) wymiary na wzorze widać w całości > piramida, arkusz 390 × 177 [0.04ms]
+(pass) wymiary na wzorze widać w całości > piramida, arkusz 360 × 125 [0.04ms]
+(pass) wymiary na wzorze widać w całości > piramida, arkusz 320 × 94 [0.04ms]
+(pass) wymiary na wzorze widać w całości > piramida, arkusz 402 × 268 [0.03ms]
+(pass) wymiary na wzorze widać w całości > piramida, arkusz 780 × 590 [0.03ms]
+(pass) inne poprawne rozwiązania > kwadrat: w lewo zamiast w prawo [0.47ms]
+(pass) inne poprawne rozwiązania > kwadrat: tyłem [0.32ms]
+(pass) inne poprawne rozwiązania > kwadrat: z kawałków i dwa razy po tym samym [0.29ms]
+(pass) inne poprawne rozwiązania > kwadrat: w innym miejscu arkusza [0.29ms]
+(pass) inne poprawne rozwiązania > kwadrat: innym kolorem i pisakiem [0.33ms]
+(pass) inne poprawne rozwiązania > kwadrat: z procedurą [0.33ms]
+(pass) inne poprawne rozwiązania > okrag: z 360 kroków [1.07ms]
+(pass) inne poprawne rozwiązania > okrag: w lewo, z 72 kroków [0.70ms]
+(pass) inne poprawne rozwiązania > promienie: przez środek na drugą stronę [1.07ms]
+(pass) inne poprawne rozwiązania > okno: jako ramka z krzyżem [0.52ms]
+(pass) inne poprawne rozwiązania > kreski: z góry na dół [0.11ms]
+(pass) inne poprawne rozwiązania > brama: bokiem do osi X [0.38ms]
+(pass) inne poprawne rozwiązania > stolik: najpierw blat [0.45ms]
+(pass) wyjaśnienia, gdy się nie zgadza > kwadrat: pw 90 [0.10ms]
+(pass) wyjaśnienia, gdy się nie zgadza > kwadrat: powtorz 4 [np 80 pw 90] [2.48ms]
+(pass) wyjaśnienia, gdy się nie zgadza > kwadrat: powtorz 4 [np 130 pw 90] [2.30ms]
+(pass) wyjaśnienia, gdy się nie zgadza > kwadrat: pw 45 powtorz 4 [np 100 pw 90] [3.74ms]
+(pass) wyjaśnienia, gdy się nie zgadza > kwadrat: powtorz 3 [np 100 pw 90] [3.45ms]
+(pass) wyjaśnienia, gdy się nie zgadza > kwadrat: powtorz 4 [np 100 pw 90] np 180 [1.84ms]
+(pass) wyjaśnienia, gdy się nie zgadza > kwadrat: powtorz 3 [np 120 pw 120] [2.47ms]
+(pass) wyjaśnienia, gdy się nie zgadza > trojkat: powtorz 3 [np 120 pw 60] [1.35ms]
+(pass) wyjaśnienia, gdy się nie zgadza > schodki: powtorz 5 [np 20 lw 90 np 20 pw 90] [1.48ms]
+(pass) wyjaśnienia, gdy się nie zgadza > kreski: np 190 [1.17ms]
+(pass) wyjaśnienia, gdy się nie zgadza > brama: powtorz 4 [np 100 pw 90] [1.88ms]
+(pass) wyjaśnienia, gdy się nie zgadza > stolik: powtorz 4 [np 100 pw 90] [3.09ms]
+(pass) wyjaśnienia, gdy się nie zgadza > pokazuje brakujący bok tam, gdzie rysował uczeń [3.42ms]
+(pass) wyjaśnienia, gdy się nie zgadza > tolerancja: drobna niedokładność przechodzi, widoczna nie [2.56ms]
+(pass) wyjaśnienia, gdy się nie zgadza > radzi sobie z największym rysunkiem [71.94ms]
+
+tests/sharing.test.ts:
+(pass) link do programu > program wraca z linku znak w znak [4.56ms]
+(pass) link do programu > długi, powtarzalny program daje krótki link [1.19ms]
+(pass) link do programu > adres zawiera tryb, program i nazwę [0.21ms]
+(pass) link do programu > przykłady z opisu języka mają taki sam adres [0.05ms]
+(pass) link do programu > uszkodzony link nie udaje programu [0.24ms]
+(pass) adresy > strony [0.03ms]
+(pass) adresy > nieznany adres i zły tryb [0.02ms]
+(pass) pliki > nazwa pliku bez znaków, które przeszkadzają [0.10ms]
+(pass) pliki > plik w UTF-8, także ze znacznikiem na początku [0.13ms]
+(pass) pliki > stary plik z polskiego Windows [0.06ms]
+(pass) pliki > obrazek nie jest programem [0.03ms]
+
+tests/reference.test.ts:
+(pass) każde polecenie języka ma dokładnie jeden opis [0.02ms]
+(pass) przykłady w opisie > forward [0.11ms]
+(pass) przykłady w opisie > back [0.03ms]
+(pass) przykłady w opisie > right [0.01ms]
+(pass) przykłady w opisie > left [0.01ms]
+(pass) przykłady w opisie > home [0.03ms]
+(pass) przykłady w opisie > penup [0.02ms]
+(pass) przykłady w opisie > pendown [0.06ms]
+(pass) przykłady w opisie > color [0.02ms]
+(pass) przykłady w opisie > width [0.02ms]
+(pass) przykłady w opisie > clear [0.02ms]
+(pass) przykłady w opisie > repeat [0.02ms]
+(pass) przykłady w opisie > let [0.03ms]
+(pass) przykłady w opisie > if [0.04ms]
+(pass) przykłady w opisie > ifelse [0.15ms]
+(pass) przykłady w opisie > stop [0.07ms]
+(pass) przykłady w opisie > pitchup [0.02ms]
+(pass) przykłady w opisie > pitchdown [0.02ms]
+(pass) przykłady w opisie > rollright [0.01ms]
+(pass) przykłady w opisie > rollleft
+(pass) przykłady w opisie > first [0.02ms]
+(pass) przykłady w opisie > counter [0.01ms]
+(pass) przykłady w opisie > scope [0.03ms]
+(pass) przykłady w opisie > procedure [0.02ms]
+(pass) przykłady w opisie > legacy [0.02ms]
+(pass) przykłady w opisie > recursion [0.03ms]
+(pass) przykłady w opisie > stairs [0.01ms]
+
+tests/drawing.test.ts:
+(pass) wymiary > powtórzona długość i kąt [0.08ms]
+(pass) wymiary > długość, która się zmienia [0.14ms]
+(pass) wymiary > cofanie i skręt w lewo mierzy się bez znaku [0.02ms]
+(pass) wymiary > ruch z podniesionym pisakiem ma linię przerywaną [0.02ms]
+(pass) wymiary > ułamki bez zbędnych zer [0.01ms]
+(pass) układ wymiaru > stoi po stronie przeciwnej do reszty rysunku [0.08ms]
+(pass) układ wymiaru > liczba stoi nad linią wymiarową, z której strony by ona nie była [0.04ms]
+(pass) układ wymiaru > pionowy wymiar czyta się od prawej [0.03ms]
+(pass) układ wymiaru > krótki odcinek: strzałki z zewnątrz, liczba po zewnętrznej stronie linii [0.05ms]
+(pass) układ wymiaru > krawędź pochylona przez perspektywę czyta się nadal od dołu [0.02ms]
+(pass) układ wymiaru > wymiar, który wyszedłby poza arkusz, przechodzi na drugą stronę [0.02ms]
+(pass) kamera > pokazuje cały rysunek 0 [0.13ms]
+(pass) kamera > pokazuje cały rysunek 1 [0.02ms]
+(pass) kamera > pokazuje cały rysunek 2 [0.02ms]
+(pass) kamera > pokazuje cały rysunek 3 [0.02ms]
+(pass) kamera > pokazuje cały rysunek 4 [0.01ms]
+(pass) kamera > początek układu mieści się obok rysunku, jeśli ten niewiele na tym traci [0.13ms]
+(pass) kamera > Kwadrat: widać cały rysunek i początek układu [0.08ms]
+(pass) kamera > Gwiazda: widać cały rysunek i początek układu [0.02ms]
+(pass) kamera > Rozeta: widać cały rysunek i początek układu [0.09ms]
+(pass) kamera > Spirala: widać cały rysunek i początek układu [0.14ms]
+(pass) kamera > Wielokąty: widać cały rysunek i początek układu [0.09ms]
+(pass) kamera > Drzewo: widać cały rysunek i początek układu [1.68ms]
+(pass) kamera > Śnieżynka: widać cały rysunek i początek układu [1.40ms]
+(pass) kamera > Schody: widać cały rysunek i początek układu [0.23ms]
+(pass) kamera > Sześcian: widać cały rysunek i początek układu [0.10ms]
+(pass) kamera > Pierścień: widać cały rysunek i początek układu [0.12ms]
+(pass) kamera > Kula: widać cały rysunek i początek układu [1.15ms]
+(pass) kamera > Helisa: widać cały rysunek i początek układu [0.40ms]
+(pass) kamera > Drzewo 3D: widać cały rysunek i początek układu [0.62ms]
+(pass) kamera > widok z góry pokrywa się z płaszczyzną [0.11ms]
+(pass) kamera > powiększanie zostawia miejsce pod kursorem [0.05ms]
+(pass) kratka ma okrągłe odstępy [0.07ms]
+(pass) ciemny pisak widać na ciemnym papierze, a jasny zostaje bez zmian [0.44ms]
+
+tests/theme.test.ts:
+(pass) motyw jasny > tekst ink na paper jest czytelny [0.03ms]
+(pass) motyw jasny > tekst ink na desk jest czytelny
+(pass) motyw jasny > tekst ink na tint jest czytelny
+(pass) motyw jasny > tekst ink na press jest czytelny
+(pass) motyw jasny > tekst ink na wash jest czytelny
+(pass) motyw jasny > tekst ink na highlight jest czytelny
+(pass) motyw jasny > tekst ink-soft na paper jest czytelny
+(pass) motyw jasny > tekst ink-soft na desk jest czytelny
+(pass) motyw jasny > tekst ink-soft na tint jest czytelny
+(pass) motyw jasny > tekst ink-soft na wash jest czytelny
+(pass) motyw jasny > tekst correction na paper jest czytelny
+(pass) motyw jasny > tekst correction na tint jest czytelny
+(pass) motyw jasny > tekst correction na correction-wash jest czytelny
+(pass) motyw jasny > tekst done na paper jest czytelny
+(pass) motyw jasny > tekst done na tint jest czytelny
+(pass) motyw jasny > tekst word-command na paper jest czytelny
+(pass) motyw jasny > tekst word-command na wash jest czytelny
+(pass) motyw jasny > tekst word-control na paper jest czytelny
+(pass) motyw jasny > tekst word-control na wash jest czytelny
+(pass) motyw jasny > tekst word-number na paper jest czytelny
+(pass) motyw jasny > tekst word-number na wash jest czytelny
+(pass) motyw jasny > tekst word-procedure na paper jest czytelny
+(pass) motyw jasny > tekst word-procedure na wash jest czytelny
+(pass) motyw jasny > tekst word-color na paper jest czytelny
+(pass) motyw jasny > tekst word-color na wash jest czytelny
+(pass) motyw jasny > tekst word-comment na paper jest czytelny
+(pass) motyw jasny > tekst word-comment na wash jest czytelny
+(pass) motyw jasny > tekst band-ink na band jest czytelny
+(pass) motyw jasny > tekst band-ink na band-press jest czytelny
+(pass) motyw jasny > tekst band-title na band jest czytelny
+(pass) motyw jasny > tekst band-title na band-press jest czytelny
+(pass) motyw jasny > tekst button-ink na button jest czytelny
+(pass) motyw jasny > tekst button-ink na button-press jest czytelny
+(pass) motyw jasny > kontur line na paper jest widoczny [0.01ms]
+(pass) motyw jasny > kontur line na tint jest widoczny
+(pass) motyw jasny > kontur line na desk jest widoczny
+(pass) motyw jasny > kontur focus na paper jest widoczny
+(pass) motyw jasny > kontur focus na tint jest widoczny
+(pass) motyw jasny > kontur focus na desk jest widoczny
+(pass) motyw jasny > kontur focus na band jest widoczny
+(pass) motyw jasny > word-command na żółtym zaznaczeniu jest czytelne
+(pass) motyw jasny > word-control na żółtym zaznaczeniu jest czytelne
+(pass) motyw jasny > word-number na żółtym zaznaczeniu jest czytelne
+(pass) motyw jasny > word-procedure na żółtym zaznaczeniu jest czytelne
+(pass) motyw jasny > word-color na żółtym zaznaczeniu jest czytelne
+(pass) motyw ciemny > tekst ink na paper jest czytelny
+(pass) motyw ciemny > tekst ink na desk jest czytelny
+(pass) motyw ciemny > tekst ink na tint jest czytelny
+(pass) motyw ciemny > tekst ink na press jest czytelny
+(pass) motyw ciemny > tekst ink na wash jest czytelny
+(pass) motyw ciemny > tekst ink na highlight jest czytelny
+(pass) motyw ciemny > tekst ink-soft na paper jest czytelny
+(pass) motyw ciemny > tekst ink-soft na desk jest czytelny
+(pass) motyw ciemny > tekst ink-soft na tint jest czytelny
+(pass) motyw ciemny > tekst ink-soft na wash jest czytelny
+(pass) motyw ciemny > tekst correction na paper jest czytelny
+(pass) motyw ciemny > tekst correction na tint jest czytelny
+(pass) motyw ciemny > tekst correction na correction-wash jest czytelny
+(pass) motyw ciemny > tekst done na paper jest czytelny
+(pass) motyw ciemny > tekst done na tint jest czytelny
+(pass) motyw ciemny > tekst word-command na paper jest czytelny
+(pass) motyw ciemny > tekst word-command na wash jest czytelny
+(pass) motyw ciemny > tekst word-control na paper jest czytelny
+(pass) motyw ciemny > tekst word-control na wash jest czytelny
+(pass) motyw ciemny > tekst word-number na paper jest czytelny
+(pass) motyw ciemny > tekst word-number na wash jest czytelny
+(pass) motyw ciemny > tekst word-procedure na paper jest czytelny
+(pass) motyw ciemny > tekst word-procedure na wash jest czytelny
+(pass) motyw ciemny > tekst word-color na paper jest czytelny
+(pass) motyw ciemny > tekst word-color na wash jest czytelny
+(pass) motyw ciemny > tekst word-comment na paper jest czytelny
+(pass) motyw ciemny > tekst word-comment na wash jest czytelny
+(pass) motyw ciemny > tekst band-ink na band jest czytelny
+(pass) motyw ciemny > tekst band-ink na band-press jest czytelny
+(pass) motyw ciemny > tekst band-title na band jest czytelny
+(pass) motyw ciemny > tekst band-title na band-press jest czytelny
+(pass) motyw ciemny > tekst button-ink na button jest czytelny
+(pass) motyw ciemny > tekst button-ink na button-press jest czytelny
+(pass) motyw ciemny > kontur line na paper jest widoczny
+(pass) motyw ciemny > kontur line na tint jest widoczny
+(pass) motyw ciemny > kontur line na desk jest widoczny
+(pass) motyw ciemny > kontur focus na paper jest widoczny
+(pass) motyw ciemny > kontur focus na tint jest widoczny
+(pass) motyw ciemny > kontur focus na desk jest widoczny
+(pass) motyw ciemny > kontur focus na band jest widoczny
+(pass) pisak #000000 widać nocą na papierze i na żółtym zaznaczeniu [0.02ms]
+(pass) pisak #16866a widać nocą na papierze i na żółtym zaznaczeniu [0.02ms]
+(pass) pisak #6b4f2a widać nocą na papierze i na żółtym zaznaczeniu [0.04ms]
+(pass) pisak #2b6fb3 widać nocą na papierze i na żółtym zaznaczeniu [0.02ms]
+(pass) pisak #c0392f widać nocą na papierze i na żółtym zaznaczeniu [0.02ms]
+(pass) pisak nocą jest jaśniejszy, ale w tym samym odcieniu [0.14ms]
+(pass) rysunki poza arkuszem znają papier ciemnego motywu
+
+tests/studio.test.ts:
+(pass) uruchamianie > rysuje odcinek po odcinku i kończy [1.80ms]
+(pass) uruchamianie > w trakcie ruchu żółw jest między końcami odcinka, a wiersz jest wskazany [0.13ms]
+(pass) uruchamianie > pauza zatrzymuje, wznowienie rysuje dalej to samo [0.87ms]
+(pass) uruchamianie > długi program przyspiesza i trwa mniej więcej tyle, ile powinien [34.06ms]
+(pass) uruchamianie > po otwarciu przykładu rysunek powstaje szybciej, dopóki ktoś nie ruszy suwaka [1.50ms]
+(pass) uruchamianie > od razu: bez animacji [0.12ms]
+(pass) uruchamianie > hurry kończy trwające rysowanie [0.07ms]
+(pass) krokami > jeden krok to jedno polecenie [0.34ms]
+(pass) krokami > po kroku można dokończyć zwykłym biegiem [2.32ms]
+(pass) krokami > pokazuje wartości zmiennych [0.24ms]
+(pass) zmiany w trakcie i błędy > zmiana programu zatrzymuje żółwia, a rysunek zostaje [0.32ms]
+(pass) zmiany w trakcie i błędy > błąd w zapisie: nic nie rysuje i wskazuje miejsce [0.36ms]
+(pass) zmiany w trakcie i błędy > błąd w trakcie: to, co narysowane, zostaje [0.14ms]
+(pass) zmiany w trakcie i błędy > poprawka programu usuwa znak błędu [0.05ms]
+(pass) zmiany w trakcie i błędy > reset: pusty arkusz, program zostaje [0.09ms]
+(pass) zmiany w trakcie i błędy > końce wierszy z Windows nie przesuwają miejsca błędu [0.12ms]
+(pass) od programu do rysunku > kursor na poleceniu znajduje wszystkie jego odcinki [0.19ms]
+(pass) od programu do rysunku > kursor na wywołaniu obejmuje to, co zrobiła procedura [1.63ms]
+(pass) od programu do rysunku > kursor na nagłówku procedury [0.03ms]
+(pass) od programu do rysunku > pusty wiersz nie należy do niczego [0.03ms]
+(pass) od programu do rysunku > podpowiedź mówi, co polecenie zrobiło [0.36ms]
+(pass) od programu do rysunku > zakres polecenia: do końca argumentu, a przed nawiasem powtórzenia [0.25ms]
+(pass) od programu do rysunku > zaznaczone polecenie > idzie za kursorem, a wskazany odcinek ma pierwszeństwo [0.23ms]
+(pass) od programu do rysunku > zaznaczone polecenie > idzie za krokami i zostaje na ostatnim [0.13ms]
+(pass) od programu do rysunku > zaznaczone polecenie > kliknięty odcinek stawia kursor za swoim poleceniem [0.09ms]
+(pass) od programu do rysunku > zaznaczone polecenie > znika po zmianie programu i po wyczyszczeniu arkusza [0.13ms]
+(pass) od programu do rysunku > zaznaczone polecenie > odcinki usunięte przez „czyść” nie są zaznaczane ani mierzone [0.12ms]
+(pass) od programu do rysunku > przy kolorze można go zmienić od razu [0.05ms]
+(pass) liczby w tabelce > współrzędne [0.04ms]
+(pass) liczby w tabelce > odmiana liczebników [0.03ms]
+(pass) liczby w tabelce > wymiary rysunku [0.09ms]
+(pass) liczby w tabelce > kurs i wznios [0.09ms]
+
+ 519 pass
+ 0 fail
+ 15999 expect() calls
+Ran 519 tests across 13 files. [325.00ms]
+(exit 0)
