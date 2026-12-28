@@ -1,9 +1,10 @@
+import { execFileSync } from "node:child_process";
 import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it } from "vitest";
-import { prepareInputs, readOnlyMount, writableMount } from "./inputs";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { prepareInputs, readOnlyMount, recordedCommit, writableMount } from "./inputs";
 import { layerPrompt, loadLayer } from "./layers";
 import { renderPrompt, type Task } from "./prompt";
 
@@ -15,6 +16,7 @@ const scratch = () => {
   return dir;
 };
 afterEach(() => {
+  vi.unstubAllEnvs();
   for (const dir of temporary.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
@@ -95,5 +97,53 @@ describe("benchmark input boundary", () => {
     expect(readOnlyMount("/selected/skill", "/bench/layers/impeccable-v1/skill")).toEqual([
       "-v", "/selected/skill:/bench/layers/impeccable-v1/skill:ro",
     ]);
+  });
+});
+
+describe("recorded commit", () => {
+  function repository() {
+    // Push hooks export repository-local settings; this fixture owns a different repo.
+    for (const key of execFileSync("git", ["rev-parse", "--local-env-vars"], { encoding: "utf8" }).trim().split("\n"))
+      vi.stubEnv(key, undefined);
+    const directory = scratch();
+    const git = (...args: string[]) => execFileSync("git", args, { cwd: directory, encoding: "utf8", stdio: "pipe" }).trim();
+    const write = (path: string, content: string) => writeFileSync(join(directory, path), content);
+    const commit = () => {
+      git("add", "bench/env");
+      git("commit", "-m", "environment");
+      return git("rev-parse", "HEAD");
+    };
+    git("init", "-b", "main");
+    git("config", "user.name", "Benchmark fixture");
+    git("config", "user.email", "fixture@example.test");
+    mkdirSync(join(directory, "bench/env"), { recursive: true });
+    write("bench/env/VERSION", "1\n");
+    write("bench/env/Dockerfile", "FROM one\n");
+    commit();
+    return { directory, git, write, commit };
+  }
+
+  it("refuses an unstaged version bump until it is committed, ignoring benchmark outputs", () => {
+    const { directory, write, commit } = repository();
+    write("bench/env/VERSION", "2\n");
+    expect(() => recordedCommit(directory)).toThrow("bench/env/VERSION");
+    const head = commit();
+    mkdirSync(join(directory, "bench/results"));
+    write("bench/results/result.json", "{}");
+    expect(recordedCommit(directory)).toBe(head);
+  });
+
+  it("refuses a staged pin even when the working copy is reverted", () => {
+    const { directory, git, write } = repository();
+    write("bench/env/Dockerfile", "FROM two\n");
+    git("add", "bench/env/Dockerfile");
+    write("bench/env/Dockerfile", "FROM one\n");
+    expect(() => recordedCommit(directory)).toThrow("bench/env/Dockerfile");
+  });
+
+  it("refuses a new untracked environment file", () => {
+    const { directory, write } = repository();
+    write("bench/env/extra.sh", "");
+    expect(() => recordedCommit(directory)).toThrow("bench/env/extra.sh");
   });
 });
