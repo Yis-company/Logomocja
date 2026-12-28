@@ -1,6 +1,16 @@
+import { execFileSync } from "node:child_process";
 import { chmodSync, cpSync, lstatSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Layer } from "./layers";
+
+/** The commit a result records. Refuses to start if bench/env differs from it. */
+export function recordedCommit(root: string): string {
+  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+  const uncommitted = git("status", "--porcelain", "--untracked-files=all", "--", "bench/env");
+  if (uncommitted)
+    throw Error(`Commit bench/env before benchmarking. The result would record a revision without these changes:\n${uncommitted}`);
+  return git("rev-parse", "HEAD");
+}
 
 export function readOnlyMount(source: string, target = "/bench"): string[] {
   return ["-v", `${source}:${target}:ro`];

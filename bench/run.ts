@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { runConformance } from "./conformance/run";
 import { captureGallery } from "./gallery";
-import { prepareInputs, readOnlyMount, writableMount } from "./inputs";
+import { prepareInputs, readOnlyMount, recordedCommit, writableMount } from "./inputs";
 import { findBaseline, layerPrompt, loadLayer, prepareLayer } from "./layers";
 import { programsDir } from "./programs";
 import { scoreRun } from "./quality";
@@ -53,6 +53,7 @@ const layer = loadLayer(values.layer, task);
 const git = (...args: string[]) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
 const log = (line: string) => console.error(`[bench] ${line}`);
 
+const commit = recordedCommit(root);
 const envVersion = readFileSync(join(root, "bench/env/VERSION"), "utf8").trim();
 const image = `logomocja-bench:env-${envVersion}`;
 if (spawnSync("docker", ["image", "inspect", image], { stdio: "ignore" }).status !== 0) {
@@ -86,7 +87,6 @@ const token =
 const envFile = join(scratch, "env");
 writeFileSync(envFile, token ? `CLAUDE_CODE_OAUTH_TOKEN=${token}\n` : "");
 const repoVersion = (JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as { version: string }).version;
-const commit = git("rev-parse", "HEAD");
 log(`run ${id}: repo ${repoVersion} at ${commit.slice(0, 7)} (${git("branch", "--show-current") || "detached"})`);
 // The queue reads this receipt, never the transcript, to learn how far the run got.
 const receipt = (change: Partial<Receipt>) => {
