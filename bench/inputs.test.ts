@@ -110,7 +110,7 @@ describe("recorded commit", () => {
     const write = (path: string, content: string) => writeFileSync(join(directory, path), content);
     const commit = () => {
       git("add", "bench/env");
-      git("commit", "-m", "environment");
+      git("commit", "--no-gpg-sign", "-m", "environment");
       return git("rev-parse", "HEAD");
     };
     git("init", "-b", "main");
