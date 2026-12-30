@@ -132,7 +132,7 @@ export const codex: Runner = {
     "never",
     "--model",
     model,
-    ...(effort ? ["-c", `model_reasoning_effort=${JSON.stringify(effort)}`] : []),
+    ...(effort ? ["--effort", effort] : []),
     "-",
   ],
   parse: (transcript) => {

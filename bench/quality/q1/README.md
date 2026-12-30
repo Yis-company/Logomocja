@@ -2,7 +2,7 @@
 
 Frozen. To change any rule, create `q2` and backfill; never compare scores across versions.
 
-- `oxlintrc.json` names every rule explicitly (no categories), so an oxlint upgrade cannot add rules silently. oxlint and `@oxlint/plugins` are pinned to 1.94.0 in `package.json`.
+- `oxlintrc.json` names every rule explicitly (no categories), so an oxlint upgrade cannot add rules silently. oxlint and `@oxlint/plugins` are pinned to exact versions in `package.json`.
 - Sources: rules shared by Yi's linted projects (platform-app, ZhongXin, yitam.dev, skills-manager, huimiaofactory.com, GitHub-client, hub-huimiao), plus oxlint's correctness rules.
 - `anti-slop/` is a snapshot of Yi's anti-slop oxlint plugin, copied from skills-manager commit `8aed9b9` (`tools/oxlint/anti-slop`), without its unregistered `effect/` plugin. See `anti-slop/UPSTREAM.md`.
 - Families (`bench/quality.ts`): `complexity` is `max-depth` 3 and `no-nested-ternary`; `types` is every `typescript/*` rule plus the anti-slop rules that need TypeScript; everything else is `defects`. Q = complexity + defects. JavaScript apps get no types count.
